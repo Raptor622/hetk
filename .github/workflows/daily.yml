@@ -1,0 +1,76 @@
+# Collects Tallinn events every morning on GitHub's servers and publishes the site to GitHub Pages.
+# Runs with your computer off. Translation runs only if the repository has an ANTHROPIC_API_KEY secret.
+name: Daily events
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 04:00 UTC = 06:00 Tallinn in winter, 07:00 in summer
+  workflow_dispatch: {}     # "Run workflow" button for a manual run
+
+permissions:
+  contents: write           # commit the updated data back to the repository
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-events
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Page cache for Piletilevi and others, so the collectors stay polite and fast.
+      - uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: page-cache-${{ github.run_id }}
+          restore-keys: page-cache-
+
+      - run: npm install --no-audit --no-fund
+
+      - name: Check weekly venue nights
+        run: node src/watch.js || echo "venue check failed, continuing"
+
+      - name: Collect events
+        run: node src/collect.js
+
+      - name: Translate new titles
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            node scripts/translate.js && node src/collect.js
+          else
+            echo "No ANTHROPIC_API_KEY secret: new titles stay in their original language."
+          fi
+
+      - name: Save data to the repository
+        run: |
+          git config user.name "hetk-bot"
+          git config user.email "hetk-bot@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "Daily events $(date -u +%F)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

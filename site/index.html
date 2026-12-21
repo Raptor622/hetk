@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hetk Tallinn prototype</title>
+<meta name="claude:search" content="A mobile-first prototype of an events app for Tallinn aimed at 16–30 year olds. It opens on a personal For you feed of this weekend's best picks, with festivals, gigs, parties, bar nights and comedy first, gathered daily from ticket sites, the tourism board and city permits. Pick interests, browse by day, filter for drinks and bar nights, see what's ending soon and which big concerts to book early. Event titles are translated to English and each event says what language it's in. It looks like a city guide app with a Baltic-blue header and a Tallinn Old Town skyline. Similar to a what's on calendar or nightlife and event listings app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#141821,#eef1f6);--mute:light-dark(#596173,#a9b1c2);
+--line:light-dark(#e2e6ee,#262c38);--card:light-dark(#ffffff,#161a22);--soft:light-dark(#f2f4f9,#1c212b);
+--acc:light-dark(#1f4fc4,#2f62d8);--accdeep:light-dark(#173c99,#244db0);--accink:light-dark(#1a44ab,#9cb9ff);
+--ice:light-dark(#0b7fb8,#7fd3ff);--chip:light-dark(#f2f4f9,#1e2430);--hot:light-dark(#f7b500,#ffc933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+
+header{background:var(--acc);color:#fff;position:relative;overflow:hidden}
+header .wrap{position:relative;padding-top:22px;padding-bottom:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+header h1{font-size:clamp(36px,7vw,52px);font-weight:800;letter-spacing:-.02em}
+.sub{margin:6px 0 0;font-size:16px;opacity:.92}
+.sky{position:absolute;right:0;bottom:0;width:max(620px,min(760px,100%));height:auto;pointer-events:none}
+@media (max-width:620px){.sky{right:-90px}}
+.addbtn{flex:none;background:#fff;color:var(--accdeep);border:0;border-radius:999px;padding:10px 14px;font-weight:600;min-height:44px;white-space:nowrap;position:relative;z-index:1}
+.search{position:relative;z-index:1;margin-top:18px;max-width:520px}
+.search input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:0;background:rgba(255,255,255,.96);color:#141821}
+.search input::placeholder{color:#5f6676}
+
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 0;position:relative;z-index:1;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:58px;min-height:72px;border-radius:14px;border:0;background:rgba(5,20,60,.22);color:#fff;backdrop-filter:blur(1px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.day b{font:700 22px/1 Archivo,sans-serif}
+.day small{font-size:13px;opacity:.9}
+.day i{font-style:normal;font-size:13px;opacity:.8;font-variant-numeric:tabular-nums}
+.day[aria-pressed=true]{background:#fff;color:var(--accdeep)}
+
+nav.views{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.vrow{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.vrow::-webkit-scrollbar{display:none}
+.vrow button{flex:none;border:0;background:none;padding:14px 12px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+.vrow button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--acc)}
+.vrow button span{font-weight:500;color:var(--mute);margin-left:4px}
+
+.filters{display:flex;gap:8px;padding:14px 0 4px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.drinks{border-color:light-dark(#e0b43c,#8a6d1c);font-weight:600}
+.chip.drinks svg{width:16px;height:16px}
+.chip.drinks[aria-pressed=true]{background:var(--hot);color:#1d1600;border-color:var(--hot)}
+.toggles{display:flex;flex-wrap:wrap;gap:18px;padding:10px 0 6px;color:var(--mute);font-size:15px}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--acc)}
+
+main{padding-bottom:60px}
+.sec{margin-top:26px}
+.sec h2{font-size:24px;font-weight:700;margin-bottom:4px}
+.sec p.hint{margin:0 0 12px;color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;color:inherit}
+.ev:hover{border-color:var(--mute)}
+.when{border-radius:12px;background:var(--soft);text-align:center;padding:8px 4px;font-size:13px;color:var(--mute);line-height:1.2}
+.when b{display:block;font:700 18px/1.1 Archivo,sans-serif;color:var(--ink)}
+.ev h3{font-size:17px;font-weight:700;line-height:1.25;font-family:Inter,sans-serif}
+.meta{color:var(--mute);font-size:14px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:13px;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute)}
+.tag.free{background:light-dark(#e2f3fb,#10303f);color:var(--ice)}
+.tag.out{background:light-dark(#eceef3,#262b36);color:var(--mute);text-decoration:line-through}
+.tag.ends{background:light-dark(#fff0c2,#3a3110);color:light-dark(#7a5a00,#ffd966)}
+.tag.lang{background:none;border:1px solid var(--line)}
+.tag.big{background:light-dark(#e6edff,#1b2a52);color:var(--accink)}
+.save{border:0;background:none;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.save svg{width:22px;height:22px}
+.save[aria-pressed=true]{color:var(--acc)}
+.save[aria-pressed=true] path{fill:currentColor}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:16px;color:var(--mute);text-align:center}
+
+.pick{margin-top:22px;border:1px solid var(--line);background:var(--soft);border-radius:18px;padding:18px}
+.pick h2{font-size:22px}
+.pick p{margin:6px 0 12px;color:var(--mute)}
+.pick .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fbar{margin:14px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px;color:var(--mute)}
+.fbar button{border:0;background:none;color:var(--accink);font-weight:600;padding:6px 4px}
+.likes{margin:18px 0 0;color:var(--mute);font-size:15px}
+.likes button{border:0;background:none;color:var(--accink);font-weight:600;padding:8px 4px;min-height:40px}
+
+dialog{border:0;padding:0;border-radius:20px;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(5,10,25,.55)}
+.dh{background:var(--acc);color:#fff;padding:20px 20px 18px}
+.dh h2{font-size:clamp(24px,5vw,32px)}
+.dh .meta{color:#fff;opacity:.92;font-size:15px}
+.dh .orig{margin-top:8px;font-size:14px;opacity:.9}
+.db{padding:18px 20px 20px}
+.db dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;margin:0 0 16px}
+.db dt{color:var(--mute)}.db dd{margin:0}
+.desc{margin:0 0 16px}
+.desc small{display:block;color:var(--mute);font-size:13px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:12px;padding:12px 16px;min-height:44px;font-weight:600;background:var(--soft);text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+.btn.pri{background:var(--acc);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.note{font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px}
+form label{display:block;font-weight:600;font-size:15px;margin:12px 0 6px}
+form input,form select,form textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:20;display:none}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px 0 40px}
+footer a{color:inherit}
+@media (prefers-reduced-motion:no-preference){.ev{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header>
+  <!-- Tallinn from Toompea to the harbour: Tall Hermann, Alexander Nevsky Cathedral, the Dome Church,
+       Kiek in de Kök, St Nicholas', the Town Hall, St Olaf's, Fat Margaret, wall towers, the city centre. -->
+  <svg class="sky" viewBox="0 0 640 170" aria-hidden="true">
+    <g fill="rgba(5,20,60,.34)">
+      <path d="M0 170V120C40 112 120 110 200 114C228 116 236 124 240 134V170z"/>
+      <path d="M4 120V98h14v22z M3 98l8-10 8 10z"/>
+      <path d="M22 120V58h3v-5h3v5h3v-5h3v5h3v-5h3V120z"/>
+      <rect x="30.3" y="34" width="1.4" height="20"/><path d="M31.7 35h13l-3 3.5 3 3.5h-13z"/>
+      <rect x="40" y="100" width="24" height="20"/>
+      <path d="M64 118V92h52v26z"/>
+      <rect x="84" y="76" width="12" height="16"/><path d="M83 76q-1-9 7-15q8 6 7 15z"/>
+      <rect x="89.4" y="51" width="1.2" height="10"/><rect x="87.5" y="54" width="5" height="1.2"/>
+      <rect x="67" y="84" width="8" height="8"/><path d="M66 84q-1-7 5-11q6 4 5 11z"/><rect x="70.4" y="66" width="1.2" height="7"/>
+      <rect x="105" y="84" width="8" height="8"/><path d="M104 84q-1-7 5-11q6 4 5 11z"/><rect x="108.4" y="66" width="1.2" height="7"/>
+      <path d="M134 118V80h14v38z M133 80q7-12 7-16q0 4 7 16z"/><rect x="138.5" y="56" width="3" height="8"/>
+      <path d="M137 56q3-6 3-9q0 3 3 9z M139.4 47L140 32L140.6 47z"/>
+      <path d="M148 118v-18h28v18z M146 100l15-10 15 10z"/>
+      <path d="M182 118v-14l7-7 7 7v14z M198 118v-10l6-6 6 6v10z M212 122v-12l5-5 5 5v12z"/>
+      <path d="M246 170V114h24v56z M243 114l15-22 15 22z"/>
+      <rect x="270" y="142" width="14" height="28"/>
+      <path d="M300 170v-34h40v34z M298 136l22-12 22 12z"/>
+      <path d="M288 170V100h12v70z M287 100q7-10 7-16q0 6 7 16z"/><rect x="292.5" y="78" width="3" height="6"/><path d="M291 78l3-26 3 26z"/>
+      <path d="M344 170V134h4v-4h4v4h4v-4h4v4h4v-4h4v4h4v-4h4v4h4v-4h4v4h6V170z"/>
+      <path d="M372 134V96h8v38z M371 96q5-8 5-12q0 4 5 12z"/><rect x="374.5" y="76" width="3" height="8"/><path d="M374 76l2-20 2 20z"/>
+      <path d="M394 170v-26l8-9 8 9v26z M412 170v-32l9-10 9 10v32z M432 170v-22l7-8 7 8v22z"/>
+      <path d="M448 170v-30h22v30z M449 140v-20h8v20z M448 120l5-24 5 24z"/>
+      <path d="M480 170v-40h36v40z M478 130l20-11 20 11z"/>
+      <path d="M470 170V70h16v100z M468 70L478 4L488 70z"/>
+      <path d="M520 170v-34q16-6 32 0v34z M518 136l18-8 18 8z"/>
+      <path d="M558 170v-40h12v40z M556 130l8-14 8 14z"/>
+      <path d="M576 170V82h16v88z M596 170V100h12v70z M612 170v-52h22v52z"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Hetk</h1>
+        <p class="sub">What's on in Tallinn, in one place</p>
+      </div>
+      <button class="addbtn" id="openAdd" type="button">+ Suggest</button>
+    </div>
+    <div class="search"><input id="q" type="search" placeholder="Search events, venues, artists" aria-label="Search"></div>
+    <div class="days" id="days" role="group" aria-label="Pick a day"></div>
+  </div>
+</header>
+
+<nav class="views" aria-label="Views">
+  <div class="wrap vrow" id="views"></div>
+</nav>
+
+<main class="wrap">
+  <div class="filters" id="cats" role="group" aria-label="Categories"></div>
+  <div class="toggles">
+    <label><input type="checkbox" id="fFree"> Free only</label>
+    <label><input type="checkbox" id="fOut"> Hide sold out</label>
+  </div>
+  <div id="list"></div>
+</main>
+
+<footer>
+  <div class="wrap"><p id="foot">Loading events…</p>
+    Prototype. Each event links to where it came from: check there before you go. Titles in Estonian or Russian are shown in English; the original title and language are in each event's details. Events you suggest are kept only in this browser. Piletimaailm data is used under CC BY-SA 3.0; Tallinn permit data comes from the city's open data (AKIS). National tourism event data (puhkaeestis.ee / visitestonia.com) is used under CC BY 4.0.
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dTitle"><div id="dBody"></div></dialog>
+
+<dialog id="add" aria-labelledby="aTitle">
+  <div class="dh"><h2 id="aTitle">Suggest an event</h2><div class="meta">Anything temporary: a gig, a pop-up, a weekly quiz, a seasonal market.</div></div>
+  <form class="db" id="addForm">
+    <label for="aT">What is it?</label>
+    <input id="aT" name="aT" required placeholder="Vinyl flea market">
+    <label for="aV">Where?</label>
+    <input id="aV" name="aV" required placeholder="Venue name or address">
+    <label for="aK">How often?</label>
+    <select id="aK" name="aK">
+      <option value="once">One date</option>
+      <option value="range">Runs for a period</option>
+      <option value="weekly">Every week</option>
+    </select>
+    <div class="two">
+      <div><label for="aS">Date or start</label><input id="aS" name="aS" type="date" required></div>
+      <div><label for="aE">Until (optional)</label><input id="aE" name="aE" type="date"></div>
+    </div>
+    <div class="two">
+      <div><label for="aH">Time</label><input id="aH" name="aH" placeholder="19:00"></div>
+      <div><label for="aC">Category</label><select id="aC" name="aC"></select></div>
+    </div>
+    <label for="aU">Link (Facebook event, website, Instagram post)</label>
+    <input id="aU" name="aU" type="url" placeholder="https://">
+    <label><input id="aF" name="aF" type="checkbox" style="width:auto;margin-right:8px">It's free</label>
+    <p class="note">In the real app this goes to a review queue before it's published. Here it's saved only in your browser and shown with a "Suggested" label.</p>
+    <div class="row"><button class="btn pri" type="submit">Add suggestion</button><button class="btn" type="button" id="closeAdd">Cancel</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// Order is what a 16–30 year old looks for first. "Bars & drinks" gets its own highlighted chip up front.
+const CATS = {bar:'Bars & drinks',fest:'Festivals',music:'Concerts & gigs',party:'Nightlife',comedy:'Comedy',market:'Markets & pop-ups',season:'Seasonal',film:'Film',sport:'Sport',food:'Food',art:'Exhibitions',talk:'Talks & workshops',theatre:'Theatre & shows',family:'Family & kids',other:'Other'};
+const FUN = {fest:5,music:5,party:5,bar:4,comedy:4,film:3,sport:3,food:3,market:3,season:3,art:2,talk:1,theatre:1,family:-2,other:0};
+const LANG = {et:'Estonian',ru:'Russian',en:'English'};
+const BIG_VENUE = /lauluväljak|song festival grounds|unibet arena|saku suurhall|le coq arena|kadrioru staadion|kalevi keskstaadion|tondiraba (jäähall|ice)/i;
+const GLASS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14l-6 8v6h3v2H8v-2h3v-6z" fill="currentColor"/></svg>';
+
+// kind: once (one date, maybe multi-day), range (runs for a period), weekly (wd = 0 Sun..6 Sat)
+let EVENTS = [];   // filled from events.json, written daily by the collectors
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd = s => { if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addD = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt = d => `${d.getDate()} ${MON[d.getMonth()]}`;
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+const store = {
+  get(k, f){ try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let saved = new Set(store.get('hetk.saved', []));
+let mine = store.get('hetk.mine', []);
+let likes = store.get('hetk.likes', null);       // null until the person picks (or skips)
+let picking = [];
+const all = () => EVENTS.concat(mine);
+
+const st = Object.assign({view:'foryou', day:key(today), cats:[], free:false, out:false, q:''}, store.get('hetk.ui2', {}), {q:'', free:false});
+if (pd(st.day) < today) st.day = key(today);
+
+const title = e => e.tEn || e.t;
+const fold = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[“”„«»]/g,'"');
+const span = e => { const s = pd(e.s) || addD(today,-1); const en = pd(e.e) || s; return [s, en]; };
+const long = e => e.kind === 'range';
+function on(e, d){
+  const [s, en] = span(e);
+  if (e.kind === 'weekly') return d.getDay() === e.wd && d >= s && (!e.e || d <= en);
+  return d >= s && d <= en;
+}
+function daysLeft(e){ return Math.round((pd(e.e) - today) / 864e5); }
+function next(e){
+  for (let i=0;i<120;i++){ const d=addD(today,i); if(on(e,d)) return d; }
+  return null;
+}
+const isBig = e => !long(e) && (BIG_VENUE.test(e.v||'') && e.cat.some(c => c==='music'||c==='fest'||c==='sport'));
+// How likely this is to be a good night out for a 16–30 year old, plus the person's own interests.
+function score(e){
+  let s = Math.max(...e.cat.map(c => FUN[c] ?? 0));
+  if (likes) s += 6 * Math.min(2, e.cat.filter(c => likes.includes(c)).length);
+  if (e.free) s += 1;
+  if (long(e) && e.e && daysLeft(e) <= 7) s += 2;
+  if (isBig(e)) s += 2;
+  if (e.soldOut) s -= 6;
+  if (e.cat.includes('family') && !(likes||[]).includes('family')) s -= 7;
+  if (e.low) s -= 12;
+  return s;
+}
+function pass(e){
+  if (st.cats.length && !e.cat.some(c => st.cats.includes(c))) return false;
+  if (st.free && !e.free) return false;
+  if (st.out && e.soldOut) return false;
+  if (st.q){ const h=' '+fold([e.t,e.tEn,e.v,e.addr,e.d,e.cat.map(c=>CATS[c]).join(' ')].filter(Boolean).join(' ')); if(!fold(st.q).split(/\s+/).filter(Boolean).every(w => h.includes(' '+w) || h.includes('-'+w) || h.includes('/'+w) || h.includes('"'+w) || h.includes('('+w))) return false; }
+  return true;
+}
+const tlist = e => e.times || (e.time ? [e.time] : []);
+const tstr = e => { const t = tlist(e); return t.length > 3 ? t.slice(0,3).join(', ') + ' +' + (t.length-3) : t.join(', '); };
+const byTime = (a,b) => String(tlist(a)[0]||'99').localeCompare(String(tlist(b)[0]||'99'));
+const byFun = (a,b) => score(b) - score(a) || byTime(a,b);
+const PAGE = 30;
+let limit = PAGE;
+
+function card(e, d){
+  const nd = d || next(e) || pd(e.s) || today;
+  const tags = [];
+  if (e.free) tags.push('<span class="tag free">Free</span>');
+  if (e.soldOut) tags.push('<span class="tag out">Sold out</span>');
+  if (long(e) && e.e){ const l=daysLeft(e); if(l>=0 && l<=14) tags.push(`<span class="tag ends">${l===0?'Last day':l===1?'Ends tomorrow':'Ends in '+l+' days'}</span>`); }
+  if (isBig(e)) tags.push('<span class="tag big">Big one</span>');
+  if (e.adult) tags.push('<span class="tag out" style="text-decoration:none">18+</span>');
+  if (e.mine) tags.push('<span class="tag">Suggested</span>');
+  const order = Object.keys(CATS);
+  e.cat.slice().sort((a,b)=>((likes||[]).includes(b)-(likes||[]).includes(a))||order.indexOf(a)-order.indexOf(b)).slice(0,2).forEach(c => tags.push(`<span class="tag">${esc(CATS[c])}</span>`));
+  if (e.lang && e.lang !== 'en') tags.push(`<span class="tag lang">In ${esc(LANG[e.lang])}</span>`);
+  let when;
+  if (long(e)) when = `<b>${e.e ? fmt(pd(e.e)).split(' ')[0] : '–'}</b>${e.e ? 'until '+MON[pd(e.e).getMonth()] : 'ongoing'}`;
+  else if (e.kind==='weekly') when = `<b>${DOW[e.wd]}</b>weekly`;
+  else when = `<b>${nd.getDate()}</b>${DOW[nd.getDay()]} ${MON[nd.getMonth()]}${nd.getFullYear()!==today.getFullYear()?' '+String(nd.getFullYear()).slice(2):''}`;
+  const meta = [e.v, tstr(e), e.price].filter(Boolean).map(esc).join(' · ');
+  return `<div style="position:relative"><button class="ev" type="button" data-id="${esc(e.id)}">
+    <div class="when">${when}</div>
+    <div><h3>${esc(title(e))}</h3><div class="meta">${meta}</div><div class="tags">${tags.join('')}</div></div>
+    <span style="width:36px"></span></button>
+    <button class="save" type="button" data-save="${esc(e.id)}" aria-pressed="${saved.has(e.id)}" aria-label="Save ${esc(title(e))}" style="position:absolute;top:14px;right:14px">
+    <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.5 5c2.1 0 3.6 1.2 4.5 2.6C11.9 6.2 13.4 5 15.5 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>`;
+}
+const filtered = () => st.cats.length||st.free||st.out||st.q;
+const section = (h, hint, items, dfn, cap) => {
+  const max = cap || limit;
+  return `<section class="sec"><h2>${esc(h)}</h2>${hint?`<p class="hint">${esc(hint)}</p>`:''}${items.length?`<div class="grid">${items.slice(0,max).map(e=>card(e, dfn)).join('')}</div>${!cap && items.length>limit?`<p><button class="btn" type="button" data-more>Show ${Math.min(PAGE,items.length-limit)} more of ${items.length-limit}</button></p>`:''}`:`<div class="empty">${filtered()?'Nothing matches these filters.':'Nothing listed here yet.'}</div>`}</section>`;
+};
+
+function weekend(){
+  const wd = today.getDay();
+  const fri = wd===0 ? addD(today,-2) : wd===6 ? addD(today,-1) : addD(today,5-wd);
+  return [0,1,2].map(i => addD(fri,i)).filter(d => d >= today);
+}
+
+function forYou(L){
+  let html = '';
+  if (!likes){
+    html += `<section class="pick"><h2>What are you into?</h2><p>Pick at least 3 and we'll put those first. You can change them any time.</p>
+      <div class="chips">${Object.entries(CATS).filter(([k])=>k!=='other').map(([k,n]) => `<button class="chip${k==='bar'?' drinks':''}" type="button" data-like="${k}" aria-pressed="${picking.includes(k)}">${k==='bar'?GLASS:''}${esc(n)}</button>`).join('')}</div>
+      <div class="row"><button class="btn pri" type="button" data-likes-done ${picking.length<3?'disabled':''}>Show my picks${picking.length?` (${picking.length})`:''}</button><button class="btn" type="button" data-likes-skip>Skip for now</button></div></section>`;
+  } else {
+    html += `<p class="likes">${likes.length?'Picked for: '+likes.map(k=>esc(CATS[k])).join(', '):'Showing the most popular kinds of events.'} <button type="button" data-likes-edit>Edit</button></p>`;
+  }
+  const good = L.filter(e => !e.low);
+  const days = weekend();
+  const tonight = good.filter(e => !long(e) && on(e,today) && score(e) >= (likes && likes.length ? 6 : 3)).sort(byFun);
+  const isWk = days.length && key(days[0]) === key(today);
+  if (!isWk) html += tonight.length ? section('Today', 'The best of what\'s on today.', tonight, today, 6) : '<section class="sec"><h2>Today</h2><div class="empty">Nothing that fits your picks today. Check the weekend below, or the Day tab for everything.</div></section>';
+  const wk = [];
+  days.forEach(d => good.filter(e => !long(e) && on(e,d)).forEach(e => { if (!wk.some(x => x.e === e)) wk.push({e, d}); }));
+  wk.sort((a,b) => score(b.e) - score(a.e) || a.d - b.d || byTime(a.e,b.e));
+  const wkLabel = days.length ? `This weekend, ${fmt(days[0])}–${fmt(days[days.length-1])}` : 'This weekend';
+  html += `<section class="sec"><h2>${esc(wkLabel)}</h2><p class="hint">Top picks from Friday to Sunday.</p>${wk.length?`<div class="grid">${wk.slice(0,limit).map(x=>card(x.e,x.d)).join('')}</div>${wk.length>limit?`<p><button class="btn" type="button" data-more>Show ${Math.min(PAGE,wk.length-limit)} more of ${wk.length-limit}</button></p>`:''}`:`<div class="empty">${filtered()?'Nothing matches these filters.':'Nothing listed for the weekend yet.'}</div>`}</section>`;
+  const closing = good.filter(e => long(e) && e.e && on(e,today) && daysLeft(e) <= 14 && score(e) >= 3).sort((a,b)=>pd(a.e)-pd(b.e));
+  if (closing.length) html += section('Before it closes', 'Exhibitions, markets and seasonal things ending in the next two weeks.', closing, today, 6);
+  const big = good.filter(e => isBig(e) && pd(e.s) > addD(today,14)).sort((a,b)=>pd(a.s)-pd(b.s));
+  if (big.length) html += section('Big ones to book early', 'Stadium and arena concerts, festivals and big matches already on sale.', big, null, 9);
+  return html;
+}
+
+function render(){
+  store.set('hetk.ui2', st);
+  const L = all().filter(pass);
+  const counts = {
+    running: L.filter(e => long(e) && on(e,today)).length,
+    ending: L.filter(e => long(e) && e.e && on(e,today) && daysLeft(e) <= 21).length,
+    upcoming: L.filter(e => !long(e) && (pd(e.e)||pd(e.s)) >= today).length,
+    saved: L.filter(e => saved.has(e.id)).length
+  };
+  const V = [['foryou','For you'],['day','Day'],['weekend','This weekend'],['running','Running now'],['ending','Ending soon'],['upcoming','Upcoming'],['saved','Saved']];
+  document.getElementById('views').innerHTML = V.map(([k,n]) => `<button type="button" data-view="${k}" aria-pressed="${st.view===k}">${n}${counts[k]!=null?`<span>${counts[k]}</span>`:''}</button>`).join('');
+
+  document.getElementById('days').innerHTML = Array.from({length:21},(_,i)=>addD(today,i)).map((d, i) => {
+    const n = L.filter(e => !long(e) && on(e,d)).length;
+    return `<button class="day" type="button" data-day="${key(d)}" aria-pressed="${st.view==='day' && st.day===key(d)}" aria-label="${DOW[d.getDay()]} ${fmt(d)}, ${n} event${n===1?'':'s'}"><small>${i===0?'Today':DOW[d.getDay()]}</small><b>${d.getDate()}</b><i>${n||'-'}</i></button>`;
+  }).join('');
+
+  document.getElementById('cats').innerHTML = Object.entries(CATS).map(([k,n]) => `<button class="chip${k==='bar'?' drinks':''}" type="button" data-cat="${k}" aria-pressed="${st.cats.includes(k)}">${k==='bar'?GLASS:''}${esc(n)}</button>`).join('');
+
+  let html = '';
+  if (st.view === 'foryou'){
+    html = forYou(L);
+  } else if (st.view === 'day'){
+    const d = pd(st.day);
+    const label = key(d)===key(today) ? 'Today' : key(d)===key(addD(today,1)) ? 'Tomorrow' : `${DOW[d.getDay()]} ${fmt(d)}`;
+    const ev = L.filter(e => !long(e) && on(e,d)).sort(byFun);
+    const run = L.filter(e => long(e) && on(e,d)).sort(byFun);
+    html = section(`${label}: happening`, 'Gigs, parties, shows and anything else at a set time. Best picks first.', ev, d)
+         + section(`${label}: open all day`, 'Exhibitions, markets and seasonal things you can visit any time they are open.', run, d);
+  } else if (st.view === 'weekend'){
+    const days = weekend();
+    days.forEach(d => { html += section(`${DOW[d.getDay()]} ${fmt(d)}`, '', L.filter(e => !long(e) && on(e,d)).sort(byFun), d); });
+    html += section('Open all weekend', '', L.filter(e => long(e) && days.some(d=>on(e,d))).sort(byFun), null);
+  } else if (st.view === 'running'){
+    html = section('Running now', 'Exhibitions, markets and seasonal things open at the moment.', L.filter(e => long(e) && on(e,today)).sort(byFun), today)
+         + section('Coming later', 'Opening in the next weeks.', L.filter(e => long(e) && pd(e.s) > today).sort((a,b)=>pd(a.s)-pd(b.s)), null);
+  } else if (st.view === 'ending'){
+    html = section('Catch it before it closes', 'Running things that end within three weeks.', L.filter(e => long(e) && e.e && on(e,today) && daysLeft(e) <= 21).sort((a,b)=>pd(a.e)-pd(b.e)), today);
+  } else if (st.view === 'upcoming'){
+    const up = L.filter(e => !long(e) && (pd(e.e)||pd(e.s)) >= today).sort((a,b)=>(next(a)||pd(a.s))-(next(b)||pd(b.s)) || byFun(a,b));
+    const groups = {};
+    up.forEach(e => { const d = next(e) || pd(e.s); const k = MON[d.getMonth()]+' '+d.getFullYear(); (groups[k] ||= []).push(e); });
+    html = Object.keys(groups).length ? Object.entries(groups).map(([k,v]) => section(k,'',v.sort(byFun),null)).join('') : section('Upcoming','',[],null);
+  } else if (st.view === 'saved'){
+    html = section('Saved', 'Tap the heart on any event to keep it here.', all().filter(e => saved.has(e.id)), null);
+  }
+  const on_ = [st.cats.length ? st.cats.map(c=>CATS[c]).join(' or ') : '', st.free ? 'Free only' : '', st.out ? 'Hiding sold out' : '', st.q ? '"'+st.q+'"' : ''].filter(Boolean);
+  const bar = on_.length && st.view !== 'saved' ? `<p class="fbar">Filters on: ${esc(on_.join(' · '))} <button type="button" data-clear>Clear</button></p>` : '';
+  document.getElementById('list').innerHTML = bar + html;
+}
+
+function showDetail(id){
+  const e = all().find(x => x.id === id); if (!e) return;
+  const [s, en] = span(e);
+  let when;
+  if (e.kind === 'weekly') when = `Every ${DOW[e.wd]}${e.e?' until '+fmt(en):''}`;
+  else if (long(e)) when = `${e.s ? fmt(s)+' ' + s.getFullYear() + ' – ' : 'Now – '}${e.e ? fmt(en)+' '+en.getFullYear() : 'ongoing'}`;
+  else when = `${DOW[s.getDay()]} ${fmt(s)} ${s.getFullYear()}${e.e && e.e!==e.s ? ' – '+DOW[en.getDay()]+' '+fmt(en) : ''}`;
+  const langName = e.lang ? LANG[e.lang] : null;
+  const rows = [['When',when],['Time',tstr(e)],['Where',e.v],['Price', e.free ? 'Free' : e.price || 'See the source'],
+    ['Language', langName ? `${langName}${e.lang!=='en'?' (from the listing; the event itself is likely in '+langName+')':''}` : 'Not stated in the listing'],
+    ['Type',e.cat.map(c=>CATS[c]).join(', ')],['Source',e.src]].filter(r=>r[1]);
+  const origLang = e.tEn ? (/[\u0400-\u04FF]/.test(e.t) && /\s\/\s?|\/\s/.test(e.t) && /[õäöü]|\b(ja|keeles|lugu|jõulu\w*)\b/i.test(e.t) ? 'Estonian and Russian' : /[\u0400-\u04FF]/.test(e.t) ? 'Russian' : 'Estonian') : null;
+  document.getElementById('dBody').innerHTML = `
+    <div class="dh"><h2 id="dTitle">${esc(title(e))}</h2><div class="meta">${esc(e.v)}</div>
+      ${e.tEn?`<div class="orig">Original title (${esc(origLang)}): <span lang="${e.lang||'et'}">${esc(e.t)}</span></div>`:''}</div>
+    <div class="db">
+      ${e.d?`<div class="desc">${e.lang && e.lang!=='en'?`<small>Description as listed, in ${esc(langName)}</small>`:''}<p style="margin:0" ${e.lang?`lang="${e.lang}"`:''}>${esc(e.d)}</p></div>`:''}
+      <dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+      ${e.soldOut?'<p class="note">Listed as sold out on the ticket site.</p>':''}
+      ${e.note?`<p class="note">${esc(e.note)}</p>`:''}
+      ${e.kind==='weekly'&&e.checked?`<p class="note">Weekly night, last confirmed on the venue's own site on ${esc(e.checked)}.</p>`:''}
+      ${e.src==='Tallinn permits (AKIS)'?'<p class="note">Found in the city\'s public-event permits. Times and details are on the permit page.</p>':''}
+      ${(e.also||[]).length?`<p class="note">Also listed on ${e.also.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src)}</a>`).join(', ')}.</p>`:''}
+      <div class="row">
+        ${e.url?`<a class="btn pri" href="${esc(e.url)}" target="_blank" rel="noopener">Open on ${esc(e.src||'source')}</a>`:''}
+        <button class="btn" type="button" data-save="${esc(e.id)}" aria-pressed="${saved.has(e.id)}">${saved.has(e.id)?'Saved':'Save'}</button>
+        ${e.mine?`<button class="btn" type="button" data-del="${esc(e.id)}">Remove suggestion</button>`:''}
+        <button class="btn" type="button" data-close>Close</button>
+      </div>
+    </div>`;
+  const dlg = document.getElementById('detail');
+  if (!dlg.open) dlg.showModal();
+}
+
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(toast.h); toast.h=setTimeout(()=>t.style.display='none',2200); }
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button,[data-close]'); if (!b) return;
+  if (b.dataset.save){ const id=b.dataset.save; saved.has(id)?saved.delete(id):saved.add(id); store.set('hetk.saved',[...saved]); render(); if(document.getElementById('detail').open) showDetail(id); toast(saved.has(id)?'Saved':'Removed from saved'); return; }
+  if (b.dataset.id) return showDetail(b.dataset.id);
+  if (b.hasAttribute('data-more')){ limit += PAGE; return render(); }
+  if (b.dataset.like){ const k=b.dataset.like; picking = picking.includes(k) ? picking.filter(x=>x!==k) : picking.concat(k); return render(); }
+  if (b.hasAttribute('data-likes-done')){ likes = picking.slice(); store.set('hetk.likes', likes); limit = PAGE; return render(); }
+  if (b.hasAttribute('data-likes-skip')){ likes = []; store.set('hetk.likes', likes); return render(); }
+  if (b.hasAttribute('data-likes-edit')){ picking = (likes||[]).slice(); likes = null; return render(); }
+  if (b.dataset.view){ limit = PAGE; st.view=b.dataset.view; if(st.view==='day') st.day=key(today); return render(); }
+  if (b.dataset.day){ limit = PAGE; st.view='day'; st.day=b.dataset.day; return render(); }
+  if (b.dataset.cat){ const c=b.dataset.cat; limit = PAGE; st.cats = st.cats.includes(c) ? st.cats.filter(x=>x!==c) : st.cats.concat(c); return render(); }
+  if (b.hasAttribute('data-clear')){ st.cats=[]; st.free=false; st.out=false; st.q=''; q.value=''; fFree.checked=false; fOut.checked=false; limit=PAGE; return render(); }
+  if (b.dataset.del){ mine = mine.filter(x=>x.id!==b.dataset.del); store.set('hetk.mine',mine); document.getElementById('detail').close(); render(); return; }
+  if (b.hasAttribute('data-close')) return document.getElementById('detail').close();
+});
+document.getElementById('detail').addEventListener('click', ev => { if (ev.target.id==='detail') ev.target.close(); });
+document.getElementById('add').addEventListener('click', ev => { if (ev.target.id==='add') ev.target.close(); });
+
+const q = document.getElementById('q'); q.value = st.q;
+q.addEventListener('input', () => { st.q = q.value.trim(); limit = PAGE; render(); });
+const fFree = document.getElementById('fFree'), fOut = document.getElementById('fOut');
+fFree.checked = st.free; fOut.checked = st.out;
+fFree.addEventListener('change', () => { st.free = fFree.checked; render(); });
+fOut.addEventListener('change', () => { st.out = fOut.checked; render(); });
+
+document.getElementById('aC').innerHTML = Object.entries(CATS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+document.getElementById('aS').value = key(today);
+document.getElementById('openAdd').addEventListener('click', () => document.getElementById('add').showModal());
+document.getElementById('closeAdd').addEventListener('click', () => document.getElementById('add').close());
+document.getElementById('addForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const g = id => document.getElementById(id).value.trim();
+  const kind = g('aK'), s = g('aS'), e = g('aE');
+  if (e && e < s){ toast('The end date is before the start'); return; }
+  const item = {id:'mine-'+Date.now(), mine:true, t:g('aT'), v:g('aV'), kind, s, e: e || (kind==='range' ? null : s), times:g('aH')?[g('aH')]:[],
+    cat:[g('aC')], free:document.getElementById('aF').checked, url:g('aU')||null, src:'Your suggestion', d:''};
+  if (kind==='weekly'){ item.wd = pd(s).getDay(); item.e = e || null; }
+  if (kind==='range' && !e) item.e = null;
+  mine.push(item); store.set('hetk.mine', mine);
+  ev.target.reset(); document.getElementById('aS').value = key(today);
+  document.getElementById('add').close();
+  st.view='day'; st.day = key(next(item) || today); render();
+  toast('Added to your suggestions');
+});
+
+addEventListener('claude:export', e => e.detail.setRows('#list', all().map(x => ({
+  Title:title(x), 'Original title':x.tEn?x.t:'', Language:x.lang?LANG[x.lang]:'', Venue:x.v, Kind:x.kind, Start:x.s||'', End:x.e||'', Time:tstr(x), Price:x.free?'Free':(x.price||''), Category:x.cat.map(c=>CATS[c]).join(', '), 'Sold out':x.soldOut?'yes':'', Source:x.src, Link:x.url||'', Saved:saved.has(x.id)?'yes':''
+}))));
+
+const SRC = {fienta:'Fienta',piletilevi:'Piletilevi',visittallinn:'Visit Tallinn',piletimaailm:'Piletimaailm',akis:'Tallinn permits',tourismdb:'Visit Estonia data',curated:'Hand-checked',recurring:'Weekly venue nights'};
+document.getElementById('list').innerHTML = '<div class="empty">Loading events…</div>';
+fetch('events.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  EVENTS = data.events || [];
+  const when = new Date(data.generated);
+  const parts = Object.entries(data.sources || {}).map(([k,v]) => `${SRC[k]||k} ${v.count}${v.ok?'':' (last good copy)'}`);
+  document.getElementById('foot').textContent = `${EVENTS.length} events, checked ${when.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})} from ${parts.join(', ')}.`;
+  render();
+}).catch(err => {
+  document.getElementById('list').innerHTML = '<div class="empty">Could not load the event list. Try reloading the page.</div>';
+  document.getElementById('foot').textContent = '';
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

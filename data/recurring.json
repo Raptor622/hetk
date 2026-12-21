@@ -1,0 +1,85 @@
+[
+ {
+  "id": "alfred-malumang",
+  "t": "Pub quiz (mälumäng)",
+  "tEn": "Pub quiz",
+  "v": "Alfredi Pubi, Nõmme",
+  "addr": "Rahumäe tee 25, Tallinn",
+  "cat": [
+   "bar",
+   "talk"
+  ],
+  "wd": 1,
+  "time": "19:00",
+  "price": "6 €",
+  "free": false,
+  "lang": "et",
+  "d": "Monday quiz night at Alfred's pub in Nõmme. Book a table on the pub's site.",
+  "url": "https://alfred.ee/uritused/",
+  "status": "confirmed",
+  "confidence": "venue site states weekday and time",
+  "since": "2027-01-04",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "alfred-live-fri",
+  "t": "Live music at Alfred's",
+  "v": "Alfredi Pubi, Nõmme",
+  "addr": "Rahumäe tee 25, Tallinn",
+  "cat": [
+   "bar",
+   "music"
+  ],
+  "wd": 5,
+  "time": "21:00",
+  "price": "5–10 €",
+  "free": false,
+  "lang": "et",
+  "d": "Live music every Friday and Saturday; artists change each week (listed on the pub's site).",
+  "url": "https://alfred.ee/uritused/",
+  "status": "confirmed",
+  "confidence": "venue site states weekdays and start time",
+  "since": "2027-01-08",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "alfred-live-sat",
+  "t": "Live music at Alfred's",
+  "v": "Alfredi Pubi, Nõmme",
+  "addr": "Rahumäe tee 25, Tallinn",
+  "cat": [
+   "bar",
+   "music"
+  ],
+  "wd": 6,
+  "time": "21:00",
+  "price": "5–10 €",
+  "free": false,
+  "lang": "et",
+  "d": "Live music every Friday and Saturday; artists change each week (listed on the pub's site).",
+  "url": "https://alfred.ee/uritused/",
+  "status": "confirmed",
+  "confidence": "venue site states weekdays and start time",
+  "since": "2027-01-08",
+  "checked": "2026-12-21"
+ },
+ {
+  "id": "moku-bingo",
+  "t": "Tallinn Bingo Night",
+  "v": "Möku",
+  "addr": "Telliskivi 57/1, Tallinn",
+  "cat": [
+   "bar"
+  ],
+  "wd": 3,
+  "time": "19:00",
+  "free": true,
+  "lang": "en",
+  "d": "Weekly bingo night at Möku, 19:00–21:00. Free entry; prizes from the bar.",
+  "url": "https://www.kluub.ee/en/moku",
+  "status": "confirmed",
+  "confidence": "medium: kluub.ee listed 4 and 11 Nov 2026 sessions; same weekly night in 2023 and 2025 listings",
+  "since": "2026-11-04",
+  "checked": "2026-11-11"
+ }
+]

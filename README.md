@@ -1,0 +1,58 @@
+# Hetk collectors
+
+Collects temporary events in Tallinn from public sources into `site/events.json`, which the app (`site/index.html`) reads.
+
+Run everything (venue check, then all collectors), about 6 minutes:
+
+    npm run daily
+
+Or one part: `npm run collect`, `npm run watch`. Node 20+ and no dependencies.
+
+## Sources
+
+| Source | How | Notes |
+|---|---|---|
+| Fienta | Public JSON API (`/api/v1/public/events?city=Tallinn`) | Many small events. Time slots of one event are folded into one. |
+| Visit Tallinn | The JSON endpoint its own calendar page loads (`/api/v1/event`) | Curated, has map coordinates and a free flag. |
+| Piletilevi | Public listing pages + schema.org Event data on each event page | No public API. Event pages cached 7 days, at most 400 new pages a run, about 1 request a second. Tallinn venue pages are learned automatically (`data/piletilevi-venues.json`). |
+| Piletimaailm | Open data JSON feed | CC BY-SA 3.0: credit Piletimaailm in the app. |
+| AKIS (Tallinn permits) | Open data XML feed of public-event permits | Finds small local outdoor events. No description or price; links to the permit. |
+| Visit Estonia (national tourism data) | Open data XLSX on andmed.eesti.ee, read with the system `unzip` | CC BY 4.0. Mostly summer events; few in winter. |
+| Curated | `data/curated.json`, hand-checked | Things no feed has (Old Town ice rink, museum shows). |
+| Weekly venue nights | `data/recurring.json`, filled from the venue watcher | Only entries with `"status": "confirmed"` are shown. |
+
+If a source fails, its last good result (`data/sources/*.json`) is used, so the app never loses a whole source. `data/report.json` says what happened in the last run.
+
+Rules applied to everything: Tallinn only, not online, not over, at most 6 months ahead for small events and 18 months for concerts, festivals, theatre, sport and anything on a ticket site, nothing open longer than ~13 months (that's permanent, not temporary). Duplicates across sources are merged (same date, similar title, similar venue). The merged event keeps links to every source.
+
+## Weekly venue nights (quiz, bingo, karaoke)
+
+`data/watchlist.json` lists venue pages to check every 7 days for words like quiz, mälumäng, bingo or karaoke. `npm run watch` writes `data/watch-report.json`:
+
+- `needsReview`: a page mentions a watched word for the first time, or the text around it changed, or it disappeared.
+- `manual`: Facebook and Instagram pages, which can't be fetched, so a person has to look.
+- `stale`: confirmed nights not reconfirmed for 5 weeks.
+
+To confirm a night, add it to `data/recurring.json`:
+
+    {"id":"olearys-kristiine-quiz","t":"Quiz night (mälumäng)","v":"O'Learys Kristiine","addr":"Endla 45, Tallinn",
+     "cat":["talk"],"wd":3,"time":"19:00","free":true,"url":"https://…","status":"confirmed","checked":"2027-01-06"}
+
+`wd` is the weekday: 0 Sunday … 6 Saturday. Only confirm what the venue itself states (weekday and time).
+
+## Not collected, on purpose
+
+- **kluub.ee**: good Tallinn listings with per-venue bar nights, and robots.txt allows event pages, but every request is answered with a Vercel "Security Checkpoint" (HTTP 429) that only a real browser passes. Not collected; ask kluub.ee for a feed or a data partnership. Möku bingo was added by hand from its listing (medium confidence).
+- **huvi.tallinn.ee** (the city's "Mis toimub Tallinnas?", which replaced Kultuuriaken): it blocks automated clients with a browser check, and it has no open feed. Ask the city (huvi@tallinnlv.ee) for a data export or feed rather than working around the block.
+- **Facebook / Instagram**: no permitted way to read public events. Venues go on the manual list instead.
+
+## Running without your computer (GitHub)
+
+`.github/workflows/daily.yml` runs every morning at 04:00 UTC on GitHub's servers:
+venue check → collect → (optional) translate → commit `data/` and `site/` → publish `site/` to GitHub Pages.
+
+- No API key is needed for collecting. Page cache (`data/cache`) is kept with GitHub's cache, not in the repository.
+- Translation of new titles runs only if the repository has a secret named `ANTHROPIC_API_KEY`
+  (Settings → Secrets and variables → Actions). Without it, new titles show in their original language.
+- Manual run: Actions → Daily events → Run workflow.
+- GitHub Pages must be set to "GitHub Actions" (Settings → Pages → Source).

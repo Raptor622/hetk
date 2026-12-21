@@ -1,0 +1,95 @@
+{
+ "at": "2026-12-21T21:32:27.734Z",
+ "checked": [
+  {
+   "id": "alfred",
+   "found": 2,
+   "changed": false
+  },
+  {
+   "id": "taibutaja",
+   "found": 8,
+   "changed": false
+  },
+  {
+   "id": "winkel",
+   "found": 1,
+   "changed": false
+  },
+  {
+   "id": "fonoteek",
+   "found": 0,
+   "changed": false
+  }
+ ],
+ "needsReview": [
+  {
+   "id": "alfred",
+   "name": "Alfredi Pubi: Monday quiz, Fri/Sat live music",
+   "venue": "Alfredi Pubi, Rahumäe tee 25",
+   "url": "https://alfred.ee/uritused/",
+   "why": "first look",
+   "snippets": [
+    "Elav muusika – Alfredi Pubi Liigu sisu juurde Avaleht Menüü Päevapakkumised Üritused Peod & Catering Galerii Kontakt +372 6722 769 Broneeri laud Avaleht Menüü Päevapakkumised Üritused Peod & Catering Galerii Kontakt Rahumäe tee 25, Nõmme Helista 6722 769 Broneeri laud Üritused Reedeti ja laupäeviti ",
+    "04 Esmaspäev mälumäng MÄLUMÄNG ´´KELLE PEA ON PRÜGIKAST?´´ 4."
+   ],
+   "looksScheduled": true
+  },
+  {
+   "id": "taibutaja",
+   "name": "Taibutaja quiz league at OlyBet Bar & Grill",
+   "venue": "OlyBet Bar & Grill, Harju 6",
+   "url": "https://spordipilet.ee/turniirid/taibutaja/",
+   "why": "first look",
+   "snippets": [
+    "Taibutaja Mälumäng - Spordipilet Skip to content Ettevõtete Bowling Ettevõtete Padel 5.0 Ettevõtete Male TOP EAR Muusikamäng Fiktoriin Ettevõtete Discgolf Kirgas Kriit Riigiametnike karikasari 2027 Taibutaja Mälumäng Ettevõtete Bowling Ettevõtete Padel 5.0 Ettevõtete Male TOP EAR Muusikamäng Fiktori",
+    "Toimumiskohaks on OlyBet Bar & Grill (Harju 6, Tallinn) alustame 18.00 ja vastamisele tulevad viigilahutusküsimus ja 2 x 10 varia-teemalist küsimust!",
+    "Pärast esimest vooru (10 küsimust) loositakse kõikide osalevate võistkondade vahel välja 25€ OlyBet Bar & Grill kinkekaart.!",
+    "Mängu lõpus autasustatakse kinkekaartidega kolme esimest võistkonda (25€, 25€ & 25€), pärast 5.",
+    "Eeldusel, et esikolmiku koht on jagamisel, siis auhinnasaajad otsustab enne mängu küsitud viigilahutusküsimus.",
+    "Viigilise lõpptulemuse korral üldtabelis otsustavad paremusjärjestuse hooaja varasemad mängud ehk eelise saab võistkond kellel on kõrgeimad kohapunktid (esimesena vaadatakse esimesi kohtasid ja kui ka need on võrdsed, siis teisena vaadatakse teisi kohtasid jne.) Varasemad võitjad: hooaeg Kaitseliit ",
+    "R & R Tuumajaam Ujujad Mõigu Tekk Ajukramp KST Puhkus Mehhikos Vanad Koerad Kodus & Võõrsil Taibutaja Mälumängu 15.",
+    "hooaeg (Hooaeg koosneb kuuest mängust) 26.10.2026 (Sandra & Sandra / Kuugeldajad) 23.11.2026 (Kristjan Jääts) 07.12.2026 (Lauri Tammerand / Mihkel Jürisson / Tabula Rasa) 21.12.2026 (Rein Valdner / Olympic) 04.01.2027 (Kärt Hõbe / KompOtt Lepland) Varasemad võitjad: hooaeg Kaitseliit / AN2 hooaeg Tu"
+   ],
+   "looksScheduled": true
+  },
+  {
+   "id": "winkel",
+   "name": "Winkel: jam and comedy open mic",
+   "venue": "Winkel, Suur-Karja 8",
+   "url": "https://winkel.ee/kks/",
+   "why": "first look",
+   "snippets": [
+    "Comedy Estonia Open Mic – Vähemalt kord kuus tulevad külla Comedy Estonia püstijala koomikud ja vaba mikri vormis teevad huumorit."
+   ],
+   "looksScheduled": false
+  }
+ ],
+ "manual": [
+  {
+   "id": "moku-social",
+   "name": "Möku on Instagram/Facebook",
+   "url": "https://www.instagram.com/",
+   "lookFor": [
+    "quiz",
+    "mälumäng",
+    "malumang",
+    "bingo",
+    "karaoke",
+    "open mic",
+    "jam",
+    "trivia",
+    "викторин",
+    "бинго"
+   ]
+  }
+ ],
+ "stale": [
+  {
+   "id": "moku-bingo",
+   "t": "Tallinn Bingo Night",
+   "checked": "2026-11-11"
+  }
+ ],
+ "errors": []
+}

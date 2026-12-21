@@ -1,0 +1,99 @@
+[
+ {
+  "id": "alfred",
+  "name": "Alfredi Pubi: Monday quiz, Fri/Sat live music",
+  "venue": "Alfredi Pubi, Rahumäe tee 25",
+  "url": "https://alfred.ee/uritused/",
+  "lookFor": [
+   "mälumäng",
+   "esmaspäeviti",
+   "reedeti",
+   "laupäeviti",
+   "elav muusika"
+  ],
+  "everyDays": 7,
+  "note": "Confirmed 2026-12-21 (alfred-malumang, alfred-live-fri, alfred-live-sat in recurring.json)."
+ },
+ {
+  "id": "taibutaja",
+  "name": "Taibutaja quiz league at OlyBet Bar & Grill",
+  "venue": "OlyBet Bar & Grill, Harju 6",
+  "url": "https://spordipilet.ee/turniirid/taibutaja/",
+  "lookFor": [
+   "mälumäng",
+   "OlyBet",
+   "hooaja",
+   "mäng"
+  ],
+  "everyDays": 7,
+  "note": "Not weekly: a season of dated games, 18:00, 5 € per person. Dates are on the Ajakava page; add them as dated events, not as a weekly night."
+ },
+ {
+  "id": "winkel",
+  "name": "Winkel: jam and comedy open mic",
+  "venue": "Winkel, Suur-Karja 8",
+  "url": "https://winkel.ee/kks/",
+  "lookFor": [
+   "jam",
+   "open mic",
+   "comedy",
+   "stand-up"
+  ],
+  "everyDays": 7,
+  "note": "Site says jam 'most weeks' and comedy open mic 'at least monthly'; exact dates only on Facebook. Don't confirm as weekly."
+ },
+ {
+  "id": "fonoteek",
+  "name": "Fonoteek programme (trivia, club nights)",
+  "venue": "Fonoteek",
+  "url": "https://fonoteek.ee/programm/",
+  "lookFor": [
+   "trivia",
+   "quiz",
+   "mälumäng",
+   "club",
+   "klubi"
+  ],
+  "everyDays": 7,
+  "note": "Dated events, ticketed on gateme.com. A candidate for a proper collector."
+ },
+ {
+  "id": "olearys-kristiine",
+  "name": "O'Learys Kristiine: quiz / mälumäng?",
+  "venue": "O'Learys Kristiine, Endla 45",
+  "url": "https://ee.olearys.club/kristiine/",
+  "lookFor": [
+   "quiz",
+   "mälumäng",
+   "malumang",
+   "bingo",
+   "karaoke",
+   "trivia",
+   "викторин"
+  ],
+  "everyDays": 7,
+  "note": "Unconfirmed. The site lists only bowling; nights are likely only on social media."
+ },
+ {
+  "id": "moku-tallinn",
+  "name": "Möku: Wednesday bingo night",
+  "venue": "Möku, Telliskivi 57/1",
+  "url": "https://www.kluub.ee/en/moku",
+  "lookFor": [
+   "bingo",
+   "quiz",
+   "karaoke"
+  ],
+  "everyDays": 7,
+  "note": "Added 2026-12-21 at medium confidence from kluub.ee (sessions 4 and 11 Nov 2026). Re-confirm weekly; kluub.ee rate-limits, so fetch once and slowly."
+ },
+ {
+  "id": "moku-social",
+  "name": "Möku on Instagram/Facebook",
+  "venue": "Möku, Telliskivi 57/1",
+  "url": "https://www.instagram.com/",
+  "manual": true,
+  "everyDays": 7,
+  "note": "Fill in the bar's real profile URL. Social sites can't be fetched; check by hand, or later via the Instagram Graph API Business Discovery endpoint with an approved Meta app."
+ }
+]

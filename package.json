@@ -1,0 +1,19 @@
+{
+  "name": "hetk-collector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Collects temporary events in Tallinn from public sources into one events.json",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node src/collect.js",
+    "watch": "node src/watch.js",
+    "daily": "node src/watch.js && node src/collect.js",
+    "translate": "node scripts/translate.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}
