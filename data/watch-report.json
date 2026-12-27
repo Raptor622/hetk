@@ -1,6 +1,12 @@
 {
- "at": "2026-12-26T10:40:35.200Z",
- "checked": [],
+ "at": "2026-12-27T10:45:37.881Z",
+ "checked": [
+  {
+   "id": "olearys-kristiine",
+   "found": 0,
+   "changed": false
+  }
+ ],
  "needsReview": [],
  "manual": [
   {
@@ -28,5 +34,11 @@
    "checked": "2026-11-11"
   }
  ],
- "errors": []
+ "errors": [
+  {
+   "id": "moku-tallinn",
+   "url": "https://www.kluub.ee/en/moku",
+   "error": "HTTP 429"
+  }
+ ]
 }
