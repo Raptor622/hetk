@@ -1,25 +1,25 @@
 {
- "at": "2026-12-28T12:35:52.099Z",
- "today": "2026-12-28",
+ "at": "2026-12-29T11:47:15.167Z",
+ "today": "2026-12-29",
  "sources": {
   "fienta": {
    "ok": true,
-   "count": 1242,
+   "count": 1255,
    "seconds": 23
   },
   "piletilevi": {
    "ok": true,
-   "count": 588,
-   "seconds": 92
+   "count": 373,
+   "seconds": 433
   },
   "visittallinn": {
    "ok": true,
-   "count": 675,
-   "seconds": 2
+   "count": 662,
+   "seconds": 1
   },
   "piletimaailm": {
    "ok": true,
-   "count": 75,
+   "count": 77,
    "seconds": 2
   },
   "akis": {
@@ -42,35 +42,35 @@
   }
  },
  "dropped": {
-  "permanent (open over a year)": 28,
-  "not an event (gift card, pass, office)": 137,
+  "permanent (open over a year)": 26,
+  "not an event (gift card, pass, office)": 101,
   "more than 18 months away": 3,
-  "already over": 440,
+  "already over": 436,
   "small event more than 6 months away": 2,
-  "duplicate merged": 350
+  "duplicate merged": 318
  },
- "untranslated": 90,
- "total": 1749,
+ "untranslated": 85,
+ "total": 1610,
  "byKind": {
-  "range": 94,
-  "once": 1652,
+  "range": 92,
+  "once": 1515,
   "weekly": 3
  },
  "byCategory": {
-  "art": 283,
-  "other": 45,
-  "family": 175,
-  "talk": 455,
-  "music": 345,
-  "party": 179,
-  "theatre": 670,
+  "art": 274,
+  "other": 15,
+  "family": 166,
+  "talk": 463,
+  "music": 299,
+  "party": 170,
+  "theatre": 625,
   "market": 9,
-  "season": 80,
-  "food": 148,
-  "sport": 136,
-  "comedy": 66,
-  "bar": 115,
-  "fest": 80,
-  "film": 42
+  "season": 74,
+  "food": 141,
+  "sport": 127,
+  "bar": 104,
+  "comedy": 44,
+  "fest": 76,
+  "film": 37
  }
 }

@@ -1,47 +1,7 @@
 {
- "at": "2026-12-28T12:35:40.795Z",
- "checked": [
-  {
-   "id": "alfred",
-   "found": 2,
-   "changed": false
-  },
-  {
-   "id": "taibutaja",
-   "found": 8,
-   "changed": true
-  },
-  {
-   "id": "winkel",
-   "found": 1,
-   "changed": false
-  },
-  {
-   "id": "fonoteek",
-   "found": 0,
-   "changed": false
-  }
- ],
- "needsReview": [
-  {
-   "id": "taibutaja",
-   "name": "Taibutaja quiz league at OlyBet Bar & Grill",
-   "venue": "OlyBet Bar & Grill, Harju 6",
-   "url": "https://spordipilet.ee/turniirid/taibutaja/",
-   "why": "text changed",
-   "snippets": [
-    "Taibutaja Mälumäng - Spordipilet Skip to content Ettevõtete Bowling Ettevõtete Padel 5.0 Ettevõtete Male TOP EAR Muusikamäng Fiktoriin Ettevõtete Discgolf Kirgas Kriit Riigiametnike karikasari 2027 Taibutaja Mälumäng Ettevõtete Bowling Ettevõtete Padel 5.0 Ettevõtete Male TOP EAR Muusikamäng Fiktori",
-    "Toimumiskohaks on OlyBet Bar & Grill (Harju 6, Tallinn) alustame 18.00 ja vastamisele tulevad viigilahutusküsimus ja 2 x 10 varia-teemalist küsimust!",
-    "Pärast esimest vooru (10 küsimust) loositakse kõikide osalevate võistkondade vahel välja 25€ OlyBet Bar & Grill kinkekaart.!",
-    "Mängu lõpus autasustatakse kinkekaartidega kolme esimest võistkonda (25€, 25€ & 25€), pärast 5.",
-    "Eeldusel, et esikolmiku koht on jagamisel, siis auhinnasaajad otsustab enne mängu küsitud viigilahutusküsimus.",
-    "Viigilise lõpptulemuse korral üldtabelis otsustavad paremusjärjestuse hooaja varasemad mängud ehk eelise saab võistkond kellel on kõrgeimad kohapunktid (esimesena vaadatakse esimesi kohtasid ja kui ka need on võrdsed, siis teisena vaadatakse teisi kohtasid jne.) Varasemad võitjad: hooaeg Kaitseliit ",
-    "Laurence KompOtt Lepland PPT Kuugeldajad Sprotid Õlus Kratt Suvalised Spice Girls Ropakilu Lambid R & R Tabula Rasa Mirteli Pohlad Vanad Koerad Ajukramp Meniscus Ujujad Mõigu Tekk Tuumajaam AN2 Taibutaja Mälumängu 15.",
-    "hooaeg (Hooaeg koosneb kuuest mängust) 26.10.2026 (Sandra & Sandra / Kuugeldajad) 23.11.2026 (Kristjan Jääts) 07.12.2026 (Lauri Tammerand / Mihkel Jürisson / Tabula Rasa) 21.12.2026 (Rein Valdner / Olympic) 04.01.2027 (Kärt Hõbe / KompOtt Lepland) Varasemad võitjad: hooaeg Kaitseliit / AN2 hooaeg Tu"
-   ],
-   "looksScheduled": true
-  }
- ],
+ "at": "2026-12-29T11:47:08.564Z",
+ "checked": [],
+ "needsReview": [],
  "manual": [
   {
    "id": "moku-social",
