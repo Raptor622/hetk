@@ -19,6 +19,7 @@ Or one part: `npm run collect`, `npm run watch`. Node 20+ and no dependencies.
 | AKIS (Tallinn permits) | Open data XML feed of public-event permits | Finds small local outdoor events. No description or price; links to the permit. |
 | Visit Estonia (national tourism data) | Open data XLSX on andmed.eesti.ee, read with the system `unzip` | CC BY 4.0. Mostly summer events; few in winter. |
 | Curated | `data/curated.json`, hand-checked | Things no feed has (Old Town ice rink, museum shows). |
+| Instagram | JSON files in `data/instagram/`, sent in by Muse | Format and rules: `docs/instagram-events.md`. Check with `npm run check:instagram`. Nothing is fetched from Instagram. |
 | Weekly venue nights | `data/recurring.json`, filled from the venue watcher | Only entries with `"status": "confirmed"` are shown. |
 
 If a source fails, its last good result (`data/sources/*.json`) is used, so the app never loses a whole source. `data/report.json` says what happened in the last run.
@@ -44,7 +45,7 @@ To confirm a night, add it to `data/recurring.json`:
 
 - **kluub.ee**: good Tallinn listings with per-venue bar nights, and robots.txt allows event pages, but every request is answered with a Vercel "Security Checkpoint" (HTTP 429) that only a real browser passes. Not collected; ask kluub.ee for a feed or a data partnership. Möku bingo was added by hand from its listing (medium confidence).
 - **huvi.tallinn.ee** (the city's "Mis toimub Tallinnas?", which replaced Kultuuriaken): it blocks automated clients with a browser check, and it has no open feed. Ask the city (huvi@tallinnlv.ee) for a data export or feed rather than working around the block.
-- **Facebook / Instagram**: no permitted way to read public events. Venues go on the manual list instead.
+- **Facebook / Instagram**: no permitted way to read public events. Venues go on the manual list, and events found on Instagram are sent in as files (see Sources).
 
 ## Running without your computer (GitHub)
 

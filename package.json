@@ -11,7 +11,8 @@
     "collect": "node src/collect.js",
     "watch": "node src/watch.js",
     "daily": "node src/watch.js && node src/collect.js",
-    "translate": "node scripts/translate.js"
+    "translate": "node scripts/translate.js",
+    "check:instagram": "node src/sources/instagram.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "latest"

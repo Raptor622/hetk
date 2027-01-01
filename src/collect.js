@@ -8,9 +8,10 @@ import visitTallinn from './sources/visittallinn.js';
 import akis from './sources/akis.js';
 import piletimaailm from './sources/piletimaailm.js';
 import tourismdb from './sources/tourismdb.js';
+import instagram from './sources/instagram.js';
 
 const SOURCES = { fienta, piletilevi, visittallinn: visitTallinn, piletimaailm, akis, tourismdb };
-const PRIORITY = ['Curated', 'Venue website', 'Fienta', 'Piletilevi', 'Piletimaailm', 'Visit Tallinn', 'Visit Estonia (national tourism data)', 'Tallinn permits (AKIS)'];
+const PRIORITY = ['Curated', 'Venue website', 'Fienta', 'Piletilevi', 'Piletimaailm', 'Visit Tallinn', 'Visit Estonia (national tourism data)', 'Instagram', 'Tallinn permits (AKIS)'];
 const HORIZON_DAYS = 180;      // how far ahead we keep small one-off events
 // Concerts, festivals, big sport and anything already on sale at a ticket site are announced
 // far ahead (a summer stadium concert goes on sale a year before), so they are kept for longer.
@@ -48,11 +49,13 @@ const recurring = (await readJSON(path.join(DATA, 'recurring.json'), [])).filter
   .map(r => ({ id: `weekly:${r.id}`, t: r.t, v: r.v, addr: r.addr || null, cat: r.cat || ['other'], kind: 'weekly', wd: r.wd,
     s: r.since || today, e: r.until || null, times: r.time ? [r.time] : [], free: !!r.free, price: r.price || null,
     d: r.d || '', src: 'Venue website', url: r.url, checked: r.checked, tEn: r.tEn, lang: r.lang }));
-const instagram = (await readJSON(path.join(DATA, 'instagram.json'), [])).map(e => ({ ...e, src: 'Instagram' }));
-report.sources.instagram = { ok: true, count: instagram.length };
 report.sources.curated = { ok: true, count: curated.length };
 report.sources.recurring = { ok: true, count: recurring.length };
-all.push(...curated, ...recurring, ...instagram);
+// Events sent in from Instagram posts (data/instagram/). No files is fine, so this isn't one of SOURCES.
+const insta = await instagram();
+report.sources.instagram = { ok: true, count: insta.items.length, rejected: insta.rejected };
+if (insta.rejected.length) console.log('instagram, rejected:', JSON.stringify(insta.rejected));
+all.push(...curated, ...recurring, ...insta.items);
 
 // 2. Clean up and classify.
 const kept = [];
@@ -102,7 +105,7 @@ for (const e of kept) {
   const needs = titleLang === 'et' || titleLang === 'ru' || (!titleLang && (e.lang === 'et' || e.lang === 'ru'));
   if (!needs) continue;
   const en = translations[e.t];
-  if (en) { if (en !== e.t) e.tEn = en; } else toTranslate.add(e.t);
+  if (en) { if (en !== e.t) e.tEn = en; } else if (!e.tEn) toTranslate.add(e.t);
 }
 await writeJSON(path.join(DATA, 'to-translate.json'), [...toTranslate]);
 report.untranslated = toTranslate.size;
@@ -133,11 +136,12 @@ for (const e of kept) {
     twin.times = [...new Set(twin.times.concat(e.times))].sort();
     twin.cat = [...new Set(twin.cat.filter(c => c !== 'other').concat(e.cat.filter(c => c !== 'other')))];
     if (!twin.cat.length) twin.cat = ['other'];
-    if (!twin.also.some(a => a.src === e.src)) twin.also.push({ src: e.src, url: e.url });
+    // Two posts about one night stay one event; other links it came with (tickets) are kept too.
+    for (const a of [{ src: e.src, url: e.url }, ...(e.also || [])]) if (a.src !== twin.src && !twin.also.some(b => b.src === a.src)) twin.also.push(a);
     drop('duplicate merged');
     continue;
   }
-  const item = { ...e, also: [], _tt: tt, _vt: vt, _nt: nt };
+  const item = { ...e, also: [...(e.also || [])], _tt: tt, _vt: vt, _nt: nt };
   list.push(item); buckets.set(key, list); merged.push(item);
 }
 

@@ -58,6 +58,7 @@ jobs:
           git config user.email "hetk-bot@users.noreply.github.com"
           git add data site
           git diff --cached --quiet || git commit -m "Daily events $(date -u +%F)"
+          git pull --rebase   # someone may have sent events while this ran
           git push
 
       - uses: actions/configure-pages@v5
