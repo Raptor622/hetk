@@ -276,7 +276,7 @@ function drawDetail(e){
       ${kin.length ? `<h2>Other dates</h2><div class="chips scroller dates">${kin.slice(0, 14).map(x => `<button class="chip" type="button" data-id="${esc(x.id)}">${esc(C.DOW[pd(x.s).getDay()])} ${esc(fmt(pd(x.s)))}${C.timeText(x) ? ', ' + esc(C.timeText(x)) : ''}</button>`).join('')}</div>` : ''}
       ${C.russian(e.d) ? '<h2>About</h2><p class="desc">The description is in Russian. You can read it at the source.</p>' : e.d ? `<h2>About</h2><p class="desc" ${e.lang ? `lang="${esc(e.lang)}"` : ''}>${esc(e.d)}</p>` : ''}
       ${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}
-      ${e.kind === 'weekly' && e.checked ? `<p class="note">Weekly night, last confirmed on the venue's own site on ${esc(e.checked)}.</p>` : ''}
+      ${e.kind === 'weekly' && e.checked ? `<p class="note">Weekly night, last confirmed ${e.src === 'Instagram' ? 'on Instagram' : "on the venue's own site"} on ${esc(e.checked)}.</p>` : ''}
       ${/AKIS/.test(e.src) ? "<p class=\"note\">Found in the city's public-event permits. Times and details are on the permit page.</p>" : ''}
       ${sources.length ? `<h2>Source${sources.length > 1 ? 's' : ''}</h2><div class="links">${sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src || 'Website')}${icon('out')}</a>`).join('')}</div>` : ''}
       ${e.mine ? `<div class="row"><button class="btn" type="button" data-del="${esc(e.id)}">Remove my suggestion</button></div>` : ''}
@@ -425,7 +425,7 @@ $('listBack').innerHTML = icon('back');
 document.querySelectorAll('.panelhead .round').forEach(b => b.innerHTML = icon('x'));
 $('maptools').innerHTML = `<button class="round" type="button" data-zoom="1" aria-label="Zoom in">${icon('plus')}</button><button class="round" type="button" data-zoom="-1" aria-label="Zoom out">${icon('minus')}</button><button class="round" type="button" data-area aria-label="Set my area">${icon('locate')}</button>`;
 route();
-const SRC = {fienta:'Fienta', piletilevi:'Piletilevi', visittallinn:'Visit Tallinn', piletimaailm:'Piletimaailm', akis:'Tallinn permits', tourismdb:'Visit Estonia data', curated:'Hand-checked', recurring:'Weekly venue nights'};
+const SRC = {fienta:'Fienta', piletilevi:'Piletilevi', visittallinn:'Visit Tallinn', piletimaailm:'Piletimaailm', akis:'Tallinn permits', tourismdb:'Visit Estonia data', curated:'Hand-checked', recurring:'Weekly venue nights', instagram:'Instagram'};
 C.load().then(() => {
   ready = true;
   const placed = C.EVENTS.filter(where).length;
@@ -435,3 +435,6 @@ C.load().then(() => {
   console.error(err);
   $('feed').innerHTML = $('results').innerHTML = `<p class="empty"><b>Couldn't load the events</b>Check your connection and reload the page.</p>`;
 });
+
+// Installable, and opens offline. Only on a real site: previews may not allow it.
+if ('serviceWorker' in navigator && !/claude/.test(location.host)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
