@@ -48,9 +48,11 @@ const recurring = (await readJSON(path.join(DATA, 'recurring.json'), [])).filter
   .map(r => ({ id: `weekly:${r.id}`, t: r.t, v: r.v, addr: r.addr || null, cat: r.cat || ['other'], kind: 'weekly', wd: r.wd,
     s: r.since || today, e: r.until || null, times: r.time ? [r.time] : [], free: !!r.free, price: r.price || null,
     d: r.d || '', src: 'Venue website', url: r.url, checked: r.checked, tEn: r.tEn, lang: r.lang }));
+const instagram = (await readJSON(path.join(DATA, 'instagram.json'), [])).map(e => ({ ...e, src: 'Instagram' }));
+report.sources.instagram = { ok: true, count: instagram.length };
 report.sources.curated = { ok: true, count: curated.length };
 report.sources.recurring = { ok: true, count: recurring.length };
-all.push(...curated, ...recurring);
+all.push(...curated, ...recurring, ...instagram);
 
 // 2. Clean up and classify.
 const kept = [];
