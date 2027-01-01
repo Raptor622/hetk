@@ -1,6 +1,6 @@
 # Redesign brief
 
-Status: agreed direction, not started. Read the project first and show Enrik a short plan before coding.
+Status: built on the `redesign` branch, including the skyline. Not merged. Merge only when Enrik says so.
 
 ## Goal
 
@@ -41,4 +41,5 @@ Main colours: dark gray and dark blue.
 
 ## Later, not now
 
-- Tallinn skyline in the background. Leave room for it, don't draw it yet.
+- Real GPS for "Near you" (now the person picks an area).
+- Photos, if the sources allow reuse. Until then, drawn covers.

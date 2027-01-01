@@ -1,0 +1,1390 @@
+{
+"about": "Coordinates [lat, lng] for addresses and venues in events.json, written by scripts/geocode.py. null = not found.",
+"various": [
+"Different places"
+],
+"source": "Overture Maps addresses (Estonian address data)",
+"address": {
+", Suur-Karja 21, Tallinn": [
+59.43513,
+24.74729
+],
+"10 Toompea, 10130 Tallinn, Harju maakond": [
+59.43188,
+24.73886
+],
+"10112 Tallinn, Harju maakond": null,
+"10137 Tallinn, Harju maakond": null,
+"10149 Tallinn, Harju maakond": null,
+"10412 Tallinn, Harju County": null,
+"10412 Tallinn, Harju maakond": null,
+"10414 Tallinn, Harju maakond": null,
+"11314 Tallinn, Harju maakond": null,
+"11712 Tallinn, Harju maakond": null,
+"A. Weizenbergi 34, Tallinn": [
+59.43677,
+24.79578
+],
+"A. Weizenbergi 37, 10127 Tallinn": [
+59.43845,
+24.79083
+],
+"A. Weizenbergi tn 34, Kesklinna, Tallinn": [
+59.43677,
+24.79578
+],
+"A. Weizenbergi tänav 37, 10127 Tallinn, Harju maakond": [
+59.43845,
+24.79083
+],
+"Ahtri 6, 10117 Tallinn, Harju maakond": [
+59.43992,
+24.75798
+],
+"Ahtri 8, Tallinn": [
+59.43921,
+24.76286
+],
+"Aia 13, 10111 Tallinn, Harju": [
+59.43953,
+24.75043
+],
+"Aia 13, Tallinn, Harju": [
+59.43953,
+24.75043
+],
+"Aia tänav 13, 10111 Tallinn, Harju maakond": [
+59.43953,
+24.75043
+],
+"Aia tänav 18, 10111 Tallinn, Harju maakond": [
+59.43974,
+24.7513
+],
+"Aia tänav 20, 10111 Tallinn, Harju maakond": [
+59.44064,
+24.75034
+],
+"Aia tänav 7, 10111 Tallinn, Harju maakond": [
+59.43829,
+24.75108
+],
+"Akadeemia tee 30, 12611 Tallinn, Harju maakond": [
+59.39978,
+24.6649
+],
+"Ankru 10, 11713 Tallinn, Harju maakond": [
+59.45473,
+24.67471
+],
+"Ankru 8, 11713 Tallinn, Harju maakond": [
+59.45539,
+24.67603
+],
+"Ankru tänav 10, 11713 Tallinn, Harju maakond": [
+59.45473,
+24.67471
+],
+"Ankru tänav 8, 11713 Tallinn, Harju maakond": [
+59.45539,
+24.67603
+],
+"Asula tänav 11, 11312 Tallinn, Harju maakond": [
+59.41673,
+24.7365
+],
+"E. Vilde tee 118, 12614 Tallinn": [
+59.40395,
+24.66631
+],
+"Eduard Vilde tee 118, 12614 Tallinn, Harju maakond": [
+59.40411,
+24.66629
+],
+"Ehitajate tee 5, 12616 Tallinn, Harju maakond": [
+59.3944,
+24.66786
+],
+"Ehitajate tee 5, 19086 Tallinn, Harju maakond": [
+59.3944,
+24.66786
+],
+"Ehitajate tee 5, 19086 Tallinn, Harjumaa": [
+59.3944,
+24.66786
+],
+"Endla 15, 10122 Tallinn, Harju maakond": [
+59.42908,
+24.73494
+],
+"Endla tänav 15, 10122 Tallinn, Harju maakond": [
+59.42908,
+24.73494
+],
+"Endla tänav 8, 10122 Tallinn, Harju maakond": [
+59.42986,
+24.73434
+],
+"Erinevad kohad, Tallinn": null,
+"Estonia puiestee 4, 10148 Tallinn, Harju maakond": [
+59.43453,
+24.75068
+],
+"Estonia puiestee 7, 10143 Tallinn, Harju maakond": [
+59.43429,
+24.75266
+],
+"Estonia puiestee 8, 15044 Tallinn, Harju maakond": [
+59.4332,
+24.74758
+],
+"Estonia puiestee 9, 10143 Tallinn, Harju maakond": [
+59.43385,
+24.75078
+],
+"F. R. Kreutzwaldi tänav 14, 10124 Tallinn, Harju maakond": [
+59.43536,
+24.7687
+],
+"Gümnaasiumi tänav 3, 10133 Tallinn, Harju maakond": [
+59.44004,
+24.74258
+],
+"Harju tänav 32, 10130 Tallinn, Harju maakond": [
+59.4357,
+24.74366
+],
+"Harju tänav 6, 10130 Tallinn, Harju maakond": [
+59.43435,
+24.74283
+],
+"Helme tänav 18, 10614 Tallinn, Harju maakond": [
+59.43956,
+24.70072
+],
+"Hobujaama 12, 10117 Tallinn, Harjumaa": [
+59.43861,
+24.75934
+],
+"Hobujaama tänav 12, 10117 Tallinn, Harju maakond": [
+59.43861,
+24.75934
+],
+"J. Koorti tänav 22, 13623 Tallinn, Harju maakond": [
+59.44062,
+24.83137
+],
+"Jaama 18, 11615 Tallinn, Harju maakond": [
+59.38627,
+24.68607
+],
+"Jaama tänav 18, 11615 Tallinn, Harju maakond": [
+59.38627,
+24.68607
+],
+"Jalgpalli tänav 19, 10139 Tallinn, Harju maakond": [
+59.42031,
+24.73245
+],
+"Jalgpalli tänav 21, 11312 Tallinn, Harju maakond": [
+59.42066,
+24.73208
+],
+"Juhan Sütiste tee 17/1, 13419 Tallinn, Harju maakond": [
+59.39955,
+24.70067
+],
+"Juhkentali 14, 10132 Tallinn, Harju maakond": [
+59.42792,
+24.76124
+],
+"Juhkentali tn 12, Tallinn": [
+59.42732,
+24.76072
+],
+"Kadaka tee 4, 10621 Tallinn, Harju maakond": [
+59.41587,
+24.6848
+],
+"Kadaka tee 98c, 13524 Tallinn, Harju maakond": [
+59.39419,
+24.62848
+],
+"Kalaranna tänav 8, 10415 Tallinn, Harju maakond": [
+59.44814,
+24.74538
+],
+"Kalaranna tänav 8-10, 10415 Tallinn, Harju maakond": [
+59.44814,
+24.74538
+],
+"Kari tänav 13, 10311 Tallinn, Harju maakond": [
+59.44628,
+24.69357
+],
+"Kaubamaja 6, 10143 Tallinn, Harju maakond": [
+59.4346,
+24.75545
+],
+"Kaubamaja tänav 6, 10143 Tallinn, Harju maakond": [
+59.4346,
+24.75545
+],
+"Kentmanni tänav 4, 10116 Tallinn, Harju maakond": [
+59.43238,
+24.74854
+],
+"Kevade tänav 4a, 10137 Tallinn, Harju maakond": [
+59.43439,
+24.73158
+],
+"Kibuvitsa 20-11, Tallinn, Harju maakond": [
+59.429,
+24.71702
+],
+"Kivimäe tänav 25, 10919 Tallinn, Harju maakond": [
+59.3814,
+24.6461
+],
+"Komandandi tee 2, 10130 Tallinn, Harjumaa": [
+59.43475,
+24.7413
+],
+"Kopli 1, 10412 Tallinn, Harju maakond": [
+59.44115,
+24.73502
+],
+"Kopli 99b, 11713 Tallinn, Harju maakond": [
+59.46091,
+24.66788
+],
+"Kopli Tallinn, Tallinn": null,
+"Kopli tänav 1, 10412 Tallinn, Harju maakond": [
+59.44115,
+24.73502
+],
+"Kopli tänav 101, 11712 Tallinn, Harju maakond": [
+59.4621,
+24.6645
+],
+"Kopli tänav 25, 10412 Tallinn, Harju maakond": [
+59.4481,
+24.71069
+],
+"Kopli tänav 25a, 10412 Tallinn, Harju maakond": [
+59.44868,
+24.71052
+],
+"Kopli, Tallinn": null,
+"Kotzebue tänav 16, 10411 Tallinn, Harju maakond": [
+59.44282,
+24.73689
+],
+"Krulli 2b (Kopli 70a), 10412 Tallinn, Harju maakond": [
+59.44626,
+24.71877
+],
+"Krulli tänav 2B, 10412 Tallinn, Harju maakond": [
+59.44626,
+24.71877
+],
+"Krulli tänav 2B, 10416 Tallinn, Harju maakond": [
+59.44626,
+24.71877
+],
+"Krulli tänav 2b, 10416 Tallinn, Harju maakond": [
+59.44626,
+24.71877
+],
+"Kursi 3, 10415 Tallinn, Harju": [
+59.44432,
+24.74969
+],
+"Kursi 3, 10415 Tallinn, Harjumaa": [
+59.44432,
+24.74969
+],
+"Kursi 3, Tallinn (from the A door, right under the big chimney), 10415 Tallinn, Harju maakond": [
+59.44432,
+24.74969
+],
+"Kursi tn 3, 10415 Tallinn, Harju maakond": [
+59.44432,
+24.74969
+],
+"Kursi tn 3, Tallinn": [
+59.44432,
+24.74969
+],
+"Kursi tänav 3, 10415 Tallinn, Harju maakond": [
+59.44432,
+24.74969
+],
+"Köie tänav 18, 10415 Tallinn, Harju maakond": [
+59.44883,
+24.73708
+],
+"L. Koidula tänav 34a, 10150 Tallinn, Harju maakond": [
+59.43655,
+24.78664
+],
+"L.Koidula 21c, 10127 Tallinn, Harjumaakond": [
+59.43639,
+24.78914
+],
+"Lai 17, 10133 Tallinn, Harju maakond": [
+59.43966,
+24.7444
+],
+"Lai 19, 10133 Tallinn, Harju maakond": [
+59.44014,
+24.74487
+],
+"Lai 19, 68606 Tallinn, Harju maakond": [
+59.44014,
+24.74487
+],
+"Lai 20, 10133 Tallinn, Harju maakond": [
+59.4389,
+24.74495
+],
+"Lai 23, 10133 Tallinn, Harju maakond": [
+59.44017,
+24.7449
+],
+"Lai 30, 10133 Tallinn, Harju maakond": [
+59.43954,
+24.74551
+],
+"Lai 47, 10133 Tallinn, Harju maakond": [
+59.44205,
+24.74732
+],
+"Lai tn 1, Kesklinna, Tallinn": [
+59.43847,
+24.74333
+],
+"Lembitu tänav 12, 10114 Tallinn, Harju maakond": [
+59.43056,
+24.75517
+],
+"Lennujaama tee 2, 11101 Tallinn, Harju maakond": [
+59.41967,
+24.79339
+],
+"Liivalaia tänav 11/1, 10118 Tallinn, Harju maakond": [
+59.42844,
+24.74914
+],
+"Liivalaia tänav 11/1, 10134 Tallinn, Harju maakond": [
+59.42844,
+24.74914
+],
+"Liivalaia tänav 40, 10145 Tallinn, Harju maakond": [
+59.43087,
+24.76129
+],
+"Logi 4/2, 10111 Tallinn, Harju maakond": [
+59.44825,
+24.76503
+],
+"Logi tänav 4, 10111 Tallinn, Harju maakond": [
+59.44653,
+24.76141
+],
+"Lootsi tänav 10, 10151 Tallinn, Harju maakond": [
+59.44183,
+24.76506
+],
+"Lootsi tänav 11, 10151 Tallinn, Harju maakond": null,
+"Lootsi tänav 8, 10151 Tallinn, Harju maakond": [
+59.44084,
+24.76533
+],
+"Luha tänav 20, 10131 Tallinn, Harju maakond": [
+59.42461,
+24.73611
+],
+"Luha tänav 40, 10613 Tallinn, Harju maakond": [
+59.42345,
+24.74169
+],
+"Lõõtsa tn 2a, Lasnamäe, Tallinn": [
+59.42255,
+24.80091
+],
+"Maakri tänav 23, 10415 Tallinn, Harju maakond": [
+59.43258,
+24.75998
+],
+"Madara tänav 22a, 10613 Tallinn, Harju maakond": [
+59.43055,
+24.72071
+],
+"Maneeži 3, 10117 Tallinn, Harju maakond": [
+59.43679,
+24.76111
+],
+"Maneeži 3, neljas korrus, 10117 Tallinn, Harju maakond": [
+59.43679,
+24.76111
+],
+"Maneeži tänav 3, neljas korrus, 10117 Tallinn, Harju maakond": [
+59.43679,
+24.76111
+],
+"Marati 5, 10151 Tallinn, Harju maakond": [
+59.45594,
+24.67499
+],
+"Marati 5-a, Tallinn": [
+59.45594,
+24.67499
+],
+"Marati tn 5-2, 11712 Tallinn": [
+59.45594,
+24.67499
+],
+"Marati tänav 5, 10151 Tallinn, Harju maakond": [
+59.45594,
+24.67499
+],
+"Marati tänav 5, 11712 Tallinn, Harju maakond": [
+59.45594,
+24.67499
+],
+"Masina 22, 10113 Tallinn, Harju maakond": [
+59.42657,
+24.77876
+],
+"Meistri tänav 22, 13517 Tallinn, Harju maakond": [
+59.41557,
+24.65848
+],
+"Mere pst 3, 10111 Tallinn, Harjumaa": [
+59.43795,
+24.75294
+],
+"Mere pst 5": [
+59.43853,
+24.75294
+],
+"Mere pst.5, Tallinn": [
+59.43853,
+24.75294
+],
+"Mere puiestee 4, 10111 Tallinn, Harju maakond": [
+59.43789,
+24.75435
+],
+"Mere puiestee 5, 10111 Tallinn, Harju maakond": [
+59.43853,
+24.75294
+],
+"Mustamäe tee 43, 10619 Tallinn, Harju maakond": [
+59.42227,
+24.69907
+],
+"Mäealuse street 2/4, building A, 3rd floor, 12618 Tallinn, Harju County": [
+59.39661,
+24.65745
+],
+"Mäealuse tänav 2, 12618 Tallinn, Harju maakond": [
+59.39631,
+24.6585
+],
+"Müürivahe 12, 10146 Tallinn, Harju maakond": [
+59.43484,
+24.74512
+],
+"Müürivahe 16, 10146 Tallinn, Harju maakond": [
+59.43476,
+24.74594
+],
+"Müürivahe 31, 10140 Tallinn, Harju maakond": [
+59.43734,
+24.74917
+],
+"Narva maantee 13, 10151 Tallinn, Harju maakond": [
+59.43785,
+24.76586
+],
+"Narva maantee 4, 10117 Tallinn, Harju maakond": [
+59.43701,
+24.76002
+],
+"Narva maantee 51, 10120 Tallinn, Harju maakond": [
+59.43991,
+24.7766
+],
+"Narva maantee 63, 10120 Tallinn, Harju maakond": [
+59.44039,
+24.78084
+],
+"Narva maantee 7, 10117 Tallinn, Harju maakond": [
+59.43751,
+24.75966
+],
+"Narva maantee 7d, 10117 Tallinn, Harju maakond": [
+59.43801,
+24.76047
+],
+"Narva maantee 95, 10127 Tallinn, Harju maakond": [
+59.44351,
+24.80578
+],
+"Narva mnt 7D, 3rd floor, 10117 Tallinn, Harjumsa": [
+59.43801,
+24.76047
+],
+"Narva mnt 7a, 15172 Tallinn, Harju maakond": [
+59.43791,
+24.75944
+],
+"Narva mnt 7d, 10117 Tallinn, Harju maakond": [
+59.43801,
+24.76047
+],
+"Narva mnt 95, 10127 Tallinn, Harju maakond": [
+59.44351,
+24.80578
+],
+"Narva mnt. 7b, 10117 Tallinn, Harjumaa": [
+59.4375,
+24.76083
+],
+"Niguliste tänav 3, 10146 Tallinn, Harju maakond": [
+59.43593,
+24.74277
+],
+"Niine 11, Tallinn, Harju maakond": [
+59.44368,
+24.73948
+],
+"Niine tänav 11, 10414 Tallinn, Harju maakond": [
+59.44368,
+24.73948
+],
+"Nooda tee 8, 13516 Tallinn, Harju maakond": [
+59.45016,
+24.60415
+],
+"Nunne tänav 18, 10133 Tallinn, Harju maakond": [
+59.43938,
+24.74068
+],
+"Nunne tänav 4, 10133 Tallinn, Harju maakond": [
+59.43849,
+24.74312
+],
+"Nõmme Kultuurikeskus, Turu plats 2, 11614 Tallinn, Harjumaa": [
+59.38822,
+24.68429
+],
+"Nõmme tee 7, 11315 Tallinn, Harju maakond": [
+59.42113,
+24.72441
+],
+"Olevimägi 3, 10133 Tallinn, Harju maakond": [
+59.43961,
+24.74727
+],
+"Olevimägi 9, 10123 Tallinn, Harju maakond": [
+59.44014,
+24.74806
+],
+"P. Pinna tänav 8, 13615 Tallinn, Harju maakond": [
+59.43632,
+24.8362
+],
+"Paadi tänav 4, 10151 Tallinn, Harju maakond": [
+59.44036,
+24.7605
+],
+"Paadi tänav 5, 10151 Tallinn, Harju maakond": [
+59.44136,
+24.76044
+],
+"Paavli tn 7, Põhja-Tallinna, Tallinn": [
+59.44759,
+24.70494
+],
+"Paavli tänav 7, 10412 Tallinn, Harju maakond": [
+59.44759,
+24.70494
+],
+"Pae 19, 11414 Tallinn, Harju maakond": [
+59.43249,
+24.80921
+],
+"Pae tänav 21, 11415 Tallinn, Harju maakond": [
+59.43248,
+24.81062
+],
+"Paepargi tänav 11, 11414 Tallinn, Harju maakond": [
+59.42992,
+24.8008
+],
+"Paldiski maantee 104B, 13522 Tallinn, Harju maakond": [
+59.42612,
+24.64729
+],
+"Paldiski maantee 25b, 10612 Tallinn, Harju maakond": [
+59.43306,
+24.7219
+],
+"Paldiski maantee 29, 10612 Tallinn, Harju maakond": [
+59.43347,
+24.72121
+],
+"Paldiski maantee 67, 10614 Tallinn, Harju maakond": [
+59.42942,
+24.70653
+],
+"Paldiski mnt 29, Tallinn": [
+59.43347,
+24.72121
+],
+"Paldiski mnt, Tallinn": null,
+"Paneeli tänav 2, 13816 Tallinn, Harju maakond": [
+59.43199,
+24.86508
+],
+"Parda 8, 10151 Tallinn, Harju maakond": [
+59.43853,
+24.76323
+],
+"Peetri 10, Tallinn": [
+59.4515,
+24.72969
+],
+"Peetri tn 10, Põhja-Tallinna, Tallinn": [
+59.4515,
+24.72969
+],
+"Peetri tänav 12, 10415 Tallinn, Harju maakond": [
+59.45242,
+24.73045
+],
+"Peterburi tee 2, 11415 Tallinn, Harju maakond": [
+59.42482,
+24.79515
+],
+"Pikk 17, Tallinn": [
+59.43847,
+24.74482
+],
+"Pikk 20, 10133 Tallinn, Harju": [
+59.43848,
+24.74619
+],
+"Pikk 20, 10133 Tallinn, Harju maakond": [
+59.43848,
+24.74619
+],
+"Pikk tänav 20, 10133 Tallinn, Harju maakond": [
+59.43848,
+24.74619
+],
+"Pikk tänav 26, 10133 Tallinn, Harju maakond": [
+59.43884,
+24.74656
+],
+"Pikk tänav 29A, 10133 Tallinn, Harju maakond": [
+59.43913,
+24.74584
+],
+"Pikk tänav 34, 10123 Tallinn, Harju maakond": [
+59.43961,
+24.74727
+],
+"Pirita tee 26e, 12011 Tallinn, Harju maakond": [
+59.44841,
+24.80672
+],
+"Pirita tee 56, 12011 Tallinn, Harju maakond": [
+59.45243,
+24.81036
+],
+"Pirni tänav 7/2 ruum 28, 10617 Tallinn, Harju maakond": [
+59.42665,
+24.6994
+],
+"Poldri tänav 3, 10154 Tallinn, Harju maakond": [
+59.44016,
+24.76557
+],
+"Poordi 5, 10156 Tallinn, Harju maakond": [
+59.44255,
+24.75394
+],
+"Poska tn. 8, Tallinn": [
+59.4342,
+24.77925
+],
+"Punane tänav 69, 13619 Tallinn, Harju maakond": [
+59.43825,
+24.85305
+],
+"Päevalille tänav 10, 13517 Tallinn, Harju maakond": [
+59.42208,
+24.6457
+],
+"Pärnu maantee 102, 11312 Tallinn, Harju maakond": [
+59.41818,
+24.73994
+],
+"Pärnu maantee 102, korpus B, 11312 Tallinn, Harju maakond": [
+59.41818,
+24.73994
+],
+"Pärnu maantee 102B, 11312 Tallinn, Harju maakond": [
+59.41859,
+24.7401
+],
+"Pärnu maantee 148, 11317 Tallinn, Harju maakond": [
+59.40994,
+24.73358
+],
+"Pärnu maantee 19, 10141 Tallinn, Harju maakond": [
+59.43185,
+24.74599
+],
+"Pärnu maantee 22, 10141 Tallinn, Harju maakond": [
+59.43163,
+24.7452
+],
+"Pärnu maantee 326, 11611 Tallinn, Harju maakond": [
+59.38813,
+24.68286
+],
+"Pärnu maantee 388b, 11612 Tallinn, Harju maakond": [
+59.38115,
+24.6619
+],
+"Pärnu maantee 480a, 10913 Tallinn, Harju maakond": [
+59.36979,
+24.63815
+],
+"Pärnu maantee 59, 10134 Tallinn, Harju maakond": [
+59.42632,
+24.74442
+],
+"Pärnu maantee 62, 10135 Tallinn, Harju maakond": [
+59.42635,
+24.74138
+],
+"Pärnu mnt 5": [
+59.43476,
+24.74902
+],
+"Pärnu mnt 6, 10148 Tallinn, Harju maakond": [
+59.43552,
+24.74897
+],
+"Pärnu mnt 6, 10612 Tallinn, Harju maakond": [
+59.43552,
+24.74897
+],
+"Pärnu mnt 6, 2nd floor, 10148 Tallinn": [
+59.43552,
+24.74897
+],
+"Pärnu mnt 6, 2nd floor, 10612 Tallinn, Harju maakond": [
+59.43552,
+24.74897
+],
+"Pärnu mnt 6, Tallinn, Harju": [
+59.43552,
+24.74897
+],
+"Pärnu mnt 6, Tallinn, Harju maakond": [
+59.43552,
+24.74897
+],
+"Pärnu mnt. 326, Tallinn, Nõmme": [
+59.38813,
+24.68286
+],
+"Põhja puiestee 29, 10415 Tallinn, Harju maakond": [
+59.44407,
+24.74966
+],
+"Põhja puiestee 7, 10412 Tallinn, Harju maakond": [
+59.44255,
+24.74102
+],
+"Pühavaimu 7, 10133 Tallinn": [
+59.43858,
+24.74654
+],
+"Pühavaimu 9, Tallinn, Estonia, 10133 Tallinn": [
+59.43856,
+24.74706
+],
+"Raekoja plats 1, 10114 Tallinn, Harju maakond": [
+59.43701,
+24.74531
+],
+"Raekoja plats 1, 10146 Tallinn, Harju maakond": [
+59.43701,
+24.74531
+],
+"Raekoja plats 10, 10146 Tallinn, Harju maakond": [
+59.43768,
+24.74552
+],
+"Raekoja plats 11, 10146 Tallinn, Harju maakond": [
+59.43771,
+24.74579
+],
+"Raekoja plats 18, 10146 Tallinn, Harju maakond": [
+59.43703,
+24.74606
+],
+"Raekoja plats 8, 10146 Tallinn, Harju maakond": [
+59.43764,
+24.7449
+],
+"Raekoja plats, 10146 Tallinn, Harju maakond": null,
+"Raekoja street 6, 10123 Tallinn, Harjumaa": [
+59.43682,
+24.74532
+],
+"Rahumäe tee 25, Tallinn": [
+59.38917,
+24.70252
+],
+"Raja tänav 15, 12618 Tallinn, Harju maakond": [
+59.39452,
+24.66179
+],
+"Ranna tee 3, 12112 Tallinn, Harju maakond": [
+59.49505,
+24.82642
+],
+"Rataskaevu tänav 6, 10123 Tallinn, Harju maakond": [
+59.43742,
+24.74271
+],
+"Raua tänav 6, 10124 Tallinn, Harju maakond": [
+59.4356,
+24.76637
+],
+"Regati puiestee 5, 11911 Tallinn, Harju maakond": [
+59.46348,
+24.82147
+],
+"Ristiku tänav 69, 10317 Tallinn, Harju maakond": [
+59.44243,
+24.71233
+],
+"Roheline aas 3, 10150 Tallinn, Harju maakond": [
+59.43647,
+24.78532
+],
+"Roosikrantsi 3 (3rd floor), 10119 Tallinn, Harju maakond": [
+59.43234,
+24.74367
+],
+"Roosikrantsi tänav 11, 10119 Tallinn, Harju maakond": [
+59.43152,
+24.74399
+],
+"Roosikrantsi tänav 3 (III floor), 10119 Tallinn, Harju maakond": [
+59.43234,
+24.74367
+],
+"Roosikrantsi tänav 3, 10119 Tallinn, Harju maakond": [
+59.43234,
+24.74367
+],
+"Roseni tänav 12, 10111 Tallinn, Harju maakond": [
+59.4394,
+24.7562
+],
+"Roseni tänav 8, 10111 Tallinn, Harju maakond": [
+59.43909,
+24.75592
+],
+"Rotermanni 2, 10111 Tallinn, Harju maakond": [
+59.43886,
+24.75829
+],
+"Rotermanni tänav 2, 10111 Tallinn, Harju maakond": [
+59.43886,
+24.75829
+],
+"Rotermanni tänav 6, 10111 Tallinn, Harju maakond": [
+59.43861,
+24.75758
+],
+"Rävala puiestee 12, 10143 Tallinn, Harju maakond": [
+59.43276,
+24.75186
+],
+"Rävala puiestee 4, 10143 Tallinn, Harju maakond": [
+59.43436,
+24.75849
+],
+"Rüütli 9, 10130 Tallinn, Harju maakond": [
+59.43503,
+24.74239
+],
+"Sakala tänav 3, 10141 Tallinn, Harju maakond": [
+59.43235,
+24.74994
+],
+"Saku 6a, 11314 Tallinn, Harjumaa": [
+59.40955,
+24.74012
+],
+"Salme tn. 12": [
+59.44485,
+24.72961
+],
+"Salme tänav 12, 10413 Tallinn, Harju": [
+59.44485,
+24.72961
+],
+"Salme tänav 12, 10413 Tallinn, Harju maakond": [
+59.44485,
+24.72961
+],
+"Sepapaja tänav 12, 11415 Tallinn, Harju maakond": [
+59.42133,
+24.80651
+],
+"Staadioni tänav 24, 10132 Tallinn, Harju maakond": null,
+"Staapli tänav 3, 10415 Tallinn, Harju maakond": [
+59.45173,
+24.72794
+],
+"Sulevimägi 1, 10123 Tallinn, Harju maakond": [
+59.44038,
+24.74806
+],
+"Suur-Karja 21, Tallinn (2. korrus)": [
+59.43513,
+24.74729
+],
+"Suur-Karja tänav 20, 10146 Tallinn, Harju maakond": [
+59.43461,
+24.74704
+],
+"Suur-Karja, 21, 10148 Tallinn, Harju": [
+59.43513,
+24.74729
+],
+"Suur-Karja, 21, Tallinn, Harju": [
+59.43513,
+24.74729
+],
+"Suur-Paala tänav 39, 11415 Tallinn, Harju maakond": null,
+"Suur-Sõjamäe tänav 10a, 11415 Tallinn, Harju maakond": [
+59.42276,
+24.79952
+],
+"Suur-Sõjamäe tänav 4, 11415 Tallinn, Harju maakond": [
+59.42162,
+24.79301
+],
+"Sõjakooli tn 10, 11316 Tallinn, Harju maakond": [
+59.40381,
+24.71944
+],
+"Sõle 14 c korpus, Tallinn, Harju maakond": [
+59.43499,
+24.71402
+],
+"Tallinn": null,
+"Tallinn, Harju maakond": null,
+"Tallinn, Harju maakond (aadress täpsustamisel), Tallinn, Harju maakond": null,
+"Tallinn, Harjumaa": null,
+"Tallinna Südalinna Raamatukogu, 10423 Tallinn, Harju maakond": [
+59.4332,
+24.74758
+],
+"Tartu maantee 35, 10128 Tallinn, Harju maakond": [
+59.43253,
+24.76522
+],
+"Tartu maantee 82, 10112 Tallinn, Harju maakond": [
+59.42556,
+24.78038
+],
+"Tartu mnt 35, 2.korrus, 10134 Tallinn, Harju maakond": [
+59.43253,
+24.76522
+],
+"Tatari 64, 10134 Tallinn": [
+59.42554,
+24.74436
+],
+"Tatari 64, 2 korrus, 234, 10134 Tallinn": [
+59.42554,
+24.74436
+],
+"Tatari tänav 13, 10116 Tallinn, Harju maakond": [
+59.43082,
+24.74739
+],
+"Tatari tänav 56, 10134 Tallinn, Harju maakond": [
+59.42574,
+24.74728
+],
+"Tatari tänav 64, 10134 Tallinn, Harju maakond": [
+59.42554,
+24.74436
+],
+"Tatari tänav 64, 5 korrus, 10134 Tallinn, Harju maakond": [
+59.42554,
+24.74436
+],
+"Telliskivi 57/1, Tallinn": [
+59.44027,
+24.72807
+],
+"Telliskivi 60a/9, 10412 Tallinn, Harju maakond": [
+59.43805,
+24.72836
+],
+"Telliskivi tn 60, Tallinn": [
+59.43773,
+24.72857
+],
+"Telliskivi tn 60a/9, Põhja-Tallinna, Tallinn": [
+59.43805,
+24.72836
+],
+"Telliskivi tänav 51b, 10611 Tallinn, Harju maakond": [
+59.43887,
+24.72566
+],
+"Telliskivi tänav 57, 10412 Tallinn, Harju maakond": [
+59.44172,
+24.72629
+],
+"Telliskivi tänav 60, 10412 Tallinn, Harju maakond": [
+59.43773,
+24.72857
+],
+"Telliskivi tänav 60, 15073 Tallinn, Harju maakond": [
+59.43773,
+24.72857
+],
+"Telliskivi tänav 60/2, 10412 Tallinn, Harju maakond": [
+59.43972,
+24.73314
+],
+"Telliskivi tänav 60a / 9, 10412 Tallinn, Harju maakond": [
+59.43785,
+24.72769
+],
+"Telliskivi tänav 60a, 10412 Tallinn, Harju maakond": [
+59.43785,
+24.72769
+],
+"Telliskivi tänav 60a/8, 10412 Tallinn, Harju maakond": [
+59.43831,
+24.72823
+],
+"Telliskivi tänav 60a/9, 10412 Tallinn, Harju maakond": [
+59.43805,
+24.72836
+],
+"Telliskivi tänav 62, 10412 Tallinn, Harju maakond": [
+59.44083,
+24.73074
+],
+"Toompuiestee 23, 10137 Tallinn, Harju maakond": [
+59.43464,
+24.7326
+],
+"Toompuiestee 9a, 10149 Tallinn, Harju maakond": [
+59.43179,
+24.73528
+],
+"Tornimäe tänav 3, 10145 Tallinn, Harju maakond": [
+59.43287,
+24.76113
+],
+"Tulika 9/11, 10613 Tallinn, Harjumaa": [
+59.43058,
+24.71918
+],
+"Tulika põik 6, 10613 Tallinn, Harju maakond": [
+59.4307,
+24.71852
+],
+"Tulika tänav 11, 10613 Tallinn, Harju maakond": [
+59.43046,
+24.71868
+],
+"Turu Plats 2, Tallinn, Harju": [
+59.38822,
+24.68429
+],
+"Turu plats 2, 11614 Tallinn": [
+59.38822,
+24.68429
+],
+"Turu plats 2, 11614 Tallinn, Harju maakond": [
+59.38822,
+24.68429
+],
+"Tööstuse 13, 10413 Tallinn, Harju maakond": [
+59.44501,
+24.73377
+],
+"Tööstuse 13, Tallinn": [
+59.44501,
+24.73377
+],
+"Tööstuse tänav 13, 10413 Tallinn, Harju maakond": [
+59.44501,
+24.73377
+],
+"Tööstuse tänav 35, 10411 Tallinn, Harju maakond": [
+59.44673,
+24.73042
+],
+"Tööstuse tänav 47d, 10416 Tallinn, Harju maakond": [
+59.44957,
+24.72389
+],
+"Türi tänav 10c, 11313 Tallinn, Harju maakond": [
+59.41145,
+24.74291
+],
+"Uus 37, 10111 Tallinn, Harju": [
+59.44188,
+24.74972
+],
+"Uus 37, 10111 Tallinn, Harju maakond": [
+59.44188,
+24.74972
+],
+"Uus tänav 25, 10111 Tallinn, Harju maakond": [
+59.44033,
+24.74951
+],
+"Uus tänav 3, 10111 Tallinn, Harju maakond": [
+59.4377,
+24.74988
+],
+"Uus tänav 37, 10111 Tallinn, Harju maakond": [
+59.44188,
+24.74972
+],
+"Uus-Sadama 11, 10120 Tallinn, Harju maakond": [
+59.44051,
+24.77164
+],
+"Uus-Volta 7, 10416 Tallinn, Harju maakond": [
+59.44782,
+24.72283
+],
+"Uus-Volta tänav 2, 10416 Tallinn, Harju maakond": [
+59.44725,
+24.72624
+],
+"Vaari 2, 11318 Tallinn, Harju maakond": [
+59.40764,
+24.73322
+],
+"Vabaduse väljak 1, 10146 Tallinn, Harju maakond": [
+59.43356,
+24.74515
+],
+"Vabaduse väljak 5, 10141 Tallinn, Harju maakond": [
+59.43193,
+24.74482
+],
+"Vabaduse väljak 6, 10146 Tallinn, Harju maakond": [
+59.43436,
+24.74527
+],
+"Vabaduse väljak, 10130 Tallinn, Harju maakond": [
+59.43272,
+24.74264
+],
+"Vabaõhumuuseumi tee 12, Tallinn": [
+59.4313,
+24.64039
+],
+"Vabaõhumuuseumi tee 8, 13521 Tallinn, Harju maakond": [
+59.43226,
+24.6493
+],
+"Vahuri 2, 11415 Tallinn, Harju maakond": [
+59.4282,
+24.82424
+],
+"Valdeku tänav 66, 11615 Tallinn, Harju maakond": [
+59.38026,
+24.69971
+],
+"Valge tänav 1, 10127 Tallinn, Harju maakond": [
+59.43618,
+24.79643
+],
+"Valukoja 12, 11415 Tallinn, Harju maakond": [
+59.41953,
+24.80829
+],
+"Valukoja 8, 11415 Tallinn, Harju maakond": [
+59.41959,
+24.80475
+],
+"Valukoja tänav 10, 11415 Tallinn, Harju maakond": [
+59.42004,
+24.80645
+],
+"Valukoja tänav 8, 11415 Tallinn, Harju maakond": [
+59.41959,
+24.80475
+],
+"Vana-Kalamaja tn 9b, Tallinn": [
+59.44421,
+24.73676
+],
+"Vana-Kalamaja tänav 1, 10412 Tallinn, Harju maakond": [
+59.44146,
+24.73829
+],
+"Vana-Mustamäe 16, 12611 Tallinn, Harju maakond": [
+59.38829,
+24.67189
+],
+"Vana-Posti tänav 8, 10146 Tallinn, Harju maakond": [
+59.43517,
+24.74524
+],
+"Varraku tänav 14, 13917 Tallinn, Harju maakond": [
+59.44297,
+24.84766
+],
+"Vene 14, Tallinn": [
+59.43791,
+24.74803
+],
+"Vene 17, 10123 Tallinn, Harjumaa": [
+59.43868,
+24.74815
+],
+"Vene tänav 17, 10123 Tallinn, Harju maakond": [
+59.43868,
+24.74815
+],
+"Vene tänav 33, 10123 Tallinn, Harju maakond": [
+59.43974,
+24.74856
+],
+"Vesilennuki tänav T2, 10415 Tallinn, Harju maakond": [
+59.44993,
+24.74
+],
+"Vesivärava 50, 10132 Tallinn, Harju maakond": [
+59.43276,
+24.77933
+],
+"Vesivärava 50, Tallinn, Harju maakond": [
+59.43276,
+24.77933
+],
+"Vinkli 9, Tallinn": [
+59.39932,
+24.65281
+],
+"Viru 13, 10140 Tallinn, Harju maakond": [
+59.43684,
+24.74886
+],
+"Volta tänav 32, 10411 Tallinn, Harju maakond": [
+59.44706,
+24.72758
+],
+"Võrgu tänav 6, 10415 Tallinn, Harju maakond": [
+59.44541,
+24.7477
+],
+"psustamisel)Tallinn, Harju maakond (aadress tä, Tallinn, Harju maakond": null
+},
+"venue": {
+"Aeg ja täpne koht kokkuleppel.": null,
+"Balti jaam (Nunne 18)": null,
+"Cafés and bakeries around Tallinn": null,
+"Eesti Draamateater.": [
+59.43476,
+24.74902
+],
+"Erinevad kohad": null,
+"Fotografiska Tallinn": [
+59.43834,
+24.72826
+],
+"Freedom Square": [
+59.43272,
+24.74264
+],
+"Helitehas": [
+59.43055,
+24.72071
+],
+"Hooajapilet": null,
+"Järve kergliiklustee parkla": null,
+"Kadriorg Art Museum": [
+59.43852,
+24.79101
+],
+"Kalevi staadioni parkla": null,
+"Karjase Sai": [
+59.45619,
+24.67464
+],
+"Koht täpsustamisel": null,
+"Kultus Club": null,
+"Kumu Art Museum": [
+59.43622,
+24.7962
+],
+"LaBocca Telliskivi": [
+59.43972,
+24.73314
+],
+"Maleva peatus": null,
+"Niguliste Museum": [
+59.43593,
+24.74277
+],
+"Overall Eesti AS": [
+59.44255,
+24.76096
+],
+"PORTAAL": null,
+"Paavli Kultuurivabrik": [
+59.44759,
+24.70494
+],
+"Raekoja plats": [
+59.43736,
+24.74516
+],
+"Ronimisministeerium Suur-Paala (rope climbing gym, köiesaal)": null,
+"SALON V": null,
+"Tallinn": null,
+"Tallinn Town Hall and other venues": null,
+"Tallinn Town Hall, Dome Church and others": null,
+"Tallinna kesklinn": null,
+"Teoteater": null,
+"Täpsustub": null,
+"Täpsustumisel": null,
+"Vanalinna uisupark, Harju 32": [
+59.4357,
+24.74366
+],
+"Психиатрическая клиника с Оксаной Яаксон": null,
+"Ресторан уточняется": null
+}
+}

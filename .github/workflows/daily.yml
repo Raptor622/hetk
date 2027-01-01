@@ -52,6 +52,14 @@ jobs:
             echo "No ANTHROPIC_API_KEY secret: new titles stay in their original language."
           fi
 
+      # Map positions for addresses that are new today. If this fails, those events still
+      # show in the lists, marked "Location not confirmed".
+      - name: Look up new addresses
+        continue-on-error: true
+        run: |
+          python3 -m venv /tmp/geo && /tmp/geo/bin/pip install --quiet pyarrow
+          /tmp/geo/bin/python scripts/geocode.py
+
       - name: Save data to the repository
         run: |
           git config user.name "hetk-bot"

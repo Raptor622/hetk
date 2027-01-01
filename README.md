@@ -56,3 +56,33 @@ venue check → collect → (optional) translate → commit `data/` and `site/` 
   (Settings → Secrets and variables → Actions). Without it, new titles show in their original language.
 - Manual run: Actions → Daily events → Run workflow.
 - GitHub Pages must be set to "GitHub Actions" (Settings → Pages → Source).
+
+## The app
+
+Plain files in `site/`, no build step. To see it on your computer:
+
+    cd site && python3 -m http.server 8000      # then open http://localhost:8000
+
+| File | What it is |
+|---|---|
+| `site/index.html`, `site/css/app.css` | Page and look. Colours are at the top of `app.css`. |
+| `site/css/skyline.svg` | The Tallinn skyline in the home header. |
+| `site/js/core.js` | Dates (always Tallinn time), filters, ranking, saved state. |
+| `site/js/app.js` | Screens and taps. |
+| `site/js/covers.js`, `icons.js` | Drawn category covers, and icons (Lucide, ISC licence). |
+| `site/js/map.js`, `site/basemap/`, `site/vendor/maplibre/` | The map, its background data and its library. |
+| `site/venues.json` | Coordinates for addresses, written by `scripts/geocode.py`. |
+
+### Map positions
+
+    pip install pyarrow
+    python scripts/geocode.py
+
+Looks up each new address once, in the open address file for Tallinn (Overture Maps), and keeps the
+result in `site/venues.json`. The daily workflow does this after collecting. To correct an address, add it
+to `scripts/venue-fixes.json` and run `python scripts/geocode.py --redo`.
+
+`scripts/basemap.py` (also needs `pip install shapely`) rebuilds the map background. Rarely needed.
+
+**Before a public launch:** Overture lists its Estonian address source as "proprietary". Check the reuse
+terms with the Estonian Land and Spatial Development Board. Map data is © OpenStreetMap contributors (ODbL).
