@@ -42,4 +42,4 @@ Main colours: dark gray and dark blue.
 ## Later, not now
 
 - Real GPS for "Near you" (now the person picks an area).
-- Photos, if the sources allow reuse. Until then, drawn covers.
+- Photos from more sources. Fienta and Piletilevi pictures are in (permission confirmed by Enrik); everything else uses drawn covers.

@@ -135,7 +135,7 @@ export const isLow = (title, cats = []) => LOW.test(title || '') || (cats.length
 export function isBar(title, venue) { return BAR_VENUE.test(venue || '') || BAR_EVENT.test(title || ''); }
 
 // Listings that are not events: gift cards, season passes, hobby-group enrolment, offices.
-export const NOT_EVENT = /hooajakaart|toetajakaart|gift ?card|kinkekaart|kinkekaardid|подарочн|season ticket|hooaja ?pass|hooajapilet|huviringid|välikontor|eelmüük|presale voucher|voucher|vautšer|sõltuvusest taastumis|time ?slot|sisenemisajaga|ajaslot|museum tickets?|muuseumi pilet|entrance ticket|sissepääsupilet|vip ticket|pakett|package|jõulupak|kinkepilet|gift ticket/i;
+export const NOT_EVENT = /hooajakaart|toetajakaart|all-event pass|gift ?card|kinkekaart|kinkekaardid|подарочн|season ticket|hooaja ?pass|hooajapilet|huviringid|välikontor|eelmüük|presale voucher|voucher|vautšer|sõltuvusest taastumis|time ?slot|sisenemisajaga|ajaslot|museum tickets?|muuseumi pilet|entrance ticket|sissepääsupilet|vip ticket|pakett|package|jõulupak|kinkepilet|gift ticket/i;
 
 // Rough language of a text: 'et', 'en', 'ru', or null when it can't tell (names, one word).
 const ET_WORDS = /\b(ja|on|ning|ka|kui|see|mis|oma|kõik|koos|kell|ning|lastele|tasuta|õhtu|näitus|kontsert|etendus|lavastus|töötuba|loeng|laager|talve|jõulu\w*|pere|perele|kogupere|turg|laat|pidu|muuseum|teater|meie|sinu|uus|aasta|kohta|eesti|keeles|osalemine|piletid|algus|toimub|tule|vaata|mängu?|lugu|laulud?|tants\w*|matk|meistriklass|ühine|koolivaheaja|hommik|päev)\b|[õäöü]/gi;

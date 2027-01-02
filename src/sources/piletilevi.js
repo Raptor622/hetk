@@ -71,7 +71,7 @@ export default async function piletilevi() {
       if (!inTallinn(addr.addressLocality, loc.name)) continue;
       if (loc.url) venues[BASE + loc.url] = loc.name;
       const s = splitLocal(ev.startDate), en = splitLocal(ev.endDate);
-      const name = decode(ev.name || card.title).replace(/^''|''$/g, '').replace(/''/g, '"').trim();
+      const name = decode(ev.name || card.title).replace(/''/g, '"').trim().replace(/^"([^"]*)"$/, '$1');
       // A card on 3+ category pages is a site-wide promotion, so its list categories mean nothing.
       const listCats = card.cats.length <= 2 ? card.cats : [];
       let cat = [...new Set(listCats.concat(categorize(name, card.title).filter(c => c !== 'other')))];

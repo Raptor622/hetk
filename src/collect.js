@@ -104,7 +104,7 @@ for (const e of kept) {
   e.lang = langOf(e.d) || titleLang || null;
   const needs = titleLang === 'et' || titleLang === 'ru' || (!titleLang && (e.lang === 'et' || e.lang === 'ru'));
   if (!needs) continue;
-  const en = translations[e.t];
+  const en = translations[e.t] ?? translations[e.t.replace(/^"|"$/g, '')];   // older titles were saved without the outer quote mark
   if (en) { if (en !== e.t) e.tEn = en; } else if (!e.tEn) toTranslate.add(e.t);
 }
 await writeJSON(path.join(DATA, 'to-translate.json'), [...toTranslate]);
@@ -113,6 +113,20 @@ report.untranslated = toTranslate.size;
 // 3. Merge duplicates: same start date (or same run) and a similar title at a similar venue.
 const tokens = s => new Set(norm(s).split(' ').filter(w => w.length > 2));
 const jac = (a, b) => { if (!a.size || !b.size) return 0; let n = 0; for (const x of a) if (b.has(x)) n++; return n / (a.size + b.size - n); };
+// The same event at two sellers is often written in two languages, or with the theatre's name added. So across
+// sellers we also compare the English titles, without filler words and the venue's own name.
+const FILLER = new Set('the and for with concert kontsert exhibition naitus experience immersive show live auditorium auditoorium kumu tallinn tallinna estonia 2026 2027 music festival'.split(' '));
+const core = (e, vt) => { const all = [...tokens(e.tEn || e.t)], own = all.filter(w => !FILLER.has(w) && !vt.has(w)); return new Set(own.length ? own : all); };
+const inside = (a, b) => a.size > 0 && [...a].every(w => b.has(w));
+const place = v => /^(tallinn|different places|various)\b/i.test((v || '').trim()) ? new Set() : new Set([...tokens(v || '')].filter(w => !['plats', 'square', 'tallinn', 'tallinna'].includes(w)));
+const sameElsewhere = (o, e, c) => {
+  if (o.src === e.src || o.kind !== e.kind || e.kind === 'weekly') return false;
+  const same = jac(o._core, c) >= 0.5 || inside(o._core, c) || inside(c, o._core);
+  if (!same) return false;
+  const a = place(o.v), b = place(e.v), near = !a.size || !b.size || jac(a, b) > 0;
+  if (e.kind === 'range') return near && o.e === e.e;
+  return !!e.times[0] && o.times.includes(e.times[0]) && (near || (Math.min(o._core.size, c.size) > 1 && jac(o._core, c) >= 0.5));
+};
 const rank = e => { const i = PRIORITY.indexOf(e.src); return i < 0 ? 99 : i; };
 kept.sort((a, b) => rank(a) - rank(b));
 
@@ -122,14 +136,16 @@ for (const e of kept) {
   const key = e.kind === 'weekly' ? `w${e.wd}` : e.s;
   const list = buckets.get(key) || [];
   const tt = tokens(e.t), vt = tokens(e.v || '');
-  const nt = norm(e.t);
+  const nt = norm(e.t), c = core(e, vt);
+  const beside = e.kind === 'range' ? [-1, 1].flatMap(n => buckets.get(addDays(e.s, n)) || []) : [];
   const twin = list.find(o => {
     if (o.kind !== e.kind && (o.kind === 'weekly' || e.kind === 'weekly')) return false;
     const sameTitle = jac(o._tt, tt) >= 0.5 || (nt.length > 8 && (o._nt.includes(nt) || nt.includes(o._nt)));
     const venueOk = !o._vt.size || !vt.size || jac(o._vt, vt) > 0 || norm(o.v).includes(norm(e.v)) || norm(e.v).includes(norm(o.v));
     return sameTitle && venueOk && (o.kind !== 'range' || o.e === e.e || !o.e || !e.e);
-  });
+  }) || [...list, ...beside].find(o => sameElsewhere(o, e, c));
   if (twin) {
+    if (process.env.SHOW_MERGES) console.log('merged:', twin.t, '|', twin.v, '<-', e.t, '|', e.v, '|', e.s, e.times.join());
     for (const k of ['v', 'addr', 'lat', 'lng', 'price', 'd', 'e', 'tEn', 'lang', 'img']) if ((twin[k] == null || twin[k] === '') && !(k === 'e' && twin.curated)) twin[k] = e[k];
     if (twin.d === e.d && e.dEt) twin.dEt = e.dEt;
     twin.free = twin.free || e.free;
@@ -142,12 +158,12 @@ for (const e of kept) {
     drop('duplicate merged');
     continue;
   }
-  const item = { ...e, also: [...(e.also || [])], _tt: tt, _vt: vt, _nt: nt };
+  const item = { ...e, also: [...(e.also || [])], _tt: tt, _vt: vt, _nt: nt, _core: c };
   list.push(item); buckets.set(key, list); merged.push(item);
 }
 
 // 4. Write. Short keys keep the file small for phones.
-const events = merged.map(({ _tt, _vt, _nt, curated: _c, series, kids, ...e }) => {
+const events = merged.map(({ _tt, _vt, _nt, _core, curated: _c, series, kids, ...e }) => {
   const o = { id: e.id, t: e.t, v: e.v || null, cat: e.cat, kind: e.kind, s: e.s };
   if (e.tEn) o.tEn = e.tEn;
   // Estonian text for entries written in English (hand-checked, permits, Instagram).

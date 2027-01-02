@@ -71,9 +71,15 @@ Plain files in `site/`, no build step. To see it on your computer:
 | `site/js/core.js` | Dates (always Tallinn time), filters, ranking, saved state. |
 | `site/js/app.js` | Screens and taps. |
 | `site/js/i18n.js` | English and Estonian text. The phone's language decides first; people can switch on Home or in Profile. |
-| `site/js/covers.js`, `icons.js` | Drawn category covers, and icons (Lucide, ISC licence). |
+| `site/js/covers.js`, `icons.js` | Drawn category covers, used when an event has no picture or it doesn't load, and icons (Lucide, ISC licence). |
 | `site/js/map.js`, `site/basemap/`, `site/vendor/maplibre/` | The map, its background data and its library. |
 | `site/venues.json` | Coordinates for addresses, written by `scripts/geocode.py`. |
+
+### Pictures
+
+Events from Fienta and Piletilevi carry the organiser's picture (`img` in `site/events.json`). The app shows it straight from
+the seller's server, and nothing is copied into this repository. Only those two sites are allowed (`picture` in `src/lib.js`),
+because Enrik has permission for them. Add another source there only with permission for it too.
 
 ### On phones
 
