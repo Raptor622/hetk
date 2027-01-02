@@ -42,7 +42,12 @@ function ldEvents(html) {
 
 export default async function piletilevi() {
   let budget = MAX_NEW_PAGES;
-  const page = async url => { const r = await cached(url, 7, { gap: 900 }); if (r.fresh) budget--; return r.body; };
+  // Stop asking after 400 pages, 9 minutes, or 4 failures in a row. Pages we already have are still used.
+  const until = Date.now() + 9 * 60e3;
+  let failed = 0;
+  const stop = () => budget <= 0 || Date.now() > until || failed >= 4;
+  const onFetch = ok => { budget--; failed = ok ? 0 : failed + 1; };
+  const page = async url => (await cached(url, 7, { gap: 900, tries: 2, stop, onFetch })).body;
 
   // 1. Listing pages: category lists plus every Tallinn venue we have seen before.
   const venues = await readJSON(VENUES_FILE, {});
@@ -51,7 +56,8 @@ export default async function piletilevi() {
     .concat(Object.keys(venues).map(u => [u, null]));
   for (const [url, cat] of lists) {
     let html;
-    try { html = await get(url, { gap: 900 }); } catch { continue; }
+    if (failed >= 4 || Date.now() > until) break;
+    try { html = await get(url, { gap: 900, tries: 2 }); failed = 0; } catch { failed++; continue; }
     for (const c of cards(html)) {
       const prev = seen.get(c.code);
       if (prev) { if (cat && !prev.cats.includes(cat)) prev.cats.push(cat); continue; }
@@ -59,10 +65,12 @@ export default async function piletilevi() {
     }
   }
 
+  if (failed >= 4) throw new Error('the listing pages do not answer');
+  failed = 0;
+
   // 2. Event pages. A series page lists its dates as separate ticket pages.
   const out = [];
   const addTicket = async (url, card) => {
-    if (budget <= 0) return;
     let html;
     try { html = await page(url); } catch { return; }
     for (const ev of ldEvents(html)) {
@@ -93,7 +101,6 @@ export default async function piletilevi() {
   };
 
   for (const card of seen.values()) {
-    if (budget <= 0) break;
     if (card.type === 'tickets') { await addTicket(card.url, card); continue; }
     let html;
     try { html = await page(card.url); } catch { continue; }

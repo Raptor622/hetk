@@ -78,6 +78,7 @@
     <section><h2 data-t>Your interests</h2><p class="mute" data-t>These decide what comes first on Home.</p><div class="chips wraps" id="likes"></div></section>
     <section><h2 data-t>Your area</h2><p class="mute" data-t>Used for "Near you". It stays in this browser.</p><div class="chips wraps" id="areas"></div></section>
     <section><h2 data-t>Know something we missed?</h2><p class="mute" data-t>A gig, a pop-up, a weekly quiz, a seasonal market.</p><button class="btn" type="button" id="openAdd" data-t>Suggest an event</button><div id="mineList"></div></section>
+    <section id="orgPlace" hidden><h2 data-t>Organising something?</h2><p class="mute" data-t>Add your event to Hetk. It's free.</p><button class="btn" type="button" data-organise data-t>Add your event</button></section>
     <section class="credits"><h2 data-t>Where the data comes from</h2>
       <p id="foot"></p>
       <p data-t>Every event links to its source. Check there before you go. Titles in Estonian or Russian are shown in English, and an Estonian original title is on the event's page.</p>
@@ -111,6 +112,31 @@
   <p class="mute" data-t>Pick the area closest to you.</p>
   <div class="chips wraps" id="areaPick"></div>
   <div class="row" id="areaMore"></div>
+</dialog>
+
+<dialog id="organise" class="panel" aria-labelledby="oTitle">
+  <div class="panelhead"><h2 id="oTitle" data-t>Add your event</h2><button data-ta class="round" type="button" data-close aria-label="Close"></button></div>
+  <form id="orgForm">
+    <p class="mute" data-t>For organisers. It's free, and it appears in Hetk once we have checked it.</p>
+    <label for="oT" data-t>Name of the event</label><input id="oT" name="title" required maxlength="120">
+    <label for="oTe" data-t>Name in English (optional)</label><input id="oTe" name="titleEn" maxlength="120">
+    <label for="oV" data-t>Venue</label><input id="oV" name="venue" required maxlength="100">
+    <label for="oA" data-t>Address in Tallinn</label><input id="oA" name="address" required maxlength="120" autocomplete="off">
+    <div class="two"><div><label for="oS" data-t>Date or start</label><input id="oS" name="start" type="date" required></div><div><label for="oE" data-t>Until (optional)</label><input id="oE" name="end" type="date"></div></div>
+    <div class="two"><div><label for="oH" data-t>Time</label><input id="oH" name="time" type="time"></div><div><label for="oC" data-t>Category</label><select id="oC" name="category"></select></div></div>
+    <label class="switch"><span data-t>It's free</span><input id="oF" name="free" type="checkbox"></label>
+    <label for="oP" data-t>Price (optional)</label><input data-ta id="oP" name="price" maxlength="30" placeholder="From 10 €">
+    <label for="oU" data-t>Link to tickets or more information (optional)</label><input id="oU" name="url" type="url" maxlength="300" placeholder="https://">
+    <label for="oD" data-t>What happens there? (optional)</label><textarea id="oD" name="description" rows="3" maxlength="400"></textarea>
+    <label for="oN" data-t>Your name or organisation</label><input id="oN" name="name" required maxlength="80" autocomplete="organization">
+    <label for="oM" data-t>Your email</label><input id="oM" name="email" type="email" required maxlength="120" autocomplete="email">
+    <div class="hide" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="switch"><span data-t>I organise this event, or the organiser has asked me to add it</span><input id="oOk" name="agree" type="checkbox" required></label>
+    <p class="note" data-t>Your name and email are not shown in Hetk. We use them only for questions about this event, and remove them from our list 90 days after it.</p>
+    <p class="over" id="orgError" role="alert" hidden></p>
+    <div class="row"><button class="btn" type="button" data-close data-t>Cancel</button><button class="btn pri" type="submit" id="orgSend" data-t>Send</button></div>
+  </form>
+  <div id="orgDone" hidden><p class="empty"><b data-t>Thank you, we have it</b><span data-t>We check every event before it appears. If something is unclear, we'll write to you.</span></p><div class="row"><button class="btn" type="button" id="orgAgain" data-t>Add another</button><button class="btn pri" type="button" data-close data-t>Done</button></div></div>
 </dialog>
 
 <dialog id="add" class="panel" aria-labelledby="aTitle">

@@ -5,7 +5,7 @@
 // daily collector shows in the app as a weekly event.
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { DATA, get, readJSON, writeJSON, text, tallinnToday, daysBetween } from './lib.js';
+import { DATA, get, readHand, readJSON, writeJSON, text, tallinnToday, daysBetween } from './lib.js';
 
 const WATCH = path.join(DATA, 'watchlist.json');
 const STATE = path.join(DATA, 'watch-state.json');
@@ -17,7 +17,7 @@ const DAYS = /(esmaspäev|teisipäev|kolmapäev|neljapäev|reede|laupäev|pühap
 
 const watchlist = await readJSON(WATCH, []);
 const state = await readJSON(STATE, {});
-const recurring = await readJSON(RECUR, []);
+const recurring = await readHand(RECUR);   // never write back a file we couldn't read
 const report = { at: new Date().toISOString(), checked: [], needsReview: [], manual: [], stale: [], reconfirmed: [], errors: [] };
 
 for (const w of watchlist) {

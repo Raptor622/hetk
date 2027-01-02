@@ -28,7 +28,7 @@ export async function weekendPicks(events, today = tallinnToday(), file = FILE) 
   for (const e of events) for (const u of [e.url, ...(e.also || []).map(a => a.url)]) { const k = plain(u); if (k) byUrl.set(k, (byUrl.get(k) || []).concat(e)); }
 
   for (const [day, list] of Object.entries(book)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day))) { problems.push(`"${day}" is not a date like 2027-01-08`); continue; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) { problems.push(`"${day}" is not a date like 2027-01-08`); continue; }
     const w = friday(day);
     if (addDays(w, 2) < today) continue;     // an old weekend
     if (!Array.isArray(list)) { problems.push(`${day}: must be a list [ … ]`); continue; }
@@ -40,6 +40,9 @@ export async function weekendPicks(events, today = tallinnToday(), file = FILE) 
       const same = byUrl.get(plain(ref)) || [];
       const e = bySlug.get(hetk || slugOf(ref)) || same.find(x => x.s >= w && x.s <= addDays(w, 2)) || same[0];
       if (!e) return problems.push(`${at}: no such event on the site now: ${ref}`);
+      const sun = addDays(w, 2), on = e.kind === 'weekly' ? [5, 6, 0].includes(e.wd) && e.s <= sun && (!e.e || e.e >= w) : e.s <= sun && (e.e || (e.kind === 'range' ? sun : e.s)) >= w;
+      if (!on) return problems.push(`${at}: "${e.t}" is not on that weekend (${e.s}${e.e ? ' to ' + e.e : ''})`);
+      if (!bySlug.has(hetk || slugOf(ref)) && new Set(same.map(x => x.t)).size > 1) problems.push(`${at}: several events share this link, took "${e.t}". The Hetk link from Share is exact`);
       const o = { w, id: e.id };
       for (const k of ['why', 'whyEt']) {
         const s = typeof p[k] === 'string' ? p[k].trim() : '';

@@ -2,6 +2,7 @@
 import {icon} from './icons.js';
 import {cover} from './covers.js';
 import * as C from './core.js';
+import {ORGANISERS} from './config.js';
 import {T, lang, LANGS, setLang, onLang, translatePage, events} from './i18n.js';
 const {CATS, SHORT, me, today, now, addD, pd, fmt, title, venue, on, long, where} = C;
 
@@ -35,7 +36,7 @@ function placeText(e){
 function tags(e, few){
   const t = [];
   if (e.soldOut) t.push(['gone',T('Sold out')]);
-  if (e.free) t.push(['free',T('Free')]); else if (e.price && !e.soldOut) t.push(['', C.price(e)]);
+  if (e.free) t.push(['free',T('Free')]); else if (C.price(e) && !e.soldOut) t.push(['', C.price(e)]);
   if (long(e) && e.e && on(e, today)){ const l = C.daysLeft(e); if (l <= 14) t.push(['ends', l === 0 ? T('Last day') : l === 1 ? T('Ends tomorrow') : T('{n} days left', {n: l})]); }
   if (C.isBig(e)) t.push(['big',T('Big one')]);
   if (e.adult) t.push(['','18+']);
@@ -88,6 +89,7 @@ function drawHome(){
   else html += `<section class="ask"><h2>${T('Near you')}</h2><p>${T("Pick your area to see what's close by.")}</p><button class="btn pri" type="button" data-area>${T('Pick my area')}</button></section>`;
   html += strip(T('Ending soon'), T('Last chance in the next two weeks'), ending, 'ending', () => null);
   if (big.length) html += strip(T('Big ones to book early'), T('Arena shows and festivals already on sale'), big, 'big', () => null);
+  if (ORGANISERS) html += `<section class="ask"><h2>${T('Organising something?')}</h2><p>${T("Add your event to Hetk. It's free.")}</p><button class="btn" type="button" data-organise>${T('Add your event')}</button></section>`;
   $('feed').innerHTML = html;
 }
 function near(list){
@@ -261,7 +263,7 @@ function showOnMap(e){
 }
 
 /* ---------- one event ---------- */
-const src = s => ['Curated', 'Venue website', 'Visit Estonia (national tourism data)', 'Tallinn permits (AKIS)', 'Tickets', 'Your suggestion'].includes(s) ? T(s) : s;
+const src = s => ['Curated', 'Venue website', 'Visit Estonia (national tourism data)', 'Tallinn permits (AKIS)', 'Tickets', 'Your suggestion', 'Organiser'].includes(s) ? T(s) : s;
 const whatsOn = () => `<div class="cta"><button class="btn pri" type="button" data-browse="">${T("See what's on")}</button></div>`;
 // A link to an event that is no longer in the list.
 async function drawGone(h){
@@ -285,14 +287,15 @@ function shareLink(e){
 }
 function share(e){
   const url = shareLink(e);
-  const copy = () => navigator.clipboard.writeText(url).then(() => toast(T('Link copied')), () => prompt(T('Copy this link'), url));
+  const show = () => prompt(T('Copy this link'), url);
+  const copy = () => navigator.clipboard ? navigator.clipboard.writeText(url).then(() => toast(T('Link copied')), show) : show();
   if (!navigator.share) return copy();
   navigator.share({title: title(e), url}).catch(err => { if (err.name !== 'AbortError') copy(); });
 }
 function drawDetail(e){
   const at = where(e), tongue = C.LANG[C.spoken(e)], text = C.about(e), url = link(e.url);
   const over = C.finished(e);
-  const street = (e.addr || '').replace(/, Harju ?maa?kond|, Harjumaa.*|, Harju( County)?$/i, '');
+  const street = C.latin(e.addr).replace(/, Harju ?maa?kond|, Harjumaa.*|, Harju( County)?$/i, '');
   const map_ = at ? `${at[0]},${at[1]}` : encodeURIComponent([e.v, street || 'Tallinn'].filter(Boolean).join(', '));
   const orig = C.latin(e.t);
   const kin = C.all().filter(x => x !== e && !long(x) && x.t === e.t && x.v === e.v && C.upcoming(x)).map(x => [x, C.upcoming(x)]).sort((a, b) => a[1] - b[1]);
@@ -306,9 +309,9 @@ function drawDetail(e){
       ${over ? `<p class="over" role="status">${icon('clock')}${T('This event is over')}</p>` : ''}
       ${tags({...e, lang:null, price:null})}
       <div class="quick">
-        <button type="button" data-save="${esc(e.id)}" aria-pressed="${me.saved.has(e.id)}">${icon('heart')}${me.saved.has(e.id) ? T('Saved') : T('Save')}</button>
+        <button type="button" data-save="${esc(e.id)}" aria-pressed="${me.saved.has(e.id)}" ${over && !me.saved.has(e.id) ? 'disabled' : ''}>${icon('heart')}${me.saved.has(e.id) ? T('Saved') : T('Save')}</button>
         <a href="https://www.google.com/maps/${at ? 'dir/?api=1&destination=' : 'search/?api=1&query='}${map_}" target="_blank" rel="noopener">${icon('go')}${at ? T('Directions') : T('Look up')}</a>
-        <button type="button" data-onmap="${esc(e.id)}" ${at ? '' : 'disabled'}>${icon('map')}${T('Map')}</button>
+        <button type="button" data-onmap="${esc(e.id)}" ${at && !over ? '' : 'disabled'}>${icon('map')}${T('Map')}</button>
         <button type="button" data-share="${esc(e.id)}" ${e.mine ? 'disabled' : ''}>${icon('share')}${T('Share')}</button>
       </div>
       <ul class="facts">
@@ -324,10 +327,11 @@ function drawDetail(e){
       ${C.note(e) ? `<p class="note">${esc(C.note(e))}</p>` : ''}
       ${e.kind === 'weekly' && e.checked ? `<p class="note">${T(e.src === 'Instagram' ? 'Weekly night, last confirmed on Instagram on {d}.' : "Weekly night, last confirmed on the venue's own site on {d}.", {d: fmt(pd(e.checked))})}</p>` : ''}
       ${/AKIS/.test(e.src) ? `<p class="note">${T("Found in the city's public-event permits. Times and details are on the permit page.")}</p>` : ''}
+      ${e.src === 'Organiser' ? `<p class="note">${T('Added by the organiser.')}</p>` : ''}
       ${sources.length ? `<h2>${T(sources.length > 1 ? 'Sources' : 'Source')}</h2><div class="links">${sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(src(x.src) || T('Website'))}${icon('out')}</a>`).join('')}</div>` : ''}
       ${e.mine ? `<div class="row"><button class="btn" type="button" data-del="${esc(e.id)}">${T('Remove my suggestion')}</button></div>` : ''}
     </div>
-    ${over ? whatsOn() : url ? `<div class="cta"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${C.isTicket(e) && !e.soldOut && !e.free ? icon('ticket') : icon('out')}${esc(T(C.isTicket(e) && !e.soldOut && !e.free ? 'Get tickets on {s}' : 'Open on {s}', {s: e.mine || /^(Curated|Venue website)$/.test(e.src) ? T('the website') : src(e.src) || T('the source')}))}</a></div>` : ''}`;
+    ${over ? whatsOn() : url ? `<div class="cta"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${C.isTicket(e) && !e.soldOut && !e.free ? icon('ticket') : icon('out')}${esc(T(C.isTicket(e) && !e.soldOut && !e.free ? 'Get tickets on {s}' : 'Open on {s}', {s: e.mine || /^(Curated|Venue website|Organiser)$/.test(e.src) ? T('the website') : src(e.src) || T('the source')}))}</a></div>` : ''}`;
 }
 
 /* ---------- moving between screens ---------- */
@@ -352,6 +356,7 @@ function route(){
   if ($('detail').open) $('detail').close();
   shown = '';
   show(VIEWS[h] ? h : 'home');
+  if (h === 'organisers' && ORGANISERS) openOrganise();
 }
 function show(v){
   if (v !== view){
@@ -429,8 +434,10 @@ document.addEventListener('click', ev => {
   if (has('pick')){ picking = flip(picking, d.pick); b.setAttribute('aria-pressed', picking.includes(d.pick)); $('pickDone').disabled = picking.length < 3; return; }
   if (has('lang')) return setLang(d.lang);
   if (has('like')){ me.likes = flip(me.likes || [], d.like); me.keep(); return b.setAttribute('aria-pressed', me.likes.includes(d.like)); }
+  if (has('organise')) return openOrganise();
   if (has('area')) return openArea();
-  if (has('setarea')){ const a = AREAS.find(x => x[0] === d.setarea); return a && setArea({n:a[0], lat:a[1], lng:a[2]}); }
+  if (has('setarea')){ if (me.area && (!d.setarea || d.setarea === me.area.n)) return setArea(null);   // a second tap lets go of it
+    const a = AREAS.find(x => x[0] === d.setarea); return a && setArea({n:a[0], lat:a[1], lng:a[2]}); }
   if (has('nudge')){ const r = b.closest('.strip').querySelector('.cards'); return r.scrollBy({left: d.nudge * r.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
   if (has('zoom')) return map?.zoom(+d.zoom);
   if (has('onmap')) return showOnMap(C.byId(d.onmap));
@@ -460,7 +467,7 @@ addEventListener('wheel', ev => {
   const r = ev.target.closest?.('.chips.scroller'); if (!r || ev.deltaX || ev.ctrlKey || r.scrollWidth <= r.clientWidth) return;
   const was = r.scrollLeft; r.scrollLeft += ev.deltaY; if (r.scrollLeft !== was) ev.preventDefault();
 }, {passive:false});
-for (const id of ['filters','areaDialog','add']) $(id).addEventListener('click', ev => { if (ev.target.id === id) ev.target.close(); });
+for (const id of ['filters','areaDialog']) $(id).addEventListener('click', ev => { if (ev.target.id === id) ev.target.close(); });
 let typing; const later = f => { clearTimeout(typing); typing = setTimeout(f, 160); };
 $('q').addEventListener('input', () => later(() => { L.q = $('q').value.trim(); limit = PAGE; drawList(); }));
 $('mq').addEventListener('input', () => later(() => { M.q = $('mq').value.trim(); drawMap(); }));
@@ -486,6 +493,37 @@ $('addForm').addEventListener('submit', ev => {
 });
 $('addForm').addEventListener('input', () => ['aT','aV','aS','aE'].forEach(id => $(id).setCustomValidity('')));
 
+/* ---------- organisers: their form goes to a private sheet (docs/organisers.md) ---------- */
+function openOrganise(){ $('orgForm').hidden = false; $('orgDone').hidden = true; $('orgError').hidden = true; $('oS').min = C.key(today); if (!$('organise').open) $('organise').showModal(); }
+$('organise').addEventListener('close', () => { if (location.hash === '#organisers') history.replaceState(null, '', '#home'); });
+$('orgAgain').addEventListener('click', openOrganise);
+$('oF').addEventListener('change', () => { $('oP').disabled = $('oF').checked; });
+$('orgForm').addEventListener('input', () => { for (const f of $('orgForm').elements) f.setCustomValidity?.(''); $('orgError').hidden = true; });
+$('orgForm').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target.elements, stop = (name, msg) => { f[name].setCustomValidity(T(msg)); f[name].reportValidity(); };
+  const x = Object.fromEntries([...new FormData(ev.target)].map(([k, v]) => [k, v.trim()]));
+  Object.assign(x, {free: f.free.checked, agree: f.agree.checked, lang});
+  if (!x.title) return stop('title', 'Write the name');
+  if (!x.venue) return stop('venue', 'Write the place');
+  if (!x.address) return stop('address', 'Write the address');
+  if (!x.name) return stop('name', 'Write your name');
+  if (x.end && x.end < x.start) return stop('end', 'The end date is before the start');
+  if ((x.end || x.start) < C.key(today)) return stop('start', 'This date is already over');
+  if (x.url && !/^https:\/\/\S+\.\S+$/.test(x.url)) return stop('url', 'The link must start with https://');
+  const fail = why => { $('orgError').textContent = T(f[why] ? 'Check this field and send again' : "It didn't go through. Nothing you wrote is lost. Try again in a moment."); $('orgError').hidden = false; $('orgError').scrollIntoView({block:'center'}); f[why]?.focus(); };
+  const b = $('orgSend'); b.disabled = true; b.textContent = T('Sending…');
+  try {
+    // Sent as plain text, which a browser may send to another site without asking it first.
+    const r = await (await fetch(ORGANISERS, {method:'POST', headers:{'content-type':'text/plain;charset=utf-8'}, body:JSON.stringify(x), signal:AbortSignal.timeout(30000)})).json();
+    if (!r.ok) return fail(r.why);
+    // Name and email stay filled in, for the next one.
+    const keep = [x.name, x.email]; ev.target.reset(); [f.name.value, f.email.value] = keep; $('oP').disabled = false;
+    $('orgForm').hidden = true; $('orgDone').hidden = false; $('organise').scrollTop = 0;
+  } catch { fail(); }
+  finally { b.disabled = false; b.textContent = T('Send'); }
+});
+
 /* ---------- export for Claude's "export data" button, as before ---------- */
 addEventListener('claude:export', ev => ev.detail.setRows('#feed', C.all().map(x => ({
   Title:title(x), 'Original title':x.tEn ? x.t : '', Language:C.LANG[x.lang] || '', Venue:x.v, Kind:x.kind, Start:x.s || '', End:x.e || '', Time:C.timeText(x), Price:x.free ? 'Free' : x.price || '', Category:x.cat.map(c => CATS[c]).join(', '), 'Sold out':x.soldOut ? 'yes' : '', Source:x.src, Link:x.url || '', Saved:me.saved.has(x.id) ? 'yes' : ''
@@ -499,14 +537,14 @@ const tools = () => $('maptools').innerHTML = `<button class="round" type="butto
 // Everything in the page's own text; the screens redraw themselves.
 function speak(){
   translatePage(); tools();
-  const was = $('aC').value;
-  $('aC').innerHTML = Object.entries(CATS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''); if (was) $('aC').value = was;
+  for (const id of ['aC', 'oC']){ const was = $(id).value; $(id).innerHTML = Object.entries(CATS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''); if (was) $(id).value = was; }
+  $('orgPlace').hidden = !ORGANISERS;
   const other = lang === 'et' ? 'en' : 'et';
   Object.assign($('heroLang'), {textContent: other.toUpperCase(), lang: other, ariaLabel: LANGS[other]}); $('heroLang').dataset.lang = other;
   if (ready) foot();
   if (view){ const v = view, y = scrollY; view = ''; show(v); scrollTo(0, y); }
 }
-const SRC = {fienta:'Fienta', piletilevi:'Piletilevi', visittallinn:'Visit Tallinn', piletimaailm:'Piletimaailm', akis:'Tallinn permits', tourismdb:'Visit Estonia data', curated:'Hand-checked', recurring:'Weekly venue nights', instagram:'Instagram'};
+const SRC = {fienta:'Fienta', piletilevi:'Piletilevi', visittallinn:'Visit Tallinn', piletimaailm:'Piletimaailm', akis:'Tallinn permits', tourismdb:'Visit Estonia data', curated:'Hand-checked', recurring:'Weekly venue nights', instagram:'Instagram', organisers:'Organisers'};
 C.load().then(() => {
   ready = true;
   foot(); redraw(); route();
@@ -535,7 +573,7 @@ addEventListener('pagehide', () => { try { sessionStorage.setItem('hetk.view', J
 // Left open, "tonight" goes stale: start afresh on a new day, or when someone comes back after half an hour.
 const fresh = back => {
   const t = C.tallinnNow(), old = C.key(t) !== C.key(today) || (back && t - now > 18e5);
-  if (old && !document.hidden && !['add','filters','areaDialog'].some(id => $(id).open)) location.reload();
+  if (old && !document.hidden && !['add','organise','filters','areaDialog'].some(id => $(id).open)) location.reload();
 };
 document.addEventListener('visibilitychange', () => fresh(true));
 setInterval(fresh, 60000, false);

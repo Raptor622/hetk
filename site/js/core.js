@@ -99,8 +99,8 @@ export function latin(s){
 // Estonian readers get the title as the organiser wrote it; Russian ones are shown in English to everyone.
 export const title = e => (lang === 'et' ? latin(e.tEt || e.t) || latin(e.tEn) : latin(e.tEn || e.t)) || T('{c} event in Russian', {c: SHORT[mainCat(e)]});
 export const about = e => lang === 'et' && e.dEt || e.d;
-export const note = e => lang === 'et' && e.noteEt || e.note;
-export const price = e => lang === 'et' ? (e.price || '').replace(/^From /, 'Alates ').replace(/(\d)\.(\d)/g, '$1,$2').replace('/ hour', '/ tund') : e.price;
+export const note = e => { const n = lang === 'et' && e.noteEt || e.note; return russian(n) ? '' : n; };
+export const price = e => russian(e.price) ? '' : lang === 'et' ? (e.price || '').replace(/^From /, 'Alates ').replace(/(\d)\.(\d)/g, '$1,$2').replace('/ hour', '/ tund') : e.price;
 export const venue = e => latin(e.v) || latin(e.addr) || T('Venue not listed');
 // The language of the event, as far as the listing tells. Texts written for visitors, by us or a tourist board, say nothing.
 const WRITTEN = /^(Curated|Venue website|Instagram|Visit Tallinn|Visit Estonia|Tallinn permits)/;

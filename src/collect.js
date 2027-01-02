@@ -1,7 +1,7 @@
 // Daily run: collect every source, merge duplicates, drop past and permanent things,
 // write site/events.json for the app and data/report.json for us.
 import path from 'node:path';
-import { DATA, SITE, readJSON, writeJSON, tallinnToday, addDays, daysBetween, norm, CATS, categorize, isBar, isLow, NOT_EVENT, langOf } from './lib.js';
+import { DATA, SITE, readHand, readJSON, writeJSON, tallinnToday, addDays, daysBetween, norm, CATS, categorize, isBar, isLow, NOT_EVENT, langOf } from './lib.js';
 import fienta from './sources/fienta.js';
 import piletilevi from './sources/piletilevi.js';
 import visitTallinn from './sources/visittallinn.js';
@@ -9,10 +9,11 @@ import akis from './sources/akis.js';
 import piletimaailm from './sources/piletimaailm.js';
 import tourismdb from './sources/tourismdb.js';
 import { weekendPicks } from './weekend.js';
+import organisers, { address as organisersOn } from './sources/organisers.js';
 import instagram from './sources/instagram.js';
 
 const SOURCES = { fienta, piletilevi, visittallinn: visitTallinn, piletimaailm, akis, tourismdb };
-const PRIORITY = ['Curated', 'Venue website', 'Fienta', 'Piletilevi', 'Piletimaailm', 'Visit Tallinn', 'Visit Estonia (national tourism data)', 'Instagram', 'Tallinn permits (AKIS)'];
+const PRIORITY = ['Curated', 'Venue website', 'Fienta', 'Piletilevi', 'Piletimaailm', 'Organiser', 'Visit Tallinn', 'Visit Estonia (national tourism data)', 'Instagram', 'Tallinn permits (AKIS)'];
 const HORIZON_DAYS = 180;      // how far ahead we keep small one-off events
 // Concerts, festivals, big sport and anything already on sale at a ticket site are announced
 // far ahead (a summer stadium concert goes on sale a year before), so they are kept for longer.
@@ -31,22 +32,47 @@ for (const [name, run] of Object.entries(SOURCES)) {
   const file = path.join(DATA, 'sources', name + '.json');
   const t0 = Date.now();
   try {
-    const items = await run();
+    // No source may hold up the others for long.
+    let timer;
+    const items = await Promise.race([run(), new Promise((_, no) => { timer = setTimeout(() => no(new Error('took too long')), 12 * 60e3); })]).finally(() => clearTimeout(timer));
     if (!items.length) throw new Error('returned no events');
+    // A source that suddenly loses a third of its events has a bad day: keep the missing ones from last time.
+    const last = ((await readJSON(file, null))?.items || []).filter(e => (e.e || e.s) >= today), have = new Set(items.map(e => e.id));
+    const missing = items.length < last.length * 0.7 ? last.filter(e => !have.has(e.id)) : [];
+    if (missing.length) console.log(`::warning::${name} gave only ${items.length} events, ${missing.length} kept from last time`);
+    items.push(...missing);
     await writeJSON(file, { at: new Date().toISOString(), items }, false);
     report.sources[name] = { ok: true, count: items.length, seconds: Math.round((Date.now() - t0) / 1000) };
     all.push(...items);
   } catch (err) {
     const last = await readJSON(file, null);
-    report.sources[name] = { ok: false, error: String(err.message || err), usingCopyFrom: last?.at || null, count: last?.items.length || 0 };
-    if (last) all.push(...last.items);
+    report.sources[name] = { ok: false, error: String(err.message || err), usingCopyFrom: last?.at || null, count: last?.items?.length || 0 };
+    if (last?.items) all.push(...last.items);
   }
   console.log(name, report.sources[name]);
 }
 
+// Organisers' approved events. None is fine, so this isn't one of SOURCES either.
+if (organisersOn) {
+  const file = path.join(DATA, 'sources', 'organisers.json');
+  try {
+    const items = await organisers();
+    await writeJSON(file, { at: new Date().toISOString(), items }, false);
+    report.sources.organisers = { ok: true, count: items.length }; all.push(...items);
+  } catch (err) {
+    const items = (await readJSON(file, null))?.items || [];
+    report.sources.organisers = { ok: false, error: String(err.message || err), count: items.length }; all.push(...items);
+  }
+}
+// Files written by hand. After a typing mistake the last good copy is used, with a warning on the run's page.
+const hand = async name => {
+  const good = path.join(DATA, 'sources', name + '.json');
+  try { const list = await readHand(path.join(DATA, name + '.json')); await writeJSON(good, { items: list }, false); return list; }
+  catch (err) { console.log(`::warning file=data/${name}.json::${err.message.replace(/\n/g, ' ')}`); return (await readJSON(good, null))?.items || []; }
+};
 // Hand-checked events, and weekly venue nights confirmed by the weekly check.
-const curated = (await readJSON(path.join(DATA, 'curated.json'), [])).map(e => ({ ...e, src: e.src || 'Curated', curated: true }));
-const recurring = (await readJSON(path.join(DATA, 'recurring.json'), [])).filter(r => r.status === 'confirmed' && r.checked && daysBetween(r.checked, today) <= 42)
+const curated = (await hand('curated')).map(e => ({ ...e, src: e.src || 'Curated', curated: true }));
+const recurring = (await hand('recurring')).filter(r => r.status === 'confirmed' && r.checked && daysBetween(r.checked, today) <= 42)
   .map(r => ({ id: `weekly:${r.id}`, t: r.t, v: r.v, addr: r.addr || null, cat: r.cat || ['other'], kind: 'weekly', wd: r.wd,
     s: r.since || today, e: r.until || null, times: r.time ? [r.time] : [], free: !!r.free, price: r.price || null,
     d: r.d || '', src: 'Venue website', url: r.url, checked: r.checked, tEn: r.tEn, tEt: r.tEt, dEt: r.dEt, lang: r.lang }));
@@ -196,8 +222,17 @@ report.byKind = events.reduce((m, e) => (m[e.kind] = (m[e.kind] || 0) + 1, m), {
 report.byCategory = events.reduce((m, e) => (e.cat.forEach(c => m[c] = (m[c] || 0) + 1), m), {});
 
 // Events that have left the list since the last run stay in past.json for 30 days, so a shared link can say what it was.
-const before = (await readJSON(path.join(SITE, 'events.json'), { events: [] })).events || [];
-const older = (await readJSON(path.join(SITE, 'past.json'), { events: [] })).events || [];
+const before = (await readJSON(path.join(SITE, 'events.json'), null))?.events || [];
+const older = (await readJSON(path.join(SITE, 'past.json'), null))?.events || [];
+// A seller sometimes gives the same event a new id (an earlier time slot is over, say). The old id goes along.
+const sign = e => [norm(e.t), e.s, norm(e.v || ''), e.kind].join('|'), bySign = new Map(events.map(e => [sign(e), e]));
+const byId = new Map(events.flatMap(e => [e.id, ...(e.alt || [])].map(id => [id, e])));
+for (const e of before) {
+  const same = byId.get(e.id) || bySign.get(sign(e));
+  if (!same) continue;
+  const ids = [e.id, ...(e.alt || [])].filter(id => id !== same.id && !byId.has(id));
+  if (ids.length) { same.alt = [...(same.alt || []), ...ids].slice(-40); ids.forEach(id => byId.set(id, same)); }
+}
 const listed = new Set(events.flatMap(e => [e.id, ...(e.alt || [])]));
 const past = new Map();
 for (const e of [...older, ...before.map(({ d, dEt, also, note, noteEt, lat, lng, addr, price, soldOut, low, ...e }) => ({ ...e, gone: today }))])
@@ -211,3 +246,4 @@ const sourcesForSite = Object.fromEntries(Object.entries(report.sources).map(([k
 await writeJSON(path.join(SITE, 'events.json'), { generated: report.at, today, sources: sourcesForSite, picks, events }, false);
 await writeJSON(path.join(DATA, 'report.json'), report);
 console.log(`\n${events.length} events written to site/events.json`, report.dropped);
+process.exit(0);   // a source that took too long may still be waiting for an answer

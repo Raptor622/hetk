@@ -38,6 +38,13 @@ export async function get(url, { gap = 700, json = false, tries = 3 } = {}) {
 export async function readJSON(file, fallback) {
   try { return JSON.parse(await fs.readFile(file, 'utf8')); } catch { return fallback; }
 }
+// A file a person writes: says what is wrong instead of passing over it.
+export async function readHand(file, ok = Array.isArray) {
+  let data;
+  try { data = JSON.parse(await fs.readFile(file, 'utf8')); } catch (err) { throw new Error(`${path.relative(ROOT, file)} can't be read: ${err.message}`); }
+  if (!ok(data)) throw new Error(`${path.relative(ROOT, file)} must be a list [ … ]`);
+  return data;
+}
 export async function writeJSON(file, data, pretty = true) {
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, JSON.stringify(data, null, pretty ? 1 : 0));
@@ -48,8 +55,14 @@ export async function cached(url, maxAgeDays = 7, opts = {}) {
   const key = crypto.createHash('sha1').update(url).digest('hex');
   const file = path.join(DATA, 'cache', key + '.json');
   const hit = await readJSON(file, null);
-  if (hit && Date.now() - hit.at < maxAgeDays * 864e5) return { body: hit.body, fresh: false };
-  const body = await get(url, opts);
+  // Pages saved on one day must not all run out on one day, so each lasts up to two days more or less.
+  const days = maxAgeDays + (parseInt(key.slice(0, 4), 16) % 97) / 24 - 2;
+  if (hit && Date.now() - hit.at < days * 864e5) return { body: hit.body, fresh: false };
+  // An old copy beats losing the event: use it when we may not fetch more now, or the fetch fails.
+  if (opts.stop?.()) { if (hit) return { body: hit.body, fresh: false }; throw new Error('no copy of ' + url); }
+  let body;
+  try { body = await get(url, opts); opts.onFetch?.(true); }
+  catch (err) { opts.onFetch?.(false); if (hit) return { body: hit.body, fresh: false }; throw err; }
   await writeJSON(file, { url, at: Date.now(), body }, false);
   return { body, fresh: true };
 }

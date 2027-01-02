@@ -19,6 +19,7 @@ Or one part: `npm run collect`, `npm run watch`. Node 20+ and no dependencies.
 | AKIS (Tallinn permits) | Open data XML feed of public-event permits | Finds small local outdoor events. No description or price; links to the permit. |
 | Visit Estonia (national tourism data) | Open data XLSX on andmed.eesti.ee, read with the system `unzip` | CC BY 4.0. Mostly summer events; few in winter. |
 | Curated | `data/curated.json`, hand-checked | Things no feed has (Old Town ice rink, museum shows). |
+| Organisers | "Add your event" in the app → a private Google Sheet, approved by Enrik | Script, set-up and privacy: `docs/organisers.md`. Off while `site/js/config.js` is empty. |
 | Weekend picks | `data/weekend.json`, chosen by Enrik | How: `docs/weekend-picks.md`. Gaps are filled by ranking. |
 | Instagram | JSON files in `data/instagram/`, sent in by Muse | Format and rules: `docs/instagram-events.md`. Check with `npm run check:instagram`. Nothing is fetched from Instagram. |
 | Weekly venue nights | `data/recurring.json`, filled from the venue watcher | Only entries with `"status": "confirmed"` are shown. |
