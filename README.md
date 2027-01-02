@@ -70,6 +70,7 @@ Plain files in `site/`, no build step. To see it on your computer:
 | `site/css/skyline.svg` | The Tallinn skyline in the home header. |
 | `site/js/core.js` | Dates (always Tallinn time), filters, ranking, saved state. |
 | `site/js/app.js` | Screens and taps. |
+| `site/js/i18n.js` | English and Estonian text. The phone's language decides first; people can switch on Home or in Profile. |
 | `site/js/covers.js`, `icons.js` | Drawn category covers, and icons (Lucide, ISC licence). |
 | `site/js/map.js`, `site/basemap/`, `site/vendor/maplibre/` | The map, its background data and its library. |
 | `site/venues.json` | Coordinates for addresses, written by `scripts/geocode.py`. |

@@ -62,6 +62,7 @@ export default async function akis() {
           cat: [...new Set(KEEP[kind].concat(categorize(name)))].filter((c, i, a) => c !== 'other' || a.length === 1),
           s: w.s, e: w.e, times: w.time ? [w.time] : [],
           d: `Public event with a city permit${district ? ' in ' + district : ''}. Details and organiser are on the permit page.`,
+          dEt: `Avalik üritus, millel on linna luba${district ? ` (${district})` : ''}. Üksikasjad ja korraldaja on loa lehel.`,
           src: 'Tallinn permits (AKIS)', url
         });
       }

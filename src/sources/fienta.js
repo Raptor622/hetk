@@ -1,5 +1,5 @@
 // Fienta: public JSON API, 100 events per page. Many small events (workshops, gigs, kids' shows, talks).
-import { get, splitLocal, short, categorize, priceText, inTallinn } from '../lib.js';
+import { picture, get, splitLocal, short, categorize, priceText, inTallinn } from '../lib.js';
 
 const API = 'https://fienta.com/api/v1/public/events?country=EE&city=Tallinn';
 
@@ -42,7 +42,8 @@ export default async function fienta() {
       soldOut: /sold ?out|soldOut/i.test(e.sale_status || ''),
       d: short(e.description),
       src: 'Fienta',
-      url: e.url
+      url: e.url,
+      img: picture(e.image_small_url || e.image_url)
     });
   }
   return [...out.values()];

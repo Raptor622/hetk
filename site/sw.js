@@ -1,7 +1,7 @@
 // Lets Hetk be installed on a phone and open without a connection.
 // The network always comes first, so nobody is left on old events; the last copy is used only offline.
-const CACHE = 'hetk-1';
-const FILES = ['./', 'css/app.css', 'css/skyline.svg', 'js/app.js', 'js/core.js', 'js/map.js', 'js/covers.js', 'js/icons.js', 'events.json', 'venues.json'];
+const CACHE = 'hetk-2';
+const FILES = ['./', 'css/app.css', 'css/skyline.svg', 'js/app.js', 'js/i18n.js', 'js/core.js', 'js/map.js', 'js/covers.js', 'js/icons.js', 'events.json', 'venues.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));

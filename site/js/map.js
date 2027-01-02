@@ -1,6 +1,7 @@
 // The map tab's canvas: background, pins and grouping. Loaded only when the map is opened.
 import * as maplibre from '../vendor/maplibre/maplibre-gl.mjs';
 import {icon} from './icons.js';
+import {T, events as many, onLang} from './i18n.js';
 import {CATS, mainCat, title, venue, where, times} from './core.js';
 
 const COLOR = {land:'#282c33', water:'#14243f', green:'#2b3735', building:'#343a44', edge:'#414955', road:'#454d5a', main:'#586272', big:'#667184', rail:'#4b5462'};
@@ -52,7 +53,7 @@ export async function start(el, {onPick, onEmpty}){
   // Area names, shown while zoomed out enough for them to help.
   const major = new Set(['Vanalinn','Kalamaja','Kadriorg','Pirita','Nõmme','Mustamäe','Lasnamäe','Kopli','Ülemiste','Kristiine','Haabersti']);
   const names = base.areas.map(([n, x, y]) => {
-    const d = document.createElement('div'); d.className = 'areaname'; d.textContent = n === 'Vanalinn' ? 'Old Town' : n;
+    const d = document.createElement('div'); d.className = 'areaname'; if (n === 'Vanalinn') onLang(() => d.textContent = T('Old Town')); else d.textContent = n;
     new maplibre.Marker({element:d, anchor:'center'}).setLngLat([x, y]).addTo(map); d.setAttribute('aria-hidden', 'true'); d.removeAttribute('role');
     return [d, major.has(n)];
   });
@@ -82,7 +83,7 @@ export async function start(el, {onPick, onEmpty}){
         b.innerHTML = one ? `<span>${icon(mainCat(e))}${events.length > 1 ? '×' + events.length : t && e.kind !== 'range' ? t.replace(/[^\d:]/g, '') + (times(e).length > 1 ? '+' : '') : ''}</span>` : `<span>${events.length}</span>`;
         const at = one ? g.spots[0].at : [0,1].map(i => g.spots.reduce((n, s) => n + s.at[i], 0) / g.spots.length);
         m = new maplibre.Marker({element:b, anchor: one ? 'bottom' : 'center'}).setLngLat([at[1], at[0]]).addTo(map);
-        b.setAttribute('aria-label', one ? (events.length > 1 ? `${events.length} events at ${venue(e)}` : `${title(e)}, ${CATS[mainCat(e)]}, ${venue(e)}`) : `${events.length} events close together`);
+        b.setAttribute('aria-label', one ? (events.length > 1 ? T('{e} at {v}', {e: many(events.length), v: venue(e)}) : `${title(e)}, ${CATS[mainCat(e)]}, ${venue(e)}`) : T('{e} close together', {e: many(events.length)}));
         b.addEventListener('click', ev => { ev.stopPropagation(); one ? pick(g.spots[0]) : spread(g.spots); });
       }
       keep.set(id, m);
@@ -90,15 +91,17 @@ export async function start(el, {onPick, onEmpty}){
     pins.forEach((m, id) => keep.has(id) || m.remove());
     pins = keep;
   }
+  // The middle of what the panels leave free. An offset, not the map's own padding: that would stay on and add up.
+  const middle = () => [(pad.left - pad.right) / 2, (pad.top - pad.bottom) / 2];
   // onPick lifts the sheet and updates pad, so the pin then centres in the space that is left.
-  function pick(s){ selected = s.key; draw(); onPick(s.events, venue(s.events[0])); map.easeTo({center:[s.at[1], s.at[0]], padding:pad}); }
+  function pick(s){ selected = s.key; draw(); onPick(s.events, venue(s.events[0])); map.easeTo({center:[s.at[1], s.at[0]], offset:middle()}); }
   function spread(list){
     const b = new maplibre.LngLatBounds(); list.forEach(s => b.extend([s.at[1], s.at[0]]));
     const zoom = map.getZoom();
     const fit = map.cameraForBounds(b, {padding:{top:pad.top+30, bottom:pad.bottom+30, left:pad.left+50, right:50}, maxZoom:17.5});
     // Zooming in further would not pull them apart: show them as a list instead.
-    if (zoom >= 17 || !fit){ selected = list[0].key; draw(); return onPick(list.flatMap(s => s.events), 'Close together here'); }
-    map.easeTo({center:fit.center, zoom:Math.max(fit.zoom, zoom + 1), padding:{top:0,bottom:0,left:0,right:0}});
+    if (zoom >= 17 || !fit){ selected = list[0].key; draw(); return onPick(list.flatMap(s => s.events), T('Close together here')); }
+    map.easeTo({center:fit.center, zoom:Math.max(fit.zoom, zoom + 1)});
   }
   map.on('move', () => { if (!draw.wait) draw.wait = requestAnimationFrame(() => { draw.wait = 0; draw(); }); });
   map.on('click', () => { if (selected){ selected = ''; draw(); onEmpty(); } });
@@ -120,11 +123,11 @@ export async function start(el, {onPick, onEmpty}){
     clear(){ selected = ''; draw(); },
     me(a){
       here?.remove(); here = null;
-      if (a){ const d = document.createElement('div'); d.className = 'here'; here = new maplibre.Marker({element:d}).setLngLat([a.lng, a.lat]).addTo(map); d.setAttribute('aria-label', 'Your area'); }
+      if (a){ const d = document.createElement('div'); d.className = 'here'; here = new maplibre.Marker({element:d}).setLngLat([a.lng, a.lat]).addTo(map); d.setAttribute('aria-label', T('Your area')); }
     },
-    fly(a){ map.easeTo({center:[a.lng, a.lat], zoom:14.5, padding:pad}); },
+    fly(a){ map.easeTo({center:[a.lng, a.lat], zoom:14.5, offset:middle()}); },
     zoom(n){ map.easeTo({zoom: map.getZoom() + n}); },
-    centre(){ const c = map.getCenter(); return {lat:+c.lat.toFixed(5), lng:+c.lng.toFixed(5)}; },
+    centre(){ const r = el.getBoundingClientRect(), [x, y] = middle(), c = map.unproject([r.width / 2 + x, r.height / 2 + y]); return {lat:+c.lat.toFixed(5), lng:+c.lng.toFixed(5)}; },
     resize(){ map.resize(); draw(); }
   };
 }

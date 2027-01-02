@@ -2,7 +2,7 @@
 // schema.org Event data (date, venue, city, coordinates). We read the public listing pages,
 // then each event page once a week (cached), and keep only events in Tallinn.
 import path from 'node:path';
-import { get, cached, readJSON, writeJSON, DATA, short, categorize, splitLocal, dmy, decode, inTallinn } from '../lib.js';
+import { picture, get, cached, readJSON, writeJSON, DATA, short, categorize, splitLocal, dmy, decode, inTallinn } from '../lib.js';
 
 const BASE = 'https://www.piletilevi.ee';
 const LISTS = { all: null, music: 'music', theatre: 'theatre', museums: 'art', festivals: 'fest', family: 'family', christmas: 'season', 'for-the-soul': 'talk' };
@@ -28,7 +28,13 @@ function ldEvents(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
       const j = JSON.parse(m[1]);
-      for (const n of (j['@graph'] || [j])) if (String(n['@type']).includes('Event')) found.push(n);
+      const graph = j['@graph'] || [j];
+      for (const n of graph) if (String(n['@type']).includes('Event')) {
+        // The event points at its picture by id; the picture itself is another entry in the same block.
+        const pic = [].concat(n.image || [])[0], full = graph.find(x => pic?.['@id'] && x['@id'] === pic['@id']) || pic;
+        const url = typeof full === 'string' ? full : full?.contentUrl || full?.url;
+        found.push({ ...n, picture: url?.replace('/i/format=', '/i/width=690,format=') });
+      }
     } catch { /* skip broken block */ }
   }
   return found;
@@ -81,7 +87,7 @@ export default async function piletilevi() {
         free: false, price: null,
         soldOut: /SoldOut/i.test(JSON.stringify(ev.offers || '')),
         cancelled: /Cancelled|Postponed/i.test(ev.eventStatus || ''),
-        d: short(ev.description), src: 'Piletilevi', url, series: card.type === 'series' ? card.code : undefined
+        d: short(ev.description), src: 'Piletilevi', url, img: picture(ev.picture), series: card.type === 'series' ? card.code : undefined
       });
     }
   };

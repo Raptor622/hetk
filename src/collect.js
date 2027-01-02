@@ -48,7 +48,7 @@ const curated = (await readJSON(path.join(DATA, 'curated.json'), [])).map(e => (
 const recurring = (await readJSON(path.join(DATA, 'recurring.json'), [])).filter(r => r.status === 'confirmed' && r.checked && daysBetween(r.checked, today) <= 42)
   .map(r => ({ id: `weekly:${r.id}`, t: r.t, v: r.v, addr: r.addr || null, cat: r.cat || ['other'], kind: 'weekly', wd: r.wd,
     s: r.since || today, e: r.until || null, times: r.time ? [r.time] : [], free: !!r.free, price: r.price || null,
-    d: r.d || '', src: 'Venue website', url: r.url, checked: r.checked, tEn: r.tEn, lang: r.lang }));
+    d: r.d || '', src: 'Venue website', url: r.url, checked: r.checked, tEn: r.tEn, tEt: r.tEt, dEt: r.dEt, lang: r.lang }));
 report.sources.curated = { ok: true, count: curated.length };
 report.sources.recurring = { ok: true, count: recurring.length };
 // Events sent in from Instagram posts (data/instagram/). No files is fine, so this isn't one of SOURCES.
@@ -130,7 +130,8 @@ for (const e of kept) {
     return sameTitle && venueOk && (o.kind !== 'range' || o.e === e.e || !o.e || !e.e);
   });
   if (twin) {
-    for (const k of ['v', 'addr', 'lat', 'lng', 'price', 'd', 'e', 'tEn', 'lang']) if (twin[k] == null || twin[k] === '') twin[k] = e[k];
+    for (const k of ['v', 'addr', 'lat', 'lng', 'price', 'd', 'e', 'tEn', 'lang', 'img']) if ((twin[k] == null || twin[k] === '') && !(k === 'e' && twin.curated)) twin[k] = e[k];
+    if (twin.d === e.d && e.dEt) twin.dEt = e.dEt;
     twin.free = twin.free || e.free;
     twin.soldOut = twin.soldOut || e.soldOut;
     twin.times = [...new Set(twin.times.concat(e.times))].sort();
@@ -149,6 +150,8 @@ for (const e of kept) {
 const events = merged.map(({ _tt, _vt, _nt, curated: _c, series, kids, ...e }) => {
   const o = { id: e.id, t: e.t, v: e.v || null, cat: e.cat, kind: e.kind, s: e.s };
   if (e.tEn) o.tEn = e.tEn;
+  // Estonian text for entries written in English (hand-checked, permits, Instagram).
+  for (const k of ['tEt', 'dEt', 'noteEt']) if (e[k]) o[k] = e[k];
   if (e.low) o.low = 1;
   if (e.adult) o.adult = 1;
   if (e.lang) o.lang = e.lang;
@@ -162,12 +165,14 @@ const events = merged.map(({ _tt, _vt, _nt, curated: _c, series, kids, ...e }) =
   if (e.soldOut) o.soldOut = true;
   if (e.d) o.d = e.d;
   if (e.note) o.note = e.note;
+  if (e.img) o.img = e.img;
   o.src = e.src; o.url = e.url;
   if (e.also.length) o.also = e.also;
   return o;
 }).sort((a, b) => a.s.localeCompare(b.s) || (a.times?.[0] || '99').localeCompare(b.times?.[0] || '99'));
 
 report.total = events.length;
+report.withPicture = events.filter(e => e.img).length;
 report.byKind = events.reduce((m, e) => (m[e.kind] = (m[e.kind] || 0) + 1, m), {});
 report.byCategory = events.reduce((m, e) => (e.cat.forEach(c => m[c] = (m[c] || 0) + 1), m), {});
 const sourcesForSite = Object.fromEntries(Object.entries(report.sources).map(([k, v]) => [k, { ok: v.ok, count: v.count }]));

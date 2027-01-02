@@ -44,6 +44,7 @@ adds them to the site. Change or delete only files in this folder.
 | `price` | if stated | Text, like `"5 €"` or `"From 10 €"`. Not together with `free`. |
 | `soldOut`, `cancelled` | if so | `true`. Cancelled events are taken off the site at the next run. |
 | `description` | please | One or two sentences in your own words, in English. Cut at about 220 characters. Don't paste the caption. |
+| `descriptionEt` | if you can | The same in Estonian. Shown to people using the site in Estonian. |
 | `url` | yes | Link to the Instagram post. |
 | `ticketUrl` | if there is one | Link to tickets, `https://` only. |
 | `account` | please | Account name without `@`. Not shown on the site. |

@@ -1,5 +1,7 @@
 // Data, dates, filters and saved state. No page drawing here.
 
+import {T, lang, onLang} from './i18n.js';
+
 // Order is what a 16–30 year old looks for first.
 export const CATS = {bar:'Bars & drinks',fest:'Festivals',music:'Concerts & gigs',party:'Nightlife',comedy:'Comedy',market:'Markets & pop-ups',season:'Seasonal',film:'Film',sport:'Sport',food:'Food',art:'Exhibitions',talk:'Talks & workshops',theatre:'Theatre & shows',family:'Family & kids',other:'Other'};
 // Short names for the round buttons and pins.
@@ -13,7 +15,12 @@ const TICKETS = ['Fienta', 'Piletilevi', 'Piletimaailm'];
 export const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 export const DAY = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 export const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function tallinnNow(){
+const DATES = {
+  en: [[...DOW], [...DAY], [...MON]],
+  et: [['P','E','T','K','N','R','L'], ['pühapäev','esmaspäev','teisipäev','kolmapäev','neljapäev','reede','laupäev'], ['jaan','veebr','märts','apr','mai','juuni','juuli','aug','sept','okt','nov','dets']]
+};
+const EN = {cats:{...CATS}, short:{...SHORT}};
+export function tallinnNow(){
   const p = {};
   new Intl.DateTimeFormat('en-GB', {timeZone:'Europe/Tallinn', hourCycle:'h23', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric'})
     .formatToParts(new Date()).forEach(x => p[x.type] = +x.value);
@@ -24,9 +31,9 @@ export const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 export const pd = s => { if (!s) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 export const key = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 export const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-export const fmt = d => `${d.getDate()} ${MON[d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+export const fmt = d => `${d.getDate()}${lang === 'et' ? '.' : ''} ${MON[d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : ''}`;
 export const same = (a, b) => key(a) === key(b);
-export const dayName = d => same(d, today) ? 'Today' : same(d, addD(today,1)) ? 'Tomorrow' : `${DAY[d.getDay()]} ${fmt(d)}`;
+export const dayName = d => same(d, today) ? T('Today') : same(d, addD(today,1)) ? T('Tomorrow') : lang === 'et' ? `${DAY[d.getDay()][0].toUpperCase()}${DAY[d.getDay()].slice(1)}, ${fmt(d)}` : `${DAY[d.getDay()]} ${fmt(d)}`;
 export const weekend = (() => {
   const wd = today.getDay();
   const fri = addD(today, wd === 0 ? -2 : wd === 6 ? -1 : 5 - wd);
@@ -35,12 +42,13 @@ export const weekend = (() => {
 
 /* ---- what this person keeps, in this browser. Same keys as the first version ---- */
 const read = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+const list = k => { const v = read(k, []); return Array.isArray(v) ? v : []; };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 export const me = {
-  saved: new Set(read('hetk.saved', [])),
-  mine: read('hetk.mine', []),
-  likes: read('hetk.likes', null),   // null until they pick or skip
-  area: read('hetk.area', null),     // {n, lat, lng}
+  saved: new Set(list('hetk.saved')),
+  mine: list('hetk.mine').filter(e => e?.id && Array.isArray(e.cat)),
+  likes: read('hetk.likes', null) && list('hetk.likes'),   // null until they pick or skip
+  area: (a => a?.n && a.lat && a.lng ? a : null)(read('hetk.area', null)),   // {n, lat, lng}
   keep(){ write('hetk.saved', [...this.saved]); write('hetk.mine', this.mine); write('hetk.likes', this.likes); write('hetk.area', this.area); }
 };
 
@@ -73,7 +81,7 @@ export function where(e){
   return at;
 }
 export const km = (a, b) => Math.hypot((a[0]-b[0]) * 111.32, (a[1]-b[1]) * 56.6);
-export const dist = d => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + ' m' : d.toFixed(1) + ' km';
+export const dist = d => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + ' m' : d.toFixed(1).replace('.', lang === 'et' ? ',' : '.') + ' km';
 
 // The app never shows Russian text. Keep what is written in Latin letters, if that is enough to read.
 export const russian = s => /[\u0400-\u04FF]/.test(s || '');
@@ -82,10 +90,17 @@ export function latin(s){
   const kept = s.replace(/[«"“„(]*[\u0400-\u04FF][\u0400-\u04FF\s\d.,:;!?«»"“”()–—-]*/g, ' / ').split(/\s+[\/|]\s*|\s*[\/|]\s+/).map(x => x.trim()).filter(x => /[a-zà-ž]{3}/i.test(x)).join(' / ');
   return kept.replace(/[^a-zà-ž]/gi, '').length > 5 ? kept : '';
 }
-export const title = e => latin(e.tEn || e.t) || `${SHORT[mainCat(e)]} event in Russian`;
-export const venue = e => latin(e.v) || (e.v ? latin(e.addr) : '') || 'Venue not listed';
+// Estonian readers get the title as the organiser wrote it; Russian ones are shown in English to everyone.
+export const title = e => (lang === 'et' ? latin(e.tEt || e.t) || latin(e.tEn) : latin(e.tEn || e.t)) || T('{c} event in Russian', {c: SHORT[mainCat(e)]});
+export const about = e => lang === 'et' && e.dEt || e.d;
+export const note = e => lang === 'et' && e.noteEt || e.note;
+export const price = e => lang === 'et' ? (e.price || '').replace(/^From /, 'Alates ').replace(/(\d)\.(\d)/g, '$1,$2').replace('/ hour', '/ tund') : e.price;
+export const venue = e => latin(e.v) || latin(e.addr) || T('Venue not listed');
+// The language of the event, as far as the listing tells. Texts written for visitors, by us or a tourist board, say nothing.
+const WRITTEN = /^(Curated|Venue website|Instagram|Visit Tallinn|Visit Estonia|Tallinn permits)/;
+export const spoken = e => e.lang === 'en' && WRITTEN.test(e.src) ? null : e.lang;
 export const isTicket = e => TICKETS.includes(e.src);
-export const fold = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[“”„«»]/g, '"');
+export const fold = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[“”„«»]/g, '"');
 export const long = e => e.kind === 'range';
 export const daysLeft = e => Math.round((pd(e.e) - today) / 864e5);
 export const times = e => e.times || (e.time ? [e.time] : []);
@@ -107,7 +122,8 @@ const HINTS = [['market', /market|fair\b/i], ['comedy', /comedy|stand-?up/i], ['
 export const mainCat = e => e._c || Object.defineProperty(e, '_c', {enumerable: false, value: (() => {
   const t = e.tEn || e.t, hit = HINTS.find(([c, re]) => e.cat.includes(c) && re.test(t));
   if (long(e) && e.cat.includes('season') && hit?.[0] !== 'market') return 'season';
-  return hit?.[0] || ['comedy','film'].find(c => e.cat.includes(c)) || (CATS[e.cat[0]] ? e.cat[0] : 'other');
+  const first = e.cat[0] === 'art' && !long(e) && e.cat.find(c => c !== 'art' && c !== 'season');
+  return hit?.[0] || ['comedy','film'].find(c => e.cat.includes(c)) || first || (EN.cats[e.cat[0]] ? e.cat[0] : 'other');
 })()})._c;
 
 // How likely this is to be a good night out for a 16–30 year old, plus the person's own interests.
@@ -155,8 +171,9 @@ export function inSlot(e, slot){
   const t = starts(e, today);
   return !t.length || t.some(x => x >= evening && x - now >= -2*H) ? today : null;
 }
-function over(e, d){ const t = starts(e, d); return !long(e) && t.length > 0 && t.every(x => x - now < -3*H); }
-export const upcoming = e => { const d = next(e); return d && !over(e, d) ? d : null; };
+export function over(e, d){ const t = starts(e, d); return !long(e) && t.length > 0 && t.every(x => x - now < -3*H); }
+// The next time it happens. Once tonight's is over, a weekly night or a run of days moves to its next date.
+export const upcoming = e => { let d = next(e); if (d && over(e, d)) d = next(e, addD(d, 1)); return d; };
 
 /* ---- filters ---- */
 export const newFilter = () => ({q:'', cats:[], free:false, out:false});
@@ -166,8 +183,18 @@ export function pass(e, f){
   if (f.free && !e.free) return false;
   if (f.out && e.soldOut) return false;
   if (f.q){
-    if (!e._h) Object.defineProperty(e, '_h', {enumerable: false, value: ' ' + fold([e.t, e.tEn, e.v, e.addr, e.d, e.cat.map(c => CATS[c]).join(' ')].filter(Boolean).join(' '))});
-    if (!fold(f.q).split(/\s+/).filter(Boolean).every(w => [' ','-','/','"','(','@'].some(p => e._h.includes(p + w)))) return false;
+    if (!e._h) Object.defineProperty(e, '_h', {enumerable: false, configurable: true, value: ' ' + fold([e.t, e.tEn, e.tEt, e.v, e.addr, e.d, e.dEt, e.cat.map(c => EN.cats[c] + ' ' + CATS[c]).join(' ')].filter(Boolean).join(' '))});
+    if (!fold(f.q).split(/[\s-]+/).filter(Boolean).every(w => [' ','-','/','"','(','@'].some(p => e._h.includes(p + w)))) return false;
   }
   return true;
 }
+
+
+/* ---- language: the lists above are refilled in place when it changes ---- */
+const SLOTS_EN = SLOTS.map(s => s[1]);
+onLang(() => {
+  for (const k in EN.cats){ CATS[k] = T(EN.cats[k]); SHORT[k] = T(EN.short[k]); }
+  DATES[lang].forEach((names, i) => names.forEach((n, j) => [DOW, DAY, MON][i][j] = n));
+  SLOTS.forEach((s, i) => s[1] = T(SLOTS_EN[i]));
+  EVENTS.forEach(e => delete e._h);
+});

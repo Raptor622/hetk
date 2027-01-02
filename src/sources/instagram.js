@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import { DATA, CATS, short, text, tallinnToday, daysBetween } from '../lib.js';
 
 const DIR = path.join(DATA, 'instagram');
-const KNOWN = ['id', 'title', 'titleEn', 'venue', 'address', 'start', 'end', 'weekday', 'times', 'categories', 'free', 'price', 'soldOut', 'cancelled', 'description', 'url', 'ticketUrl', 'account', 'checked'];
+const KNOWN = ['id', 'title', 'titleEn', 'venue', 'address', 'start', 'end', 'weekday', 'times', 'categories', 'free', 'price', 'soldOut', 'cancelled', 'description', 'descriptionEt', 'url', 'ticketUrl', 'account', 'checked'];
 const isDate = s => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
 const isText = s => typeof s === 'string' && s.trim() !== '';
 const webUrl = s => { try { const u = new URL(s); return u.protocol === 'https:' ? u : null; } catch { return null; } };
@@ -21,7 +21,7 @@ export function check(x, today = tallinnToday()) {
   for (const k of Object.keys(x)) if (!KNOWN.includes(k)) bad.push(`unknown field "${k}"`);
   if (typeof x.id !== 'string' || !/^[A-Za-z0-9_-]{3,80}$/.test(x.id)) bad.push('id must be 3-80 letters, digits, - or _');
   for (const k of ['title', 'venue']) if (!isText(x[k])) bad.push(`${k} is missing`);
-  for (const k of ['titleEn', 'address', 'price', 'description', 'account']) if (x[k] != null && typeof x[k] !== 'string') bad.push(`${k} must be text`);
+  for (const k of ['titleEn', 'address', 'price', 'description', 'descriptionEt', 'account']) if (x[k] != null && typeof x[k] !== 'string') bad.push(`${k} must be text`);
   for (const k of ['free', 'soldOut', 'cancelled']) if (x[k] != null && typeof x[k] !== 'boolean') bad.push(`${k} must be true or false`);
   if (!onInstagram(x.url)) bad.push('url must be the https://www.instagram.com/ post');
   if (x.ticketUrl != null && !webUrl(x.ticketUrl)) bad.push('ticketUrl must start with https://');
@@ -43,7 +43,7 @@ const toEvent = (x, today) => ({
   v: text(x.venue), addr: x.address ? text(x.address) : null, cat: [...x.categories],
   ...(x.weekday != null ? { kind: 'weekly', wd: x.weekday, s: x.start && x.start > today ? x.start : today, checked: x.checked } : { s: x.start }),
   e: x.end || null, times: x.times || [], free: !!x.free, price: x.price ? text(x.price) : null, soldOut: !!x.soldOut,
-  d: short(x.description || ''), src: 'Instagram', url: x.url, also: x.ticketUrl ? [{ src: 'Tickets', url: x.ticketUrl }] : []
+  d: short(x.description || ''), dEt: x.descriptionEt ? short(x.descriptionEt) : undefined, src: 'Instagram', url: x.url, also: x.ticketUrl ? [{ src: 'Tickets', url: x.ticketUrl }] : []
 });
 
 export default async function instagram(dir = DIR, today = tallinnToday()) {

@@ -24,28 +24,28 @@
     <div class="skyline" id="skyline" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hello"><div><h1 id="hello">Hetk</h1><p id="helloSub">What's on in Tallinn</p></div>
-        <a class="round" href="#saved" aria-label="Saved events" id="heroSaved"></a></div>
+        <button class="round lang" type="button" id="heroLang"></button><a data-ta class="round" href="#saved" aria-label="Saved events" id="heroSaved"></a></div>
       <button class="field" type="button" id="openSearch"></button>
     </div>
   </header>
-  <nav class="cats scroller" id="cats" aria-label="Categories"></nav>
-  <div id="feed"><p class="empty">Loading events…</p></div>
+  <nav data-ta class="cats scroller" id="cats" aria-label="Categories"></nav>
+  <div id="feed"><p class="empty" data-t>Loading events…</p></div>
 </main>
 
 <main id="map" class="view" hidden>
-  <h1 class="hide">Map</h1>
+  <h1 class="hide" data-t>Map</h1>
   <div id="canvas"></div>
   <div class="maptop">
-    <div class="field"><span id="mapSearchIcon"></span><input id="mq" type="search" placeholder="Search on the map" aria-label="Search on the map" autocomplete="off"></div>
+    <div class="field"><span id="mapSearchIcon"></span><input data-ta id="mq" type="search" placeholder="Search on the map" aria-label="Search on the map" autocomplete="off"></div>
     <div class="chips scroller" id="mapChips"></div>
     <div class="slots">
-      <input id="slot" type="range" min="0" max="3" step="1" value="1" aria-label="When">
+      <input data-ta id="slot" type="range" min="0" max="3" step="1" value="1" aria-label="When">
       <div class="stops" id="stops"></div>
     </div>
   </div>
   <div class="maptools" id="maptools"></div>
-  <section class="sheet" id="sheet" aria-label="Events on the map">
-    <button class="grip" id="grip" type="button" aria-label="Show or hide the list"><span></span></button>
+  <section data-ta class="sheet" id="sheet" aria-label="Events on the map">
+    <button data-ta class="grip" id="grip" type="button" aria-label="Show or hide the list"><span></span></button>
     <div class="sheethead" id="sheetHead"></div>
     <div class="sheetlist" id="sheetList"></div>
   </section>
@@ -54,68 +54,70 @@
 <main id="list" class="view" hidden>
   <div class="listtop">
     <div class="wrap">
-      <div class="bar"><button class="round" type="button" data-back aria-label="Back" id="listBack"></button>
-        <div class="field"><span id="listSearchIcon"></span><input id="q" type="search" placeholder="Events, venues, artists" aria-label="Search events" autocomplete="off"></div></div>
+      <div class="bar"><button data-ta class="round" type="button" data-back aria-label="Back" id="listBack"></button>
+        <div class="field"><span id="listSearchIcon"></span><input data-ta id="q" type="search" placeholder="Events, venues, artists" aria-label="Search events" autocomplete="off"></div></div>
       <div class="chips scroller" id="listChips"></div>
     </div>
   </div>
   <div class="wrap" id="results"></div>
 </main>
 
-<main id="saved" class="view" hidden><div class="wrap page"><h1>Saved</h1><div id="savedList"></div></div></main>
+<main id="saved" class="view" hidden><div class="wrap page"><h1 data-t>Saved</h1><div id="savedList"></div></div></main>
 
 <main id="profile" class="view" hidden>
   <div class="wrap page">
-    <h1>Profile</h1>
-    <section><h2>Your interests</h2><p class="mute">These decide what comes first on Home.</p><div class="chips wraps" id="likes"></div></section>
-    <section><h2>Your area</h2><p class="mute">Used for "Near you". It stays in this browser.</p><div class="chips wraps" id="areas"></div></section>
-    <section><h2>Know something we missed?</h2><p class="mute">A gig, a pop-up, a weekly quiz, a seasonal market.</p><button class="btn" type="button" id="openAdd">Suggest an event</button><div id="mineList"></div></section>
-    <section class="credits"><h2>Where the data comes from</h2>
+    <h1 data-t>Profile</h1>
+    <section><h2 data-t>Language</h2><div class="chips wraps" id="langs"></div></section>
+    <section><h2 data-t>Your interests</h2><p class="mute" data-t>These decide what comes first on Home.</p><div class="chips wraps" id="likes"></div></section>
+    <section><h2 data-t>Your area</h2><p class="mute" data-t>Used for "Near you". It stays in this browser.</p><div class="chips wraps" id="areas"></div></section>
+    <section><h2 data-t>Know something we missed?</h2><p class="mute" data-t>A gig, a pop-up, a weekly quiz, a seasonal market.</p><button class="btn" type="button" id="openAdd" data-t>Suggest an event</button><div id="mineList"></div></section>
+    <section class="credits"><h2 data-t>Where the data comes from</h2>
       <p id="foot"></p>
-      <p>Every event links to its source. Check there before you go. Titles in Estonian or Russian are shown in English, and an Estonian original title is on the event's page.</p>
+      <p data-t>Every event links to its source. Check there before you go. Titles in Estonian or Russian are shown in English, and an Estonian original title is on the event's page.</p>
       <ul>
-        <li>Piletimaailm data is used under CC BY-SA 3.0.</li>
-        <li>Tallinn permit data comes from the city's open data (AKIS).</li>
-        <li>National tourism event data (<a href="https://www.puhkaeestis.ee" target="_blank" rel="noopener">puhkaeestis.ee</a> / <a href="https://www.visitestonia.com" target="_blank" rel="noopener">visitestonia.com</a>) is used under CC BY 4.0.</li>
-        <li>Map: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), through <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a>. Address points: Estonian address data, through Overture Maps.</li>
-        <li>Map drawing by MapLibre. Icons by Lucide.</li>
+        <li data-t>Piletimaailm data is used under CC BY-SA 3.0.</li>
+        <li data-t>Tallinn permit data comes from the city's open data (AKIS).</li>
+        <li><span data-t>National tourism event data</span> (<a href="https://www.puhkaeestis.ee" target="_blank" rel="noopener">puhkaeestis.ee</a> / <a href="https://www.visitestonia.com" target="_blank" rel="noopener">visitestonia.com</a>) <span data-t>is used under CC BY 4.0.</span></li>
+        <li><span data-t>Map:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noopener">Overture Maps</a>. <span data-t>Address points: Estonian address data, through Overture Maps.</span></li>
+        <li data-t>Event pictures come from Fienta and Piletilevi and belong to the organisers.</li>
+        <li data-t>Map drawing by MapLibre. Icons by Lucide.</li>
       </ul>
-      <p>Hetk is a prototype. Saved events, interests and suggestions are kept only in this browser.</p>
+      <p data-t>Hetk is a prototype. Saved events, interests and suggestions are kept only in this browser.</p>
     </section>
   </div>
 </main>
 
-<nav class="tabs" id="tabs" aria-label="Main"></nav>
+<nav data-ta class="tabs" id="tabs" aria-label="Main"></nav>
 
 <dialog id="detail" aria-labelledby="dTitle"></dialog>
 
 <dialog id="filters" class="panel" aria-labelledby="fTitle">
-  <div class="panelhead"><h2 id="fTitle">Filters</h2><button class="round" type="button" data-close aria-label="Close"></button></div>
+  <div class="panelhead"><h2 id="fTitle" data-t>Filters</h2><button data-ta class="round" type="button" data-close aria-label="Close"></button></div>
   <div class="chips wraps" id="filterCats"></div>
-  <label class="switch"><span>Free only</span><input type="checkbox" id="fFree"></label>
-  <label class="switch"><span>Hide sold out</span><input type="checkbox" id="fOut"></label>
-  <div class="row"><button class="btn" type="button" id="filterClear">Clear</button><button class="btn pri" type="button" id="filterDone">Show events</button></div>
+  <label class="switch"><span data-t>Free only</span><input type="checkbox" id="fFree"></label>
+  <label class="switch"><span data-t>Hide sold out</span><input type="checkbox" id="fOut"></label>
+  <div class="row"><button class="btn" type="button" id="filterClear" data-t>Clear</button><button class="btn pri" type="button" id="filterDone" data-t>Show events</button></div>
 </dialog>
 
 <dialog id="areaDialog" class="panel" aria-labelledby="arTitle">
-  <div class="panelhead"><h2 id="arTitle">Where are you?</h2><button class="round" type="button" data-close aria-label="Close"></button></div>
-  <p class="mute">Pick the area closest to you.</p>
+  <div class="panelhead"><h2 id="arTitle" data-t>Where are you?</h2><button data-ta class="round" type="button" data-close aria-label="Close"></button></div>
+  <p class="mute" data-t>Pick the area closest to you.</p>
   <div class="chips wraps" id="areaPick"></div>
   <div class="row" id="areaMore"></div>
 </dialog>
 
 <dialog id="add" class="panel" aria-labelledby="aTitle">
-  <div class="panelhead"><h2 id="aTitle">Suggest an event</h2><button class="round" type="button" data-close aria-label="Close"></button></div>
+  <div class="panelhead"><h2 id="aTitle" data-t>Suggest an event</h2><button data-ta class="round" type="button" data-close aria-label="Close"></button></div>
   <form id="addForm">
-    <label for="aT">What is it?</label><input id="aT" name="aT" required placeholder="Vinyl flea market">
-    <label for="aV">Where?</label><input id="aV" name="aV" required placeholder="Venue name or address">
-    <label for="aK">How often?</label><select id="aK" name="aK"><option value="once">One date</option><option value="range">Runs for a period</option><option value="weekly">Every week</option></select>
-    <div class="two"><div><label for="aS">Date or start</label><input id="aS" name="aS" type="date" required></div><div><label for="aE">Until (optional)</label><input id="aE" name="aE" type="date"></div></div>
-    <div class="two"><div><label for="aH">Time</label><input id="aH" name="aH" type="time"></div><div><label for="aC">Category</label><select id="aC" name="aC"></select></div></div>
-    <label for="aU">Link (optional)</label><input id="aU" name="aU" type="url" placeholder="https://">
-    <label class="switch"><span>It's free</span><input id="aF" name="aF" type="checkbox"></label>
-    <p class="note">For now this is saved only in your browser and marked "Suggested". Nobody else sees it.</p>
-    <div class="row"><button class="btn" type="button" data-close>Cancel</button><button class="btn pri" type="submit">Add event</button></div>
+    <label for="aT" data-t>What is it?</label><input data-ta id="aT" name="aT" required placeholder="Vinyl flea market">
+    <label for="aV" data-t>Where?</label><input data-ta id="aV" name="aV" required placeholder="Venue name or address">
+    <label for="aK" data-t>How often?</label><select id="aK" name="aK"><option value="once" data-t>One date</option><option value="range" data-t>Runs for a period</option><option value="weekly" data-t>Every week</option></select>
+    <div class="two"><div><label for="aS" data-t>Date or start</label><input id="aS" name="aS" type="date" required></div><div><label for="aE" data-t>Until (optional)</label><input id="aE" name="aE" type="date"></div></div>
+    <div class="two"><div><label for="aH" data-t>Time</label><input id="aH" name="aH" type="time"></div><div><label for="aC" data-t>Category</label><select id="aC" name="aC"></select></div></div>
+    <label for="aU" data-t>Link (optional)</label><input data-ta id="aU" name="aU" type="url" placeholder="https://">
+    <label class="switch"><span data-t>It's free</span><input id="aF" name="aF" type="checkbox"></label>
+    <p class="note" data-t>For now this is saved only in your browser and marked "Suggested". Nobody else sees it.</p>
+    <div class="row"><button class="btn" type="button" data-close data-t>Cancel</button><button class="btn pri" type="submit" data-t>Add event</button></div>
   </form>
 </dialog>
 

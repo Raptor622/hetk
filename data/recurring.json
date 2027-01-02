@@ -19,7 +19,9 @@
   "status": "confirmed",
   "confidence": "venue site states weekday and time",
   "since": "2027-01-04",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "tEt": "Mälumäng",
+  "dEt": "Esmaspäevane mälumäng Alfredi pubis Nõmmel. Laua saab broneerida pubi kodulehel."
  },
  {
   "id": "alfred-live-fri",
@@ -40,7 +42,9 @@
   "status": "confirmed",
   "confidence": "venue site states weekdays and start time",
   "since": "2027-01-08",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "tEt": "Elav muusika Alfredis",
+  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt)."
  },
  {
   "id": "alfred-live-sat",
@@ -61,7 +65,9 @@
   "status": "confirmed",
   "confidence": "venue site states weekdays and start time",
   "since": "2027-01-08",
-  "checked": "2026-12-21"
+  "checked": "2026-12-21",
+  "tEt": "Elav muusika Alfredis",
+  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt)."
  },
  {
   "id": "moku-bingo",
@@ -80,6 +86,8 @@
   "status": "confirmed",
   "confidence": "medium: kluub.ee listed 4 and 11 Nov 2026 sessions; same weekly night in 2023 and 2025 listings",
   "since": "2026-11-04",
-  "checked": "2026-11-11"
+  "checked": "2026-11-11",
+  "tEt": "Tallinna bingoõhtu",
+  "dEt": "Iganädalane bingoõhtu Mökus, 19.00–21.00. Sissepääs tasuta; auhinnad baarilt."
  }
 ]
