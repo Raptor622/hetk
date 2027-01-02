@@ -1,21 +1,21 @@
 {
- "at": "2027-01-02T01:21:36.916Z",
+ "at": "2027-01-02T07:55:40.499Z",
  "today": "2027-01-02",
  "sources": {
   "fienta": {
    "ok": true,
    "count": 1296,
-   "seconds": 24
+   "seconds": 22
   },
   "piletilevi": {
    "ok": true,
-   "count": 652,
-   "seconds": 93
+   "count": 657,
+   "seconds": 70
   },
   "visittallinn": {
    "ok": true,
    "count": 660,
-   "seconds": 2
+   "seconds": 1
   },
   "piletimaailm": {
    "ok": true,
@@ -25,12 +25,12 @@
   "akis": {
    "ok": true,
    "count": 16,
-   "seconds": 70
+   "seconds": 69
   },
   "tourismdb": {
    "ok": true,
    "count": 97,
-   "seconds": 2
+   "seconds": 1
   },
   "curated": {
    "ok": true,
@@ -55,20 +55,20 @@
   "duplicate merged": 364
  },
  "untranslated": 0,
- "total": 1841,
- "withPicture": 1656,
+ "total": 1846,
+ "withPicture": 1661,
  "byKind": {
   "range": 86,
-  "once": 1752,
+  "once": 1757,
   "weekly": 3
  },
  "byCategory": {
-  "art": 311,
+  "art": 312,
   "family": 175,
   "talk": 498,
-  "music": 339,
+  "music": 344,
   "party": 183,
-  "theatre": 724,
+  "theatre": 729,
   "market": 10,
   "season": 33,
   "food": 152,
