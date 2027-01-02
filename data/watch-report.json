@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T11:55:19.646Z",
+ "at": "2027-01-02T01:21:30.606Z",
  "checked": [],
  "needsReview": [],
  "manual": [
@@ -28,6 +28,7 @@
    "checked": "2026-11-11"
   }
  ],
+ "reconfirmed": [],
  "errors": [
   {
    "id": "moku-tallinn",
