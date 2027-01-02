@@ -46,6 +46,7 @@ const ET = {
   // home
   'Still up?':'Veel üleval?', 'Good morning':'Tere hommikust', 'Good afternoon':'Tere päevast', 'Good evening':'Tere õhtust', 'Search events and venues':'Otsi üritusi ja kohti',
   '1 thing on in Tallinn tonight':'Täna õhtul on Tallinnas 1 üritus', '{n} things on in Tallinn tonight':'Täna õhtul on Tallinnas {n} üritust', "What's on in Tallinn":'Mis Tallinnas toimub',
+  '{n} things worth doing this weekend':'{n} asja, mida sel nädalavahetusel teha', '1 thing worth doing this weekend':'1 asi, mida sel nädalavahetusel teha', 'Hand-picked by Hetk':'Hetke käsitsi tehtud valik', '{n} hand-picked, the rest by ranking':'Käsitsi valitud: {n}, ülejäänud edetabeli järgi', "Chosen by ranking from this weekend's events":'Valitud edetabeli järgi selle nädalavahetuse üritustest', 'Hand-picked':'Käsitsi valitud',
   'See all':'Vaata kõiki', 'See all: {s}':'Vaata kõiki: {s}', 'Back in {s}':'{s}: tagasi', 'More in {s}':'{s}: edasi', 'Nothing listed here right now.':'Praegu pole siin midagi.',
   'What are you into?':'Mis sulle meeldib?', 'Pick 3 or more and they come first.':'Vali vähemalt 3 ja näitame neid esimesena.', 'Show my picks':'Näita minu valikuid', 'Skip':'Jäta vahele', 'Your interests first':'Sinu huvid eespool',
   'Near you':'Sinu lähedal', 'Next 7 days, around {a}':'Järgmised 7 päeva, piirkond: {a}', "Pick your area to see what's close by.":'Vali oma piirkond ja näed, mis on lähedal.', 'Pick my area':'Vali piirkond',
@@ -64,7 +65,8 @@ const ET = {
   'Not on the map':'Pole kaardil', "The exact location isn't confirmed. Check the source.":'Täpne asukoht on kinnitamata. Vaata allikast.', "The map couldn't load. The list still works.":'Kaarti ei õnnestunud laadida. Nimekiri töötab edasi.',
   '{e} at {v}':'{e}: {v}', '{e} close together':'{e} lähestikku', 'Close together here':'Siin lähestikku', 'Your area':'Sinu piirkond', 'Zoom in':'Suurenda', 'Zoom out':'Vähenda', 'Set my area':'Määra minu piirkond',
   // event page
-  'Back':'Tagasi', 'Original title: {t}':'Algne pealkiri: {t}', 'The original title is in Russian.':'Algne pealkiri on vene keeles.', 'Saved':'Salvestatud', 'Save':'Salvesta', 'Directions':'Juhised', 'Look up':'Otsi kaardilt', 'Map':'Kaart', 'Copy link':'Kopeeri link',
+  'Back':'Tagasi', 'Original title: {t}':'Algne pealkiri: {t}', 'The original title is in Russian.':'Algne pealkiri on vene keeles.', 'Saved':'Salvestatud', 'Save':'Salvesta', 'Directions':'Juhised', 'Look up':'Otsi kaardilt', 'Map':'Kaart', 'Share':'Jaga', 'Copy this link':'Kopeeri see link', 'Open in Hetk':'Ava Hetkes',
+  'This event is over':'See üritus on läbi', 'No longer listed':'Pole enam nimekirjas', 'This event is over or no longer listed':'See üritus on läbi või pole enam nimekirjas', 'Events leave Hetk once they have happened. Here is what comes next.':'Möödunud üritused kaovad Hetkest. Vaata, mis on tulemas.', 'It may have been cancelled or moved. Check the source.':'Üritus võib olla ära jäetud või edasi lükatud. Vaata allikast.', "See what's on":'Vaata, mis toimub',
   'Time not listed':'Kellaaeg märkimata', 'About {d} from {a}':'Umbes {d} kaugusel ({a})', 'Location not confirmed. Check the source before you go.':'Asukoht on kinnitamata. Vaata enne minekut allikast.',
   'Price not listed':'Hind märkimata', 'Listed as sold out':'Allika järgi välja müüdud', 'Estonian listing':'Kirjeldus eesti keeles', 'Russian listing':'Kirjeldus vene keeles', 'English listing':'Kirjeldus inglise keeles', 'Language not stated':'Keel märkimata',
   'The event itself is probably in Estonian':'Üritus ise on tõenäoliselt eesti keeles', 'The event itself is probably in Russian':'Üritus ise on tõenäoliselt vene keeles', 'The event itself is probably in English':'Üritus ise on tõenäoliselt inglise keeles',
@@ -74,7 +76,7 @@ const ET = {
   'Get tickets on {s}':'Osta pilet: {s}', 'Open on {s}':'Ava: {s}', 'the website':'veebileht', 'the source':'allikas',
   'Curated':'Käsitsi kontrollitud', 'Venue website':'Koha veebileht', 'Visit Estonia (national tourism data)':'Visit Estonia (riiklikud turismiandmed)', 'Tallinn permits (AKIS)':'Tallinna load (AKIS)', 'Your suggestion':'Sinu soovitus',
   // messages
-  'Removed from saved':'Salvestatute hulgast eemaldatud', 'Link copied':'Link kopeeritud', "Couldn't copy. Use the source link below.":'Kopeerimine ei õnnestunud. Kasuta allpool olevat allika linki.', 'Suggestion removed':'Soovitus kustutatud', 'Move the map to your spot, then tap the target button':'Liiguta kaart oma kohale ja puuduta sihiku nuppu',
+  'Removed from saved':'Salvestatute hulgast eemaldatud', 'Link copied':'Link kopeeritud', 'Suggestion removed':'Soovitus kustutatud', 'Move the map to your spot, then tap the target button':'Liiguta kaart oma kohale ja puuduta sihiku nuppu',
   'Write the name':'Kirjuta nimi', 'Write the name in Latin letters':'Kirjuta nimi ladina tähtedega', 'Write the place':'Kirjuta koht', 'This date is already over':'See kuupäev on juba möödas',
   'Use the middle of the map':'Kasuta kaardi keskpunkti', 'Choose on the map':'Vali kaardilt', 'Forget my area':'Unusta minu piirkond', 'The end date is before the start':'Lõppkuupäev on enne algust', 'Added to your suggestions':'Lisatud sinu soovituste hulka',
   // page text

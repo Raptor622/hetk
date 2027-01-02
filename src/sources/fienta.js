@@ -25,12 +25,12 @@ export default async function fienta() {
     const s = splitLocal(e.starts_at_local), en = splitLocal(e.ends_at_local);
     const key = `${e.series_id || e.id}|${s.date}`;
     const prev = out.get(key);
-    if (prev) { if (s.time && !prev.times.includes(s.time)) prev.times.push(s.time); continue; }
+    if (prev) { prev.alt.push(`fienta:${e.id}`); if (s.time && !prev.times.includes(s.time)) prev.times.push(s.time); continue; }
     const cats = [...new Set((e.categories || []).map(c => CAT[c]).filter(Boolean)
       .concat(categorize(e.title).filter(c => c !== 'other')))];
     const price = priceText(e.price_from_string);
     out.set(key, {
-      id: `fienta:${e.id}`,
+      id: `fienta:${e.id}`, alt: [],
       t: e.title?.trim(),
       v: e.venue || null,
       addr: e.address || null,

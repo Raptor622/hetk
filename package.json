@@ -12,6 +12,8 @@
     "watch": "node src/watch.js",
     "daily": "node src/watch.js && node src/collect.js",
     "translate": "node scripts/translate.js",
+    "pages": "node src/pages.js",
+    "check:weekend": "node src/weekend.js",
     "check:instagram": "node src/sources/instagram.js"
   },
   "dependencies": {

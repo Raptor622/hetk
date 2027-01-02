@@ -1,10 +1,16 @@
-# Collects Tallinn events every morning on GitHub's servers and publishes the site to GitHub Pages.
+# Collects Tallinn events twice a day on GitHub's servers and publishes the site to GitHub Pages.
 # Runs with your computer off. Translation runs only if the repository has an ANTHROPIC_API_KEY secret.
 name: Daily events
 
 on:
   schedule:
-    - cron: "0 4 * * *"   # 04:00 UTC = 06:00 Tallinn in winter, 07:00 in summer
+    # Times are UTC. GitHub starts scheduled runs late, often by hours, so there are two a day: if one is late or fails,
+    # the other still brings the day's events.
+    - cron: "23 1 * * *"
+    - cron: "23 9 * * *"
+  push:                     # events sent in and hand-made choices go live within minutes
+    branches: [main]
+    paths: ["data/instagram/**", "data/weekend.json", "data/curated.json", "data/recurring.json"]
   workflow_dispatch: {}     # "Run workflow" button for a manual run
 
 permissions:
@@ -34,8 +40,6 @@ jobs:
           key: page-cache-${{ github.run_id }}
           restore-keys: page-cache-
 
-      - run: npm install --no-audit --no-fund
-
       - name: Check weekly venue nights
         run: node src/watch.js || echo "venue check failed, continuing"
 
@@ -47,7 +51,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then
-            node scripts/translate.js && node src/collect.js
+            npm install --no-audit --no-fund && node scripts/translate.js && node src/collect.js || echo "translation failed, continuing"
           else
             echo "No ANTHROPIC_API_KEY secret: new titles stay in their original language."
           fi
@@ -66,10 +70,18 @@ jobs:
           git config user.email "hetk-bot@users.noreply.github.com"
           git add data site
           git diff --cached --quiet || git commit -m "Daily events $(date -u +%F)"
-          git pull --rebase   # someone may have sent events while this ran
-          git push
+          # Someone may have sent events while this ran.
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1
 
       - uses: actions/configure-pages@v5
+        id: pages
+
+      # One small page per event, for link previews. Made for publishing only, not kept in the repository.
+      - name: Pages for shared links
+        run: node src/pages.js || echo "::warning::share pages failed, publishing without them"
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

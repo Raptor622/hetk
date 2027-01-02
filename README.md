@@ -19,6 +19,7 @@ Or one part: `npm run collect`, `npm run watch`. Node 20+ and no dependencies.
 | AKIS (Tallinn permits) | Open data XML feed of public-event permits | Finds small local outdoor events. No description or price; links to the permit. |
 | Visit Estonia (national tourism data) | Open data XLSX on andmed.eesti.ee, read with the system `unzip` | CC BY 4.0. Mostly summer events; few in winter. |
 | Curated | `data/curated.json`, hand-checked | Things no feed has (Old Town ice rink, museum shows). |
+| Weekend picks | `data/weekend.json`, chosen by Enrik | How: `docs/weekend-picks.md`. Gaps are filled by ranking. |
 | Instagram | JSON files in `data/instagram/`, sent in by Muse | Format and rules: `docs/instagram-events.md`. Check with `npm run check:instagram`. Nothing is fetched from Instagram. |
 | Weekly venue nights | `data/recurring.json`, filled from the venue watcher | Only entries with `"status": "confirmed"` are shown. |
 
@@ -41,6 +42,9 @@ To confirm a night, add it to `data/recurring.json`:
 
 `wd` is the weekday: 0 Sunday … 6 Saturday. Only confirm what the venue itself states (weekday and time).
 
+A night is shown for 42 days after `checked`. Add `"proof"`, a pattern that is on the venue's page only while the night is on
+(like `esmaspäev\\S*\\s+mälumäng`), and the weekly check renews it by itself. Without `proof`, someone has to update `checked`.
+
 ## Not collected, on purpose
 
 - **kluub.ee**: good Tallinn listings with per-venue bar nights, and robots.txt allows event pages, but every request is answered with a Vercel "Security Checkpoint" (HTTP 429) that only a real browser passes. Not collected; ask kluub.ee for a feed or a data partnership. Möku bingo was added by hand from its listing (medium confidence).
@@ -49,8 +53,9 @@ To confirm a night, add it to `data/recurring.json`:
 
 ## Running without your computer (GitHub)
 
-`.github/workflows/daily.yml` runs every morning at 04:00 UTC on GitHub's servers:
-venue check → collect → (optional) translate → commit `data/` and `site/` → publish `site/` to GitHub Pages.
+`.github/workflows/daily.yml` runs twice a day on GitHub's servers (01:23 and 09:23 UTC; GitHub often starts it hours late), and
+right after someone commits events or picks to `main`:
+venue check → collect → (optional) translate → commit `data/` and `site/` → make pages for shared links → publish `site/` to GitHub Pages.
 
 - No API key is needed for collecting. Page cache (`data/cache`) is kept with GitHub's cache, not in the repository.
 - Translation of new titles runs only if the repository has a secret named `ANTHROPIC_API_KEY`
@@ -72,6 +77,8 @@ Plain files in `site/`, no build step. To see it on your computer:
 | `site/js/app.js` | Screens and taps. |
 | `site/js/i18n.js` | English and Estonian text. The phone's language decides first; people can switch on Home or in Profile. |
 | `site/js/covers.js`, `icons.js` | Drawn category covers, used when an event has no picture or it doesn't load, and icons (Lucide, ISC licence). |
+| `src/pages.js` | Runs just before publishing: one small page per event and language (`e/…`, `et/…`) so shared links show a title, date and picture, and `404.html`, which sends links to old events on to the app's "over" message. Not kept in the repository. |
+| `site/past.json` | Events that left the list in the last 30 days, written by the collector, so old links can say what the event was. |
 | `site/js/map.js`, `site/basemap/`, `site/vendor/maplibre/` | The map, its background data and its library. |
 | `site/venues.json` | Coordinates for addresses, written by `scripts/geocode.py`. |
 

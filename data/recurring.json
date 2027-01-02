@@ -21,7 +21,8 @@
   "since": "2027-01-04",
   "checked": "2026-12-21",
   "tEt": "Mälumäng",
-  "dEt": "Esmaspäevane mälumäng Alfredi pubis Nõmmel. Laua saab broneerida pubi kodulehel."
+  "dEt": "Esmaspäevane mälumäng Alfredi pubis Nõmmel. Laua saab broneerida pubi kodulehel.",
+  "proof": "esmasp[äa]ev\\S*\\s+m[äa]lum[äa]ng"
  },
  {
   "id": "alfred-live-fri",
@@ -44,7 +45,8 @@
   "since": "2027-01-08",
   "checked": "2026-12-21",
   "tEt": "Elav muusika Alfredis",
-  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt)."
+  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt).",
+  "proof": "reedeti ja laup[äa]eviti"
  },
  {
   "id": "alfred-live-sat",
@@ -67,7 +69,8 @@
   "since": "2027-01-08",
   "checked": "2026-12-21",
   "tEt": "Elav muusika Alfredis",
-  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt)."
+  "dEt": "Elav muusika igal reedel ja laupäeval; esinejad vahetuvad iga nädal (vaata pubi kodulehelt).",
+  "proof": "reedeti ja laup[äa]eviti"
  },
  {
   "id": "moku-bingo",

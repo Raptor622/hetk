@@ -3,3 +3,8 @@ data/cache/
 .DS_Store
 .cache/
 __pycache__/
+
+# Written by src/pages.js just before publishing
+site/e/
+site/et/
+site/404.html

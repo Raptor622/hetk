@@ -18,7 +18,7 @@ const DAYS = /(esmaspäev|teisipäev|kolmapäev|neljapäev|reede|laupäev|pühap
 const watchlist = await readJSON(WATCH, []);
 const state = await readJSON(STATE, {});
 const recurring = await readJSON(RECUR, []);
-const report = { at: new Date().toISOString(), checked: [], needsReview: [], manual: [], stale: [], errors: [] };
+const report = { at: new Date().toISOString(), checked: [], needsReview: [], manual: [], stale: [], reconfirmed: [], errors: [] };
 
 for (const w of watchlist) {
   if (w.paused) continue;
@@ -33,6 +33,8 @@ for (const w of watchlist) {
 
   try {
     const body = text(await get(w.url, { gap: 1500 }));
+    // A confirmed night whose own words ("proof") are still on the venue's page is confirmed again, with nobody needed.
+    for (const r of recurring) if (r.status === 'confirmed' && r.proof && r.url === w.url && new RegExp(r.proof, 'i').test(body)) { r.checked = today; report.reconfirmed.push(r.id); }
     const words = (w.lookFor || DEFAULT_WORDS).map(s => s.toLowerCase());
     // Sentences (or ~300 char windows) containing a watched word.
     const parts = body.split(/(?<=[.!?])\s+|\s{2,}|\s[•|]\s/);
@@ -60,5 +62,6 @@ for (const r of recurring) {
 }
 
 await writeJSON(STATE, state);
+if (report.reconfirmed.length) await writeJSON(RECUR, recurring);
 await writeJSON(path.join(DATA, 'watch-report.json'), report);
-console.log(`checked ${report.checked.length}, needs review ${report.needsReview.length}, manual ${report.manual.length}, stale ${report.stale.length}, errors ${report.errors.length}`);
+console.log(`checked ${report.checked.length}, confirmed again ${report.reconfirmed.length}, needs review ${report.needsReview.length}, manual ${report.manual.length}, stale ${report.stale.length}, errors ${report.errors.length}`);

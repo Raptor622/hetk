@@ -8,6 +8,7 @@ import visitTallinn from './sources/visittallinn.js';
 import akis from './sources/akis.js';
 import piletimaailm from './sources/piletimaailm.js';
 import tourismdb from './sources/tourismdb.js';
+import { weekendPicks } from './weekend.js';
 import instagram from './sources/instagram.js';
 
 const SOURCES = { fienta, piletilevi, visittallinn: visitTallinn, piletimaailm, akis, tourismdb };
@@ -155,6 +156,7 @@ for (const e of kept) {
     if (!twin.cat.length) twin.cat = ['other'];
     // Two posts about one night stay one event; other links it came with (tickets) are kept too.
     for (const a of [{ src: e.src, url: e.url }, ...(e.also || [])]) if (a.src !== twin.src && !twin.also.some(b => b.src === a.src)) twin.also.push(a);
+    twin.alt = [...new Set([...(twin.alt || []), e.id, ...(e.alt || [])])].filter(id => id !== twin.id);
     drop('duplicate merged');
     continue;
   }
@@ -184,6 +186,7 @@ const events = merged.map(({ _tt, _vt, _nt, _core, curated: _c, series, kids, ..
   if (e.img) o.img = e.img;
   o.src = e.src; o.url = e.url;
   if (e.also.length) o.also = e.also;
+  if (e.alt?.length) o.alt = e.alt;   // other ids this event has had, so links to them still open it
   return o;
 }).sort((a, b) => a.s.localeCompare(b.s) || (a.times?.[0] || '99').localeCompare(b.times?.[0] || '99'));
 
@@ -191,7 +194,20 @@ report.total = events.length;
 report.withPicture = events.filter(e => e.img).length;
 report.byKind = events.reduce((m, e) => (m[e.kind] = (m[e.kind] || 0) + 1, m), {});
 report.byCategory = events.reduce((m, e) => (e.cat.forEach(c => m[c] = (m[c] || 0) + 1), m), {});
+
+// Events that have left the list since the last run stay in past.json for 30 days, so a shared link can say what it was.
+const before = (await readJSON(path.join(SITE, 'events.json'), { events: [] })).events || [];
+const older = (await readJSON(path.join(SITE, 'past.json'), { events: [] })).events || [];
+const listed = new Set(events.flatMap(e => [e.id, ...(e.alt || [])]));
+const past = new Map();
+for (const e of [...older, ...before.map(({ d, dEt, also, note, noteEt, lat, lng, addr, price, soldOut, low, ...e }) => ({ ...e, gone: today }))])
+  if (![e.id, ...(e.alt || [])].some(id => listed.has(id)) && !past.has(e.id) && daysBetween(e.gone, today) <= 30) past.set(e.id, e);
+await writeJSON(path.join(SITE, 'past.json'), { events: [...past.values()] }, false);
+
+const { picks, problems } = await weekendPicks(events, today);
+report.weekend = { picks: picks.length, problems };
+for (const p of problems) console.log(`::warning file=data/weekend.json::${p}`);   // shown on the run's page on GitHub
 const sourcesForSite = Object.fromEntries(Object.entries(report.sources).map(([k, v]) => [k, { ok: v.ok, count: v.count }]));
-await writeJSON(path.join(SITE, 'events.json'), { generated: report.at, today, sources: sourcesForSite, events }, false);
+await writeJSON(path.join(SITE, 'events.json'), { generated: report.at, today, sources: sourcesForSite, picks, events }, false);
 await writeJSON(path.join(DATA, 'report.json'), report);
 console.log(`\n${events.length} events written to site/events.json`, report.dropped);

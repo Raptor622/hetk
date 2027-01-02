@@ -47,7 +47,7 @@ const heart = e => `<button class="heart" type="button" data-save="${esc(e.id)}"
 // The organiser's own picture when the listing has one, from the seller's server; the drawn cover otherwise, or if it doesn't load.
 const picture = (e, w) => link(e.img) ? `<img class="cover" src="${esc(e.img.replace('width=690', 'width=' + w))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cover="${esc(e.id)}">` : cover(e, C.mainCat(e));
 document.addEventListener('error', ev => { const id = ev.target.dataset?.cover, e = id && C.byId(id); if (e) ev.target.outerHTML = cover(e, C.mainCat(e)); }, true);
-const card = (e, d, wide) => `<article class="card${wide ? ' wide' : ''}"><button class="open" type="button" data-id="${esc(e.id)}"><div class="pic">${picture(e, 690)}<span class="when">${esc(whenText(e, d))}</span></div><h3>${esc(title(e))}</h3><p class="meta">${esc(placeText(e))}</p>${tags(e, 3)}</button>${heart(e)}</article>`;
+const card = (e, d, wide, more = '') => `<article class="card${wide ? ' wide' : ''}"><button class="open" type="button" data-id="${esc(e.id)}"><div class="pic">${picture(e, 690)}<span class="when">${esc(whenText(e, d))}</span></div><h3>${esc(title(e))}</h3><p class="meta">${esc(placeText(e))}</p>${tags(e, 3)}${more}</button>${heart(e)}</article>`;
 const item = (e, d) => `<article class="item"><button class="open" type="button" data-id="${esc(e.id)}"><div class="pic">${picture(e, 400)}</div><div><div class="on">${esc(whenText(e, d))}</div><h3>${esc(title(e))}</h3><p class="meta">${esc(placeText(e))}</p>${tags(e, 3)}</div></button>${heart(e)}</article>`;
 const chip = (attr, label, pressed, ic) => `<button class="chip" type="button" ${attr} aria-pressed="${!!pressed}">${ic ? icon(ic) : ''}${esc(label)}</button>`;
 const catChips = (attr, chosen) => Object.entries(CATS).filter(([k]) => k !== 'other').map(([k, n]) => chip(`${attr}="${k}"`, n, chosen.includes(k), k)).join('');
@@ -67,16 +67,21 @@ function drawHome(){
   const pickOf = (list, sort) => C.once(list.sort(sort));
   const tonight = pickOf(good.filter(e => !long(e) && C.inSlot(e, 'tonight')), C.byFun);
   const seen = new Set(tonight.map(e => e.id));
-  const wk = pickOf(good.filter(e => !long(e) && !seen.has(e.id) && C.inSlot(e, 'weekend')), C.byFun);
+  const picks = C.weekendPicks(), own = picks.filter(p => p.own).length, pick = e => picks.find(p => p.e === e);
+  const wk = pickOf(good.filter(e => !long(e) && !seen.has(e.id) && !pick(e) && C.inSlot(e, 'weekend')), C.byFun);
   const ending = pickOf(good.filter(e => long(e) && e.e && on(e, today) && C.daysLeft(e) <= 14), (a, b) => C.score(b) - C.score(a) || pd(a.e) - pd(b.e));
   const big = pickOf(good.filter(e => C.isBig(e) && pd(e.s) > addD(today, 14) && !e.soldOut), (a, b) => pd(a.s) - pd(b.s));
   const n = C.all().filter(e => C.inSlot(e, 'tonight')).length;
   $('helloSub').textContent = n === 1 ? T('1 thing on in Tallinn tonight') : n ? T('{n} things on in Tallinn tonight', {n}) : T("What's on in Tallinn");
 
-  const strip = (name, hint, list, when, day, wide) => `<section class="strip"><div class="wrap striphead"><div><h2>${esc(name)}</h2>${hint ? `<p>${esc(hint)}</p>` : ''}</div><div class="stripend"><button class="more" type="button" data-when="${when}" aria-label="${esc(T('See all: {s}', {s: name}))}">${T('See all')}</button>${list.length > 3 ? `<button class="round nudge prev" type="button" data-nudge="-1" aria-label="${esc(T('Back in {s}', {s: name}))}">${icon('next')}</button><button class="round nudge" type="button" data-nudge="1" aria-label="${esc(T('More in {s}', {s: name}))}">${icon('next')}</button>` : ''}</div></div>${list.length ? `<div class="cards scroller">${list.slice(0, 12).map(e => card(e, day(e), wide)).join('')}</div>` : `<div class="wrap"><p class="empty">${T('Nothing listed here right now.')}</p></div>`}</section>`;
+  const strip = (name, hint, list, when, day, wide, more = () => '') => `<section class="strip"><div class="wrap striphead"><div><h2>${esc(name)}</h2>${hint ? `<p>${esc(hint)}</p>` : ''}</div><div class="stripend"><button class="more" type="button" data-when="${when}" aria-label="${esc(T('See all: {s}', {s: name}))}">${T('See all')}</button>${list.length > 3 ? `<button class="round nudge prev" type="button" data-nudge="-1" aria-label="${esc(T('Back in {s}', {s: name}))}">${icon('next')}</button><button class="round nudge" type="button" data-nudge="1" aria-label="${esc(T('More in {s}', {s: name}))}">${icon('next')}</button>` : ''}</div></div>${list.length ? `<div class="cards scroller">${list.slice(0, 12).map(e => card(e, day(e), wide, more(e))).join('')}</div>` : `<div class="wrap"><p class="empty">${T('Nothing listed here right now.')}</p></div>`}</section>`;
   const sat = C.weekend[0], sun = C.weekend[C.weekend.length - 1];
   let html = '';
   if (!me.likes) html += `<section class="ask"><h2>${T('What are you into?')}</h2><p>${T('Pick 3 or more and they come first.')}</p><div class="pickrows scroller">${catChips('data-pick', picking)}</div><div class="row"><button class="btn pri" type="button" id="pickDone" ${picking.length < 3 ? 'disabled' : ''}>${T('Show my picks')}</button><button class="btn" type="button" id="pickSkip">${T('Skip')}</button></div></section>`;
+  if (picks.length) html += strip(picks.length === 1 ? T('1 thing worth doing this weekend') : T('{n} things worth doing this weekend', {n: picks.length}),
+    own === picks.length ? T('Hand-picked by Hetk') : own ? T('{n} hand-picked, the rest by ranking', {n: own}) : T("Chosen by ranking from this weekend's events"),
+    picks.map(p => p.e), 'weekend', e => pick(e).day, true,
+    e => (pick(e).own && own < picks.length ? `<span class="tag big own">${T('Hand-picked')}</span>` : '') + (pick(e).why ? `<p class="why">${esc(pick(e).why)}</p>` : ''));
   html += strip(T('Tonight'), me.likes?.length ? T('Your interests first') : '', tonight, 'tonight', () => today, true);
   html += strip(T('This weekend'), C.same(sat, sun) ? fmt(sun) : `${fmt(sat)} – ${fmt(sun)}`, wk, 'weekend', e => C.inSlot(e, 'weekend'));
   if (me.area) html += strip(T('Near you'), T('Next 7 days, around {a}', {a: T(me.area.n)}), near(good), 'near', e => C.upcoming(e));
@@ -257,11 +262,36 @@ function showOnMap(e){
 
 /* ---------- one event ---------- */
 const src = s => ['Curated', 'Venue website', 'Visit Estonia (national tourism data)', 'Tallinn permits (AKIS)', 'Tickets', 'Your suggestion'].includes(s) ? T(s) : s;
+const whatsOn = () => `<div class="cta"><button class="btn pri" type="button" data-browse="">${T("See what's on")}</button></div>`;
+// A link to an event that is no longer in the list.
+async function drawGone(h){
+  const e = await C.gone(h).catch(() => null);
+  if (location.hash.slice(1) !== h) return;
+  const over = !e || C.finished(e);
+  $('detail').innerHTML = `
+    <div class="top">${e ? picture(e, 1070) : cover({id:h}, 'other')}<button class="round back" type="button" data-shut aria-label="${T('Back')}">${icon('back')}</button></div>
+    <div class="body">
+      <h1 id="dTitle">${e ? esc(title(e)) : T('This event is over or no longer listed')}</h1>
+      ${e ? `<p class="over" role="status">${icon('clock')}${over ? T('This event is over') : T('No longer listed')}</p>` : ''}
+      <p class="mute">${!e ? T('Events leave Hetk once they have happened. Here is what comes next.') : over ? '' : T('It may have been cancelled or moved. Check the source.')}</p>
+      ${e ? `<ul class="facts"><li>${icon('cal')}<div>${esc(C.dateText(e))}</div></li><li>${icon('pin')}<div>${esc(venue(e))}</div></li></ul>` : ''}
+      ${e && link(e.url) ? `<h2>${T('Source')}</h2><div class="links"><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(src(e.src) || T('Website'))}${icon('out')}</a></div>` : ''}
+    </div>${whatsOn()}`;
+}
+// The address of an event's own page on this site, which shows its title and picture in chat apps.
+function shareLink(e){
+  const home = new URL('./', location.href), s = C.slug(e);
+  return /claude/.test(location.host) ? home.href + '#' + s : home.href + (lang === 'et' ? 'et/' : 'e/') + s.slice(2) + '/';
+}
+function share(e){
+  const url = shareLink(e);
+  const copy = () => navigator.clipboard.writeText(url).then(() => toast(T('Link copied')), () => prompt(T('Copy this link'), url));
+  if (!navigator.share) return copy();
+  navigator.share({title: title(e), url}).catch(err => { if (err.name !== 'AbortError') copy(); });
+}
 function drawDetail(e){
   const at = where(e), tongue = C.LANG[C.spoken(e)], text = C.about(e), url = link(e.url);
-  const s = pd(e.s), en = pd(e.e);
-  const date = d => lang === 'et' ? `${C.DAY[d.getDay()]}, ${d.getDate()}. ${C.MON[d.getMonth()]} ${d.getFullYear()}` : `${C.DAY[d.getDay()]} ${d.getDate()} ${C.MON[d.getMonth()]} ${d.getFullYear()}`;
-  const when = e.kind === 'weekly' ? T('Every {d}', {d: C.DAY[e.wd] + (lang !== 'et' ? '' : /v$/.test(C.DAY[e.wd]) ? 'al' : 'l')}) + (en ? T(' until ') + fmt(en) : '') : long(e) ? `${s ? date(s) : T('Now')} – ${en ? date(en) : T('ongoing')}` : date(s) + (en && e.e !== e.s ? ' – ' + date(en) : '');
+  const over = C.finished(e);
   const street = (e.addr || '').replace(/, Harju ?maa?kond|, Harjumaa.*|, Harju( County)?$/i, '');
   const map_ = at ? `${at[0]},${at[1]}` : encodeURIComponent([e.v, street || 'Tallinn'].filter(Boolean).join(', '));
   const orig = C.latin(e.t);
@@ -273,15 +303,16 @@ function drawDetail(e){
     <div class="body">
       <h1 id="dTitle">${esc(title(e))}</h1>
       ${orig && orig !== title(e) ? `<p class="orig">${T('Original title: {t}', {t: `<span lang="et">${esc(orig)}</span>`})}</p>` : C.russian(e.t) && !orig ? `<p class="orig">${T('The original title is in Russian.')}</p>` : ''}
+      ${over ? `<p class="over" role="status">${icon('clock')}${T('This event is over')}</p>` : ''}
       ${tags({...e, lang:null, price:null})}
       <div class="quick">
         <button type="button" data-save="${esc(e.id)}" aria-pressed="${me.saved.has(e.id)}">${icon('heart')}${me.saved.has(e.id) ? T('Saved') : T('Save')}</button>
         <a href="https://www.google.com/maps/${at ? 'dir/?api=1&destination=' : 'search/?api=1&query='}${map_}" target="_blank" rel="noopener">${icon('go')}${at ? T('Directions') : T('Look up')}</a>
         <button type="button" data-onmap="${esc(e.id)}" ${at ? '' : 'disabled'}>${icon('map')}${T('Map')}</button>
-        <button type="button" data-copy="${esc(url || '')}" ${url ? '' : 'disabled'}>${icon('link')}${T('Copy link')}</button>
+        <button type="button" data-share="${esc(e.id)}" ${e.mine ? 'disabled' : ''}>${icon('share')}${T('Share')}</button>
       </div>
       <ul class="facts">
-        ${fact('cal', esc(cap(when)))}
+        ${fact('cal', esc(C.dateText(e)))}
         ${fact('clock', esc(C.timeText(e)) || T('Time not listed'))}
         ${fact(at ? 'pin' : 'nopin', esc(venue(e)), [street && street !== venue(e) && esc(street), at ? me.area && T('About {d} from {a}', {d: C.dist(C.km(at, [me.area.lat, me.area.lng])), a: esc(T(me.area.n))}) : T('Location not confirmed. Check the source before you go.')].filter(Boolean).join('<br>'))}
         ${fact('money', e.free ? T('Free') : esc(C.price(e)) || T('Price not listed'), e.soldOut ? T('Listed as sold out') : '')}
@@ -296,7 +327,7 @@ function drawDetail(e){
       ${sources.length ? `<h2>${T(sources.length > 1 ? 'Sources' : 'Source')}</h2><div class="links">${sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(src(x.src) || T('Website'))}${icon('out')}</a>`).join('')}</div>` : ''}
       ${e.mine ? `<div class="row"><button class="btn" type="button" data-del="${esc(e.id)}">${T('Remove my suggestion')}</button></div>` : ''}
     </div>
-    ${url ? `<div class="cta"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${C.isTicket(e) && !e.soldOut && !e.free ? icon('ticket') : icon('out')}${esc(T(C.isTicket(e) && !e.soldOut && !e.free ? 'Get tickets on {s}' : 'Open on {s}', {s: e.mine || /^(Curated|Venue website)$/.test(e.src) ? T('the website') : src(e.src) || T('the source')}))}</a></div>` : ''}`;
+    ${over ? whatsOn() : url ? `<div class="cta"><a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">${C.isTicket(e) && !e.soldOut && !e.free ? icon('ticket') : icon('out')}${esc(T(C.isTicket(e) && !e.soldOut && !e.free ? 'Get tickets on {s}' : 'Open on {s}', {s: e.mine || /^(Curated|Venue website)$/.test(e.src) ? T('the website') : src(e.src) || T('the source')}))}</a></div>` : ''}`;
 }
 
 /* ---------- moving between screens ---------- */
@@ -309,6 +340,12 @@ function route(){
     if (shown !== h){ drawDetail(e); shown = h; }
     if (!$('detail').open) $('detail').showModal();
     $('detail').scrollTop = 0;
+    return;
+  }
+  if (ready && h.startsWith('e-')){
+    if (!view) show('home');
+    if (shown !== h){ $('detail').innerHTML = ''; drawGone(h); shown = h; }
+    if (!$('detail').open) $('detail').showModal();
     return;
   }
   if (h.startsWith('e-') && !ready){ if (!view) show('home'); return; }
@@ -397,7 +434,7 @@ document.addEventListener('click', ev => {
   if (has('nudge')){ const r = b.closest('.strip').querySelector('.cards'); return r.scrollBy({left: d.nudge * r.clientWidth * .7, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); }
   if (has('zoom')) return map?.zoom(+d.zoom);
   if (has('onmap')) return showOnMap(C.byId(d.onmap));
-  if (has('copy')) return navigator.clipboard.writeText(d.copy).then(() => toast(T('Link copied')), () => toast(T("Couldn't copy. Use the source link below.")));
+  if (has('share')) return share(C.byId(d.share) || C.find(location.hash.slice(1)));
   if (has('del')){ me.mine = me.mine.filter(x => x.id !== d.del); me.saved.delete(d.del); me.keep(); go('profile'); drawProfile(); return toast(T('Suggestion removed')); }
   switch (b.id){
     case 'openSearch': browse({}); return $('q').focus();

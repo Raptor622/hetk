@@ -34,11 +34,8 @@ export const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate(
 export const fmt = d => `${d.getDate()}${lang === 'et' ? '.' : ''} ${MON[d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? ' ' + d.getFullYear() : ''}`;
 export const same = (a, b) => key(a) === key(b);
 export const dayName = d => same(d, today) ? T('Today') : same(d, addD(today,1)) ? T('Tomorrow') : lang === 'et' ? `${DAY[d.getDay()][0].toUpperCase()}${DAY[d.getDay()].slice(1)}, ${fmt(d)}` : `${DAY[d.getDay()]} ${fmt(d)}`;
-export const weekend = (() => {
-  const wd = today.getDay();
-  const fri = addD(today, wd === 0 ? -2 : wd === 6 ? -1 : 5 - wd);
-  return [0,1,2].map(i => addD(fri, i)).filter(d => d >= today);
-})();
+export const friday = (wd => addD(today, wd === 0 ? -2 : wd === 6 ? -1 : 5 - wd))(today.getDay());
+export const weekend = [0,1,2].map(i => addD(friday, i)).filter(d => d >= today);
 
 /* ---- what this person keeps, in this browser. Same keys as the first version ---- */
 const read = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
@@ -66,9 +63,18 @@ export async function load(){
   // The site still works, without a map position for most events, if venues.json is missing.
   const [data, places] = await Promise.all([get('events.json'), get('venues.json').catch(() => venues)]);
   venues = places; info = data;
+  // An event found at two sellers keeps both ids, so old links and saved hearts still reach it.
+  for (const e of data.events || []) for (const id of [e.id, ...(e.alt || [])]) bySlug.set(slug({id}), e);
+  for (const e of data.events || []) bySlug.set(slug(e), e);
+  for (const id of [...me.saved]){ const e = bySlug.get(slug({id})); if (e && e.id !== id){ me.saved.delete(id); me.saved.add(e.id); } }
   // Past events go, except saved ones: those stay under "Already over".
   EVENTS = (data.events || []).filter(e => me.saved.has(e.id) || (e.kind === 'weekly' ? !e.e || pd(e.e) >= today : e.kind === 'range' && !e.e || pd(e.e || e.s) >= addD(today, -1)));
-  EVENTS.forEach(e => bySlug.set(slug(e), e));
+}
+// An event that has left the list: what we still know about it, or null. Kept for 30 days.
+let past = null;
+export async function gone(s){
+  past ??= fetch('past.json').then(r => r.ok ? r.json() : {}).then(d => d.events || []).catch(() => { past = null; return []; });
+  return (await past).find(e => [e.id, ...(e.alt || [])].some(id => slug({id}) === s)) || null;
 }
 export const all = () => EVENTS.concat(me.mine);
 
@@ -104,6 +110,13 @@ export const fold = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u03
 export const long = e => e.kind === 'range';
 export const daysLeft = e => Math.round((pd(e.e) - today) / 864e5);
 export const times = e => e.times || (e.time ? [e.time] : []);
+// The date in full: "Saturday 2 Jan 2027", "Every Monday", or from and to.
+export function dateText(e){
+  const s = pd(e.s), en = pd(e.e), up = x => x[0].toUpperCase() + x.slice(1);
+  const date = d => lang === 'et' ? `${DAY[d.getDay()]}, ${d.getDate()}. ${MON[d.getMonth()]} ${d.getFullYear()}` : `${DAY[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+  if (e.kind === 'weekly') return T('Every {d}', {d: DAY[e.wd] + (lang !== 'et' ? '' : /v$/.test(DAY[e.wd]) ? 'al' : 'l')}) + (en ? T(' until ') + fmt(en) : '');
+  return up(long(e) ? `${s ? date(s) : T('Now')} – ${en ? date(en) : T('ongoing')}` : date(s) + (en && e.e !== e.s ? ' – ' + date(en) : ''));
+}
 export const timeText = e => { const t = times(e); return t.length > 3 ? t.slice(0,3).join(', ') + ' +' + (t.length-3) : t.join(', '); };
 export function on(e, d){
   const s = pd(e.s) || addD(today, -1), en = pd(e.e) || s;
@@ -174,6 +187,25 @@ export function inSlot(e, slot){
 export function over(e, d){ const t = starts(e, d); return !long(e) && t.length > 0 && t.every(x => x - now < -3*H); }
 // The next time it happens. Once tonight's is over, a weekly night or a run of days moves to its next date.
 export const upcoming = e => { let d = next(e); if (d && over(e, d)) d = next(e, addD(d, 1)); return d; };
+
+export const finished = e => long(e) ? !!e.e && pd(e.e) < today : !upcoming(e);
+
+/* ---- five things worth doing this weekend ---- */
+// Chosen by hand first (data/weekend.json), then the best-ranked, not five of a kind. Returns [{e, day, why, own}].
+export function weekendPicks(n = 5){
+  const day = e => inSlot(e, 'weekend'), taken = new Set(), name = e => fold(title(e)), list = [];
+  const add = (e, x) => { taken.add(name(e)); list.push({e, day: day(e), ...x}); };
+  for (const p of info.picks || []){
+    const e = p.w === key(friday) && bySlug.get(slug({id:p.id}));
+    if (e && list.length < n && day(e) && !taken.has(name(e))) add(e, {own:true, why: (lang === 'et' ? p.whyEt || p.why : p.why || p.whyEt) || ''});
+  }
+  const rest = once(all().filter(e => !e.low && !e.adult && !e.mine && !e.soldOut && !long(e) && day(e)).sort(byFun));
+  for (const most of [2, 9]) for (const e of rest){
+    if (list.length >= n) break;
+    if (!taken.has(name(e)) && list.filter(x => mainCat(x.e) === mainCat(e)).length < most && (most > 2 || !list.some(x => x.e.v && x.e.v === e.v))) add(e, {own:false});
+  }
+  return list;
+}
 
 /* ---- filters ---- */
 export const newFilter = () => ({q:'', cats:[], free:false, out:false});
